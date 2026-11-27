@@ -1,7 +1,7 @@
 # Project Scope & Source Reconciliation Memo (`STEP-001`)
 
 - **Document ID:** `SCOPE-v1.0.0`
-- **Status:** Draft prepared (`2026-11-27`); awaiting researcher & supervisor ratification (`G01` currently `NOT ASSESSED`)
+- **Status:** Ratified (`2026-11-27`; `G01 PASS` via `ASSESS0001`, `DEC0001`, `DEC0021`)
 - **Lead Researcher:** Jahidul Islam (Student ID: `232-15-258`)
 - **Supervisor:** Dr. Md. Ali Hossain (Associate Professor, Dept. of CSE, DIU)
 - **Co-Supervisor:** Ms. Nazmun Nessa Moon (Professor, Dept. of CSE, DIU)
@@ -31,7 +31,7 @@ Three minor capitalization/spelling variations appear across institutional docum
 2. **Title Defense Evaluation Report (p. 1, Sec. I):** `"A Multi Modal Deep Learning Approach for Predicting Cancer Relapse: Integrating Heterogenous Clinical and Molecular features"`
 3. **Title Defense Evaluation Report (p. 2, CO2):** `"A Multimodal Deep Learning Approach for Predicting Cancer Relapse: Integrating Heterogeneous Clinical and Molecular Features"`
 
-**Operational Policy (`UD01` Pending Approval):** Preserve the exact signed cover title verbatim in institutional DIU metadata headers, and adopt standardized academic spelling (`Multimodal` / `Heterogeneous` / standard Title Case) for Q1 manuscript and thesis body prose once ratified by `Dr. Md. Ali Hossain` and `Ms. Nazmun Nessa Moon`.
+**Operational Policy (`UD01` Approved via `DEC0001`):** Preserve the exact signed cover title verbatim in institutional DIU metadata headers, and adopt standardized academic spelling (`Multimodal` / `Heterogeneous` / standard Title Case) for Q1 manuscript and thesis body prose.
 
 ---
 
@@ -44,13 +44,13 @@ Three minor capitalization/spelling variations appear across institutional docum
 | **Modality Dimensionality (`RQ2`)** | `34` variables total (compact clinical + molecular biomarkers) | `RQ2` tests preventing *"high-dimensional genomic features [from overpowering] sparse clinical records"* (p. 6); excludes WSIs & raw sequencing (p. 7) | **`UD02` / `UD04`:** Confirm whether compact 34-col biomarkers alone or integrated canonical cBioPortal tabular `mRNA/CNA/mutation` panels form Modality B |
 | **Software Stack** | Lists `TensorFlow / Keras`, `Scikit-learn`, `Google Colab` (p. 4) | Requires dual-branch continuous/categorical embeddings, cross-modal attention + gated fusion, `DeepSurv`/`DeepHit` loss, `SHAP`, `Cox-PH`, `RSF` | **`UD10`:** Formally choose between `PyTorch + pycox/scikit-survival/lifelines/shap` vs. `TensorFlow/Keras` at `STEP-022` without defaulting silently |
 | **Seed Bibliography `[1]–[16]`** | No numbered reference list | References `[1]–[16]` (pp. 8–9) contain concrete text-vs-list shifts & hybrid DOIs (`[1]`, `[2]/[3]`, `[6]`, `[16]`; `RF21`) | **`UD19` (Blocking `G03`):** Audit all 16 entries against primary publisher records in `02_Literature/citation_audit.csv` (`STEP-005`) |
-| **Supervisor / Examiner Feedback** | Signed `16.08.26`, no separate feedback box | Page 10 feedback lines `1–3` are **blank**; examiner initialed `16.08.26` (`RF22`) | **`UD01`:** Ask supervisors whether separate unwritten feedback exists; **never invent feedback** |
+| **Supervisor / Examiner Feedback** | Signed `16.08.26`, no separate feedback box | Page 10 feedback lines `1–3` are **blank**; examiner initialed `16.08.26` (`RF22`) | **`UD01` (Confirmed `2026-11-27`):** Confirmed **no separate feedback supplied** beyond blank p. 10 (`DEC0001`) |
 
 ---
 
 ## 4. Binding Scope & Exclusions (`OS §1.3`)
 
-- **In Scope:** Breast cancer relapse prediction using **exclusively tabular clinical and molecular biomarker features** from METABRIC (`RF04`, `RF20`); leakage-safe preprocessing & grouped splitting (`RF06`); dual-branch continuous/categorical/molecular embeddings with cross-attention & gated fusion (`RF10–RF11`); survival-aware training & calibration (`RF12–RF13`); quantitative XAI (`SHAP`, attention attribution, faithfulness & biological alignment, `RF14`); research prototype (`STEP-037`); optional defense web showcase only if confirmed under `UD21`.
+- **In Scope:** Breast cancer relapse prediction using **exclusively tabular clinical and molecular biomarker features** from METABRIC (`RF04`, `RF20`); leakage-safe preprocessing & grouped splitting (`RF06`); dual-branch continuous/categorical/molecular embeddings with cross-attention & gated fusion (`RF10–RF11`); survival-aware training & calibration (`RF12–RF13`); quantitative XAI (`SHAP`, attention attribution, faithfulness & biological alignment, `RF14`); research prototype (`STEP-037`); **confirmed defense interactive web showcase (`S16`, `DEC0021`: `UD21 = Adopted`)**.
 - **Out of Scope (`RF20`):** Whole-slide histopathological images (`WSIs`), medical imaging (`MRI/mammography`), raw sequencing bioinformatics (`FASTQ`/`BAM`/`VCF`), causal biomarker discovery claims, individualized clinical treatment recommendation, or clinical deployment.
 
 ---

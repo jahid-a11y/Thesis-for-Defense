@@ -1,6 +1,6 @@
 AssessmentID,GateID,EntityVersions,Outcome,CriteriaReport,Assessor,Approval,AssessmentDate,Supersedes,Invalidates,Owner,Version,Status,Created,Updated,EvidencePath
-ASSESS0001,G01,Unassigned,NOT ASSESSED,,Supervisors + Researcher,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-001
-ASSESS0002,G02,Unassigned,NOT ASSESSED,,Lead Researcher,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-003
+ASSESS0001,G01,SCOPE-v1.0.0;DEC0001;DEC0021,PASS,01_Project_Management/reviews/G01_assessment_2026-11-27.md,Jahidul Islam,Confirmed by Jahidul Islam & Dr. Md. Ali Hossain (reported 2026-11-27),2026-11-27,,,Jahidul Islam,v1.0.0,PASS,2026-11-27,2026-11-27,01_Project_Management/reviews/G01_assessment_2026-11-27.md
+ASSESS0002,G02,Repo-v0.1.0;validate_registries-v1.0;env-data-2026-11-27,PASS,01_Project_Management/reviews/G02_assessment_2026-11-27.md,Jahidul Islam,Lead Researcher verification + unittest PASS,2026-11-27,,,Jahidul Islam,v1.0.0,PASS,2026-11-27,2026-11-27,01_Project_Management/reviews/G02_assessment_2026-11-27.md
 ASSESS0003,G03,Unassigned,NOT ASSESSED,,Supervisor,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-009
 ASSESS0004,G04,Unassigned,NOT ASSESSED,,Data Steward + Supervisor,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-013
 ASSESS0005,G05,Unassigned,NOT ASSESSED,,Clinical/Method Reviewer + Supervisor,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-015
