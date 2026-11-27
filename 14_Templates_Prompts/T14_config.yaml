@@ -1,0 +1,9 @@
+# T14 Blank Planning Skeleton — Null values prohibit experiment launch.
+experiment_id: null
+research_question_id: null
+comparison_factor: null
+approval_record: null
+source_commit: null
+release_id: null
+manifest_sha256: null
+feature_map_sha256: null

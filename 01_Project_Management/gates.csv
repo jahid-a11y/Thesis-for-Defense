@@ -1,0 +1,18 @@
+AssessmentID,GateID,EntityVersions,Outcome,CriteriaReport,Assessor,Approval,AssessmentDate,Supersedes,Invalidates,Owner,Version,Status,Created,Updated,EvidencePath
+ASSESS0001,G01,Unassigned,NOT ASSESSED,,Supervisors + Researcher,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-001
+ASSESS0002,G02,Unassigned,NOT ASSESSED,,Lead Researcher,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-003
+ASSESS0003,G03,Unassigned,NOT ASSESSED,,Supervisor,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-009
+ASSESS0004,G04,Unassigned,NOT ASSESSED,,Data Steward + Supervisor,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-013
+ASSESS0005,G05,Unassigned,NOT ASSESSED,,Clinical/Method Reviewer + Supervisor,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-015
+ASSESS0006,G06,Unassigned,NOT ASSESSED,,Clinical/Data Reviewer,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-018
+ASSESS0007,G07,Unassigned,NOT ASSESSED,,Supervisor + Data Lead,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-020
+ASSESS0008,G08,Unassigned,NOT ASSESSED,,Data + Model Leads,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-021
+ASSESS0009,G09,Unassigned,NOT ASSESSED,,Method Reviewer + Researcher,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-026
+ASSESS0010,G10,Unassigned,NOT ASSESSED,,Experiment Reviewer,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-029
+ASSESS0011,G11,Unassigned,NOT ASSESSED,,Supervisor + Evaluation Reviewer,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-031
+ASSESS0012,G12,Unassigned,NOT ASSESSED,,Evaluation Reviewer,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-035
+ASSESS0013,G13,Unassigned,NOT ASSESSED,,Clinical Advisor + Supervisor,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-036
+ASSESS0014,G14,Unassigned,NOT ASSESSED,,Reproduction Reviewer,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-038
+ASSESS0015,G15,Unassigned,NOT ASSESSED,,Supervisor + Authors,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-042/044
+ASSESS0016,G16,Unassigned,NOT ASSESSED,,Researcher + Supervisors,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-046
+ASSESS0017,G17,Unassigned,NOT ASSESSED,,Supervisor + Deployment Owner,,,,,Jahidul Islam,v1.0.0,NOT ASSESSED,2026-11-27,2026-11-27,STEP-049

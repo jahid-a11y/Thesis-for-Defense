@@ -1,0 +1,69 @@
+# ==============================================================================
+# Privacy, Source Documents, and Friend Reference Exclusions
+# ==============================================================================
+# Keep signed Title Defense PDFs (contain student ID & signatures) local-only
+00_Source_Documents/
+
+# Keep friend's OPG reference plans local-only
+OPG_RESEARCH_OPERATING_SYSTEM.md
+OPG_PROJECT_EXECUTION_BLUEPRINT.md
+
+# ==============================================================================
+# Restricted Biomedical Data & Derived Tensors (NEVER commit raw/patient data)
+# ==============================================================================
+03_Datasets/raw/
+03_Datasets/manifests/*patients*
+03_Datasets/manifests/*linkage*
+03_Datasets/splits/*/manifest.csv
+04_Features_Endpoints/restricted/
+05_Preprocessing/processed/
+05_Preprocessing/fit_states/
+*.parquet
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.feather
+
+# ==============================================================================
+# Model Checkpoints, Weights & Large Artifacts
+# ==============================================================================
+08_Checkpoints/*.pt
+08_Checkpoints/*.pth
+08_Checkpoints/*.ckpt
+08_Checkpoints/*.safetensors
+08_Checkpoints/*.pkl
+08_Checkpoints/*.joblib
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# ==============================================================================
+# Paywalled Literature PDFs & Sensitive Outputs
+# ==============================================================================
+02_Literature/papers/*.pdf
+09_Evaluation/*/predictions*
+09_Evaluation/*/shap_values*
+
+# ==============================================================================
+# Environments, Caches, Secrets, and OS Junk
+# ==============================================================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+*.pem
+*.key
+*.secret
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.md text diff=markdown
+*.py text diff=python
+*.csv text
+*.yaml text
+*.yml text
+*.json text
+*.bib text
+*.ps1 text eol=crlf
+*.bat text eol=crlf

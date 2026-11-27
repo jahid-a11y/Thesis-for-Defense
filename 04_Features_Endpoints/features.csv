@@ -1,0 +1,1 @@
+FeatureID,ColumnName,Modality,DataType,Unit,ValidRange,MissingRateTrain,LeakageStatus,TreatmentConfoundingFlag,TransformRule,ClinicalApprover,FeatureReleaseID,Owner,Version,Status,Created,Updated,EvidencePath

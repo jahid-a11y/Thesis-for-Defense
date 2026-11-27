@@ -1,0 +1,5 @@
+# Phase-1 Minimal Data-Audit Environment (Observed 2026-11-27)
+# Tested on Python 3.14.8; deep learning & survival modeling stack deferred to STEP-023 (environment/model/)
+numpy==2.5.3
+pandas==3.0.6
+PyYAML==6.0.3

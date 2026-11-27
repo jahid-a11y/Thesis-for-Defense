@@ -1,0 +1,1 @@
+DeploymentID,Platform,Tier,URL,AccessMode,SourceCommit,ImageDigest,ModelID,ExportHash,PreprocessingID,FeatureMapHash,DataPolicyRecord,ParityCheckPath,SmokeCheckPath,DeployedAt,TakenDownAt,Owner,Version,Status,Created,Updated,EvidencePath
