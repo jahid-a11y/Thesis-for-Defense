@@ -4,8 +4,8 @@
 
 | Stage | Steps | Exit Gate | Status |
 |---|---|---|---|
-| `S01` Foundation & PDF Reconciliation | `STEP-001` | `G01` | `NOT STARTED` |
-| `S02` Repository & Registries | `STEP-002–003` | `G02` | `SCAFFOLDED (Awaiting G01/G02 Review)` |
+| `S01` Foundation & PDF Reconciliation | `STEP-001` | `G01` | `DRAFTED — Awaiting Supervisor Sign-off (DEC0001)` |
+| `S02` Repository & Registries | `STEP-002–003` | `G02` | `SCAFFOLDED & VALIDATED — Awaiting G01/G02 Sign-off` |
 | `S03–S04` Literature, `[1]–[16]` Audit & RQs | `STEP-004–009` | `G03` | `NOT STARTED` |
 | `S05–S06` Dataset Provenance (`15,054` Audit) | `STEP-010–013` | `G04` | `NOT STARTED` |
 | `S07–S08` Ontology, Leakage Firewall & Endpoint QA | `STEP-014–018` | `G05`, `G06` | `NOT STARTED` |

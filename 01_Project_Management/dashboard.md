@@ -7,12 +7,13 @@
 
 ## Execution Summary
 
-- **Current Phase:** Repository bootstrapped; all scientific steps `NOT STARTED`.
-- **Next Unblocked Step:** [STEP-001](../CANCER_RELAPSE_PROJECT_EXECUTION_BLUEPRINT.md#step-001) — Reconcile source PDFs with supervisors, confirm feedback status (`RF22`), and ratify `G01`.
+- **Current Phase:** `STEP-001` documentation drafted (`scope.md`, `DEC0001.md`, `G01_assessment_2026-11-27.md`, session diary) + `STEP-002`/`003` skeleton verified; awaiting human/supervisor sign-off to pass `G01` and `G02`.
+- **Next Unblocked Human Action:** Supervisor & researcher review of [DEC0001.md](./decision_log/DEC0001.md) (`UD01` + `UD21`) and sign-off of [G01_assessment_2026-11-27.md](./reviews/G01_assessment_2026-11-27.md).
 - **Active Blockers:** `UD01` (scope/orthography/feedback confirmation), `UD02` (`15,054` vs. METABRIC provenance), `UD03` (DUA/ethics waiver).
 
 ## Gate Status Overview
 
 | Gates | Current Outcome | Blocking Until |
 |---|---|---|
-| `G01–G17` | `NOT ASSESSED` | Evidence-backed assessments in `01_Project_Management/gates.csv` |
+| `G01` Scope & mandate | `NOT ASSESSED` (Draft prepared) | Supervisor & researcher confirmation of `DEC0001` (`Q1–Q4`) |
+| `G02–G17` | `NOT ASSESSED` | Upstream gate PASS + evidence-backed assessments in `gates.csv` |
