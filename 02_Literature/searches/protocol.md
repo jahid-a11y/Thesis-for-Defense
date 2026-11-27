@@ -42,6 +42,37 @@ This protocol governs systematic discovery and appraisal of prior work to rigoro
   ("SurvSHAP" OR "SHAP" OR "attention attribution") AND ("survival analysis" OR "Cox" OR "DeepSurv" OR "DeepHit" OR "METABRIC") AND ("faithfulness" OR "stability" OR "breast cancer")
   ```
 
+### Google Scholar Ready-to-Run Queries (Short Boolean Syntax)
+
+Google Scholar enforces query length limits and handles compact boolean clauses more reliably than deep nested strings. Use these six queries (default `2018–2026`, plus seminal `2012–2016` METABRIC cohort citations):
+
+1. **`GS-Q1` (Core METABRIC Multimodal Relapse & Survival):**
+   ```text
+   "METABRIC" ("relapse" OR "recurrence" OR "survival") ("multimodal" OR "clinical and molecular" OR "clinical and genomic") "deep learning"
+   ```
+2. **`GS-Q2` (Cross-Attention, Gated Fusion & Tabular Transformers):**
+   ```text
+   ("METABRIC" OR "breast cancer") ("cross-attention" OR "co-attention" OR "gated fusion" OR "tabular transformer") ("survival" OR "relapse")
+   ```
+3. **`GS-Q3` (DeepSurv, DeepHit & Survival Calibration Benchmarks):**
+   ```text
+   "METABRIC" ("DeepSurv" OR "DeepHit" OR "Random Survival Forest" OR "Cox-PH") ("C-index" OR "Brier score") ("relapse" OR "survival")
+   ```
+4. **`GS-Q4` (Modality Imbalance / Dominance & Missing Modalities):**
+   ```text
+   "multimodal" ("modality imbalance" OR "modality dominance" OR "missing modality") ("survival" OR "clinical" OR "genomic") "attention"
+   ```
+5. **`GS-Q5` (Survival XAI, SurvSHAP & Biomarker Alignment):**
+   ```text
+   ("SurvSHAP" OR "SHAP") ("survival" OR "relapse") ("METABRIC" OR "breast cancer") ("PAM50" OR "IntClust" OR "faithfulness")
+   ```
+6. **`GS-Q6` (Classical ML Comparators, Calibration & Leakage Checks):**
+   ```text
+   "METABRIC" ("XGBoost" OR "Random Forest" OR "Cox") ("relapse" OR "recurrence") ("calibration" OR "leakage" OR "censoring")
+   ```
+
+> **Google Scholar Search Tip:** Also click **"Cited by"** on `Katzman 2018 (DeepSurv)`, `Vale-Silva 2021 (MultiSurv)`, `Arya & Saha 2021`, `Kayikci 2023`, and `Krzyzinski 2023 (SurvSHAP(t))` to catch the newest 2024–2026 Q1 papers that use different keyword phrasing.
+
 ---
 
 ## 3. Eligibility & Relevance Tiering Rules (`STEP-006`)
