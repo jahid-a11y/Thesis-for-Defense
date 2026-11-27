@@ -8,8 +8,8 @@
 ## Execution Summary
 
 - **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`) and `G02` (`PASS`).
-- **Completed Steps:** `STEP-001`–`STEP-004` complete; `STEP-005` seed forensic audit, `T04` search log, `papers.csv` (`P0001–P0025` Crossref-verified metadata), `references.bib`, and `register_pdfs.py` complete.
-- **Immediate Action (`STEP-005` → `STEP-006`):** User places 25–30 downloaded full-text PDFs in `02_Literature/papers/`, run `python 13_Automation/register_pdfs.py`, then execute full-text screening (`STEP-006`) & `T05` extraction (`STEP-007`).
+- **Completed Steps:** `STEP-001`–`STEP-005` complete: seed forensic audit (`P0001–P0025`) + Google Scholar intake (`37` PDFs checked -> `3` duplicates removed under `SCR0001–SCR0003` -> `34` unique PDFs `P0026–P0059` organized locally under `02_Literature/papers/GS-Q1..GS-Q6/`, hashed in `local_pdf_inventory.csv`, and recursively gitignored).
+- **Immediate Action (`STEP-006`):** Screen `P0001–P0059` into Tier A / Tier B / Tier C vs. `E1–E4` exclusions in `02_Literature/screening.csv` (flagging domain-mismatch / simulated papers before `STEP-007` `T05` extraction).
 - **Active Open Decisions Blocking Future Gates:** `UD19` (`G03`), `UD02–UD03` (`G04`), `UD04–UD05` (`G05`).
 
 ## Gate Status Overview

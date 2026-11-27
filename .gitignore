@@ -43,7 +43,8 @@ OPG_PROJECT_EXECUTION_BLUEPRINT.md
 # ==============================================================================
 # Paywalled Literature PDFs & Sensitive Outputs
 # ==============================================================================
-02_Literature/papers/*.pdf
+02_Literature/papers/
+Paper/
 09_Evaluation/*/predictions*
 09_Evaluation/*/shap_values*
 
