@@ -7,10 +7,10 @@
 
 ## Execution Summary
 
-- **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`) and `G02` (`PASS`).
-- **Completed Steps:** `STEP-001`–`STEP-006` complete (Option 2 active scope: user-downloaded Google Scholar PDF corpus): `37` PDFs retrieved -> `3` duplicates removed (`SCR0001–SCR0003`) -> `34` unique full-text PDFs numbered sequentially **`P0001–P0034`** and screened in `screening.csv` (`22` Included [`15` Tier A + `1` Tier B + `6` Tier C] + `12` Excluded [`3 E1 + 5 E2 + 4 E3`]; Defense `[1]–[16]` seeds dropped from active pool while error forensics remain archived in `citation_audit.csv`).
-- **Immediate Action (`STEP-007`):** Sequential `T05` full-text extraction (`02_Literature/summaries/P####.md`) + Leakage/RoB audit across the `22` PRISMA-included studies (`P0001–P0034`): **`1/22` complete (`P0001`)**; next included study **`P0004`** (`Tier A`).
-- **Active Open Decisions Blocking Future Gates:** `UD19` (`G03` — archived Defense `[1]–[16]` forensic disposition & `STEP-007/STEP-008` closure), `UD02–UD03` (`G04`), `UD04–UD05` (`G05`).
+- **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), and **`G03` (`PASS`, `DEC0019`, `2026-11-28`)**.
+- **Completed Steps:** `STEP-001`–`STEP-009` **COMPLETE** (`34/34` unique PDFs `P0001–P0034` audited, `CLAIM0001–CLAIM0087`, `GAP0001–GAP0010` + `synthesis.md`, `research_questions.md v1.0.0` locked with `Option A` [`Option B` `UD02` contingency], `DEC0019` `UD19` approved, & `G03 PASS` signed `2026-11-28`).
+- **Immediate Action (`STEP-010`, Stage `S05`):** Execute dataset provenance & inventory intake (`03_Datasets/`) for the user-provided `15,054`-row METABRIC CSV and canonical cBioPortal/EGA METABRIC + external cohorts under `UD02`–`UD03`.
+- **Active Open Decisions Blocking Future Gates:** `UD02–UD03` (`G04`), `UD04–UD05` (`G05`).
 
 ## Gate Status Overview
 
@@ -18,5 +18,5 @@
 |---|---|---|
 | `G01` Scope & mandate | **`PASS`** (`2026-11-27`) | [G01_assessment_2026-11-27.md](./reviews/G01_assessment_2026-11-27.md), [DEC0001.md](./decision_log/DEC0001.md), [DEC0021.md](./decision_log/DEC0021.md) |
 | `G02` Repository readiness | **`PASS`** (`2026-11-27`) | [G02_assessment_2026-11-27.md](./reviews/G02_assessment_2026-11-27.md) |
-| `G03` Literature & RQ lock | `NOT ASSESSED` (`S03` in progress) | Full-text extraction (`STEP-007`), `GAP####` synthesis (`STEP-008`), `UD19` closure (`STEP-009`) |
+| `G03` Literature & RQ lock | **`PASS`** (`2026-11-28`) | [G03_assessment_2026-11-28.md](./reviews/G03_assessment_2026-11-28.md), [DEC0019.md](./decision_log/DEC0019.md), [research_questions.md](../02_Literature/research_questions.md) |
 | `G04–G17` | `NOT ASSESSED` | Downstream scientific evidence & assessments in `gates.csv` |
