@@ -3,14 +3,14 @@
 **Title:** A Multi Modal Deep Learning Approach for Predicting Cancer Relapse: Integrating Heterogenous Clinical and Molecular features  
 **Researcher:** Jahidul Islam (`232-15-258`)  
 **Supervisors:** Dr. Md. Ali Hossain (Supervisor), Ms. Nazmun Nessa Moon (Co-Supervisor)  
-**Last updated:** 2026-11-27  
+**Last updated:** 2026-11-28  
 
 ## Execution Summary
 
 - **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`) and `G02` (`PASS`).
-- **Completed Steps:** `STEP-001`–`STEP-005` complete: seed forensic audit (`P0001–P0025`) + Google Scholar intake (`37` PDFs checked -> `3` duplicates removed under `SCR0001–SCR0003` -> `34` unique PDFs `P0026–P0059` organized locally under `02_Literature/papers/GS-Q1..GS-Q6/`, hashed in `local_pdf_inventory.csv`, and recursively gitignored).
-- **Immediate Action (`STEP-006`):** Screen `P0001–P0059` into Tier A / Tier B / Tier C vs. `E1–E4` exclusions in `02_Literature/screening.csv` (flagging domain-mismatch / simulated papers before `STEP-007` `T05` extraction).
-- **Active Open Decisions Blocking Future Gates:** `UD19` (`G03`), `UD02–UD03` (`G04`), `UD04–UD05` (`G05`).
+- **Completed Steps:** `STEP-001`–`STEP-006` complete (Option 2 active scope: user-downloaded Google Scholar PDF corpus): `37` PDFs retrieved -> `3` duplicates removed (`SCR0001–SCR0003`) -> `34` unique full-text PDFs numbered sequentially **`P0001–P0034`** and screened in `screening.csv` (`22` Included [`15` Tier A + `1` Tier B + `6` Tier C] + `12` Excluded [`3 E1 + 5 E2 + 4 E3`]; Defense `[1]–[16]` seeds dropped from active pool while error forensics remain archived in `citation_audit.csv`).
+- **Immediate Action (`STEP-007`):** Sequential `T05` full-text extraction (`02_Literature/summaries/P####.md`) + Leakage/RoB audit across the `22` PRISMA-included studies (`P0001–P0034`): **`1/22` complete (`P0001`)**; next included study **`P0004`** (`Tier A`).
+- **Active Open Decisions Blocking Future Gates:** `UD19` (`G03` — archived Defense `[1]–[16]` forensic disposition & `STEP-007/STEP-008` closure), `UD02–UD03` (`G04`), `UD04–UD05` (`G05`).
 
 ## Gate Status Overview
 

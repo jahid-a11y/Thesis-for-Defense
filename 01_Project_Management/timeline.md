@@ -6,7 +6,7 @@
 |---|---|---|---|
 | `S01` Foundation & PDF Reconciliation | `STEP-001` | `G01` | **`DONE — G01 PASS (2026-11-27)`** |
 | `S02` Repository & Registries | `STEP-002–003` | `G02` | **`DONE — G02 PASS (2026-11-27)`** |
-| `S03` Literature Search & Intake | `STEP-004–007` | Feeds `G03` | **`STEP-004–005` Metadata Ready — Awaiting user 25–30 PDFs in `02_Literature/papers/`** |
+| `S03` Literature Search & Intake | `STEP-004–007` | Feeds `G03` | **`STEP-006` DONE (`P0001–P0034`: `22` included, `12` excluded); `STEP-007` In Progress (`1/22`: `P0001` complete)** |
 | `S04` Gap Testing & RQ Lock | `STEP-008–009` | `G03` | `NOT STARTED` |
 | `S05–S06` Dataset Provenance (`15,054` Audit) | `STEP-010–013` | `G04` | `NOT STARTED` |
 | `S07–S08` Ontology, Leakage Firewall & Endpoint QA | `STEP-014–018` | `G05`, `G06` | `NOT STARTED` |
