@@ -8,9 +8,9 @@
 ## Execution Summary
 
 - **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), `G03` (`PASS`, `DEC0019`, `2026-11-28`), `G04` (`PASS`, `DEC0002`, `DEC0003`, `2026-11-28`), `G05` (`PASS`, `DEC0004`, `DEC0005`, `2026-11-28`), `G06` (`PASS`, `FEATREL0001–0003`, `2026-11-28`), `G07` (`PASS`, `SPLIT0001`, `DEC0007`, `2026-11-28`), and **`G08` (`PASS`, `PP0001`, `REL0001`, `DEC0006`, `2026-11-28`)**.
-- **Completed Steps:** `STEP-001`–`STEP-022` **COMPLETE (`G01–G08 PASS`; `UD08–UD10` Operational Confirmations Locked)** (`STEP-022`: [architecture_spec.md](../06_Models/architecture_spec.md), [baseline_plan.md](../06_Models/baseline_plan.md), [candidates.csv](../06_Models/candidates.csv) [`MC0001–MC0015`, `PyTorch+pycox`]).
-- **Immediate Action (`STEP-023`, Stage `S10` -> `G09`):** Pin and verify Phase-2 `environment/model/` (runtime Python/DL/survival compatibility + deterministic seed/persistence checks, **`UD11`**) before locking `STEP-024` (`UD12–UD16`).
-- **Active Open Decisions Blocking Future Gates:** Supervisor ratification on `UD08–UD10` (`G09`); **`UD11`** (`STEP-023`); **`UD12–UD16`** (`STEP-024 / G09`).
+- **Completed Steps:** `STEP-001`–`STEP-023` **COMPLETE (`G01–G08 PASS`; `UD08–UD11` Operational Confirmations Locked)** (`STEP-023` `.venv_model/` + [versions.md](../environment/model/versions.md) verified & Kaggle cross-platform `REL0001` smoke test passed [`XGBoost C=0.6228`, `CrossAttn Epoch 05 C=0.6713`]; `UD11` Kaggle GPU primary).
+- **Immediate Action (`STEP-024`, Stage `S10` -> `G09`):** Prepare and lock complete controlled experiment matrix (`07_Experiments/experiment_plan.md`), survival/calibration/stat protocol (`09_Evaluation/protocol.md`), quantitative XAI protocol (`09_Evaluation/xai_protocol.md`), & **`UD12–UD16`** options before writing `STEP-025` training code.
+- **Active Open Decisions Blocking Future Gates:** Supervisor ratification on `UD08–UD11` (`G09`); **`UD12–UD16`** (`STEP-024 / G09`).
 
 ## Gate Status Overview
 

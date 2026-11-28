@@ -52,6 +52,7 @@ Paper/
 # Environments, Caches, Secrets, and OS Junk
 # ==============================================================================
 .venv/
+.venv_*/
 venv/
 env/
 __pycache__/
