@@ -10,5 +10,8 @@
     "val"
   ],
   "zero_test_access": true,
-  "status": "Registered_Pending_Kaggle_Execution"
+  "status": "Audited_G10_Eligible",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "val_summary_file": "EXP0013_val_summary.json"
 }
