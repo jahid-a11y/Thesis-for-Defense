@@ -8,6 +8,27 @@ from .endpoint_builder import (
     build_tcga_endpoints,
     horizon_binary_status,
 )
+from .endpoint_qa import (
+    aalen_johansen_cif,
+    export_restricted_featrel_manifests,
+    km_cumulative_incidence,
+    reverse_km_quantiles,
+)
+from .feature_harmony import (
+    BoundsFlags,
+    MetabricCoherenceReport,
+    audit_clinical_bounds,
+    audit_metabric_coherence,
+    audit_scanb_coherence,
+    compute_canonical_npi,
+    ln_count_to_npi_stage,
+    normalize_binary_receptor,
+    normalize_er_ihc,
+    normalize_missing,
+    normalize_nhg_grade,
+    normalize_pam50,
+    scanb_ln_group_to_npi_stage,
+)
 from .leakage_firewall import (
     LeakageViolationError,
     ModalityBoundaryError,
@@ -18,16 +39,33 @@ from .leakage_firewall import (
 )
 
 __all__ = [
+    "BoundsFlags",
     "EndpointCohortResult",
     "LeakageViolationError",
+    "MetabricCoherenceReport",
     "ModalityBoundaryError",
     "PatientEndpointRecord",
+    "aalen_johansen_cif",
     "assert_no_leakage",
     "assert_valid_predictor_partition",
+    "audit_clinical_bounds",
+    "audit_metabric_coherence",
+    "audit_scanb_coherence",
     "build_metabric_endpoints",
     "build_scanb_os_endpoints",
     "build_tcga_endpoints",
+    "compute_canonical_npi",
+    "export_restricted_featrel_manifests",
     "horizon_binary_status",
+    "km_cumulative_incidence",
+    "ln_count_to_npi_stage",
     "load_firewall_rules",
+    "normalize_binary_receptor",
+    "normalize_er_ihc",
     "normalize_feature_name",
+    "normalize_missing",
+    "normalize_nhg_grade",
+    "normalize_pam50",
+    "reverse_km_quantiles",
+    "scanb_ln_group_to_npi_stage",
 ]
