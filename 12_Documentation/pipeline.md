@@ -1,4 +1,4 @@
-# Pipeline Usage & Repository Workflow (`STEP-001`–`STEP-025`)
+# Pipeline Usage & Repository Workflow (`STEP-001`–`STEP-028`)
 
 ## Governing Architecture
 
@@ -31,4 +31,4 @@ python -m src.relapse_net.preprocessing.materialize_release
 - `models/`: `encoders.py`, `multimodal_survival.py` (`Tier 3–5` unified backbone), `classical_baselines.py` (`Tier 1–2`)
 - `eval/`: `metrics.py`, `calibration.py`, `stats_tests.py` (`Harrell`, `Uno IPCW C`, `C^td`, `IPCW IBS`/`BSS`/`DCA`, `D-cal`, `B=1000` bootstrap, Holm-Bonferroni)
 - `xai/`: `shap_faithfulness.py` (`Train`-only SHAP background, gradient attributions, attention entropy, `K=5` rank stability, `Deletion/Insertion` curves)
-- `training/`: `smoke_recovery.py` (SHA-256 checkpoint save/verify/restore w/ Breslow & RNG states, `EXP0000_SMOKE` runner)
+- `training/`: `smoke_recovery.py`, `tabular_features.py`, `eval_suite.py`, `classical_runner.py`, `neural_runner.py`, `experiment_runner.py` (`STEP-026`–`STEP-028` SHA-256 checkpoints, equal 25-trial Optuna `Val` tuning, & `K=5` multi-seed runners)

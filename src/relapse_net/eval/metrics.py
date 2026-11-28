@@ -15,7 +15,34 @@ from sklearn.metrics import (
     roc_curve,
 )
 from sksurv.metrics import concordance_index_censored, concordance_index_ipcw, cumulative_dynamic_auc
+from sksurv.nonparametric import CensoringDistributionEstimator
 from sksurv.util import Surv
+
+
+def _cap_eval_to_censoring_support(
+    y_tr: np.ndarray,
+    eval_durations: np.ndarray,
+    eval_events: np.ndarray,
+) -> tuple[np.ndarray, float]:
+    """Administratively cap eval follow-up strictly inside train G(t) > 0 support per Uno/IPCW math."""
+    cens = CensoringDistributionEstimator().fit(y_tr)
+    pos = cens.prob_ > 1e-8
+    if np.any(pos):
+        last_pos = int(np.where(pos)[0][-1])
+        if last_pos + 1 < len(cens.unique_time_):
+            cutoff = float(cens.unique_time_[last_pos + 1]) - 1e-5
+        else:
+            cutoff = float(cens.unique_time_[last_pos]) - 1e-5
+    else:
+        cutoff = float(np.max(y_tr["time"])) * 0.99
+    cutoff = max(cutoff, float(np.min(eval_durations)) + 1e-4)
+
+    t_ev = np.asarray(eval_durations, dtype=np.float64)
+    e_ev = np.asarray(eval_events) > 0
+    over = t_ev > cutoff
+    t_cap = np.where(over, cutoff, t_ev)
+    e_cap = np.where(over, False, e_ev)
+    return Surv.from_arrays(event=e_cap, time=t_cap), cutoff
 
 
 def harrell_c_index(durations: np.ndarray, events: np.ndarray, risk_scores: np.ndarray) -> float:
@@ -37,9 +64,9 @@ def uno_ipcw_c_index(
 ) -> float:
     """Uno's IPCW C-index fitting censoring distribution strictly on training split."""
     y_tr = Surv.from_arrays(event=(np.asarray(train_events) > 0), time=np.asarray(train_durations, dtype=np.float64))
-    y_ev = Surv.from_arrays(event=(np.asarray(eval_events) > 0), time=np.asarray(eval_durations, dtype=np.float64))
-    max_ev = float(np.max(eval_durations)) * 0.999
-    tau_eff = min(float(tau), max_ev) if tau is not None else max_ev
+    y_ev, cutoff = _cap_eval_to_censoring_support(y_tr, eval_durations, eval_events)
+    max_ev = float(np.max(y_ev["time"])) * 0.999
+    tau_eff = min(float(tau), max_ev, cutoff) if tau is not None else min(max_ev, cutoff)
     return float(concordance_index_ipcw(y_tr, y_ev, np.asarray(risk_scores, dtype=np.float64), tau=tau_eff)[0])
 
 
@@ -96,9 +123,13 @@ def ipcw_auc_at_horizons(
 ) -> dict[float, float]:
     """Time-dependent IPCW cumulative dynamic AUC(t) across horizons."""
     y_tr = Surv.from_arrays(event=(np.asarray(train_events) > 0), time=np.asarray(train_durations, dtype=np.float64))
-    y_ev = Surv.from_arrays(event=(np.asarray(eval_events) > 0), time=np.asarray(eval_durations, dtype=np.float64))
-    max_t = float(np.max(eval_durations[np.asarray(eval_events) > 0])) if np.any(eval_events > 0) else float(np.max(eval_durations))
-    valid_h = [float(h) for h in horizons if float(h) < max_t and float(h) > float(np.min(eval_durations))]
+    y_ev, cutoff = _cap_eval_to_censoring_support(y_tr, eval_durations, eval_events)
+    ev_mask = y_ev["event"]
+    if not np.any(ev_mask):
+        return {}
+    max_t = min(float(np.max(y_ev["time"][ev_mask])), cutoff)
+    min_t = float(np.min(y_ev["time"]))
+    valid_h = [float(h) for h in horizons if float(h) < max_t and float(h) > min_t]
     if not valid_h:
         return {}
     aucs, _ = cumulative_dynamic_auc(y_tr, y_ev, np.asarray(risk_scores, dtype=np.float64), np.asarray(valid_h))
