@@ -28,12 +28,15 @@ OPG_PROJECT_EXECUTION_BLUEPRINT.md
 # ==============================================================================
 # Model Checkpoints, Weights & Large Artifacts
 # ==============================================================================
+08_Checkpoints/artifacts/
 08_Checkpoints/*.pt
 08_Checkpoints/*.pth
 08_Checkpoints/*.ckpt
 08_Checkpoints/*.safetensors
 08_Checkpoints/*.pkl
 08_Checkpoints/*.joblib
+results*.zip
+*.zip
 *.pt
 *.pth
 *.ckpt
