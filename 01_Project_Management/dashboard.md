@@ -8,9 +8,9 @@
 ## Execution Summary
 
 - **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), `G03` (`PASS`, `DEC0019`, `2026-11-28`), `G04` (`PASS`, `DEC0002`, `DEC0003`, `2026-11-28`), `G05` (`PASS`, `DEC0004`, `DEC0005`, `2026-11-28`), `G06` (`PASS`, `FEATREL0001–0003`, `2026-11-28`), `G07` (`PASS`, `SPLIT0001`, `DEC0007`, `2026-11-28`), and **`G08` (`PASS`, `PP0001`, `REL0001`, `DEC0006`, `2026-11-28`)**.
-- **Completed Steps:** `STEP-001`–`STEP-023` **COMPLETE (`G01–G08 PASS`; `UD08–UD11` Operational Confirmations Locked)** (`STEP-023` `.venv_model/` + [versions.md](../environment/model/versions.md) verified & Kaggle cross-platform `REL0001` smoke test passed [`XGBoost C=0.6228`, `CrossAttn Epoch 05 C=0.6713`]; `UD11` Kaggle GPU primary).
-- **Immediate Action (`STEP-024`, Stage `S10` -> `G09`):** Prepare and lock complete controlled experiment matrix (`07_Experiments/experiment_plan.md`), survival/calibration/stat protocol (`09_Evaluation/protocol.md`), quantitative XAI protocol (`09_Evaluation/xai_protocol.md`), & **`UD12–UD16`** options before writing `STEP-025` training code.
-- **Active Open Decisions Blocking Future Gates:** Supervisor ratification on `UD08–UD11` (`G09`); **`UD12–UD16`** (`STEP-024 / G09`).
+- **Completed Steps:** `STEP-001`–`STEP-024` **COMPLETE (`G01–G08 PASS`; `UD08–UD16` Operational Confirmations Locked)** (`STEP-024`: [experiment_plan.md](../07_Experiments/experiment_plan.md) [`EXP0001–EXP0020`], [protocol.md](../09_Evaluation/protocol.md), [xai_protocol.md](../09_Evaluation/xai_protocol.md), [validate_config.py](../src/relapse_net/configs/validate_config.py)).
+- **Immediate Action (`STEP-025`, Stage `S10` -> `G09`):** Implement modular `src/relapse_net/` (`data`, `models`, `losses`, `evaluation`, `xai`) + synthetic unit tests prior to `STEP-026` smoke recovery & `G09`.
+- **Active Open Decisions Blocking Future Gates:** Formal Supervisor/Reviewer ratification on `UD08–UD16` (`G09`); `UD17–UD20`, `UD22–UD24` (`S13–S16`).
 
 ## Gate Status Overview
 
