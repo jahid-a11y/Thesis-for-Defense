@@ -5,8 +5,18 @@
   "release_id": "REL0001",
   "manifest_sha256": "69B57A95994EB9BE78DAC3F8032632A83CCAD2BAB0E3BC15167B86219F6D1524",
   "feature_map_sha256": "3F74BDE28A791BD22892D7348ED75BC1CD73DD4725CEF20062561FE0C849FCAB",
+  "config_sha256": "0BD8E24D1FC1CC285B690CCB47586FE649725B53D45C3F8797A6EEE1C88117E4",
+  "execution_commit": "b5f1b9d",
   "allowed_partitions": ["train", "val"],
   "zero_test_access": true,
   "compute_target": "kaggle_gpu",
-  "status": "Prepared_Pending_Kaggle_Execution"
+  "gpu": "Tesla T4 (2x 15360 MiB, Driver 580.178.04)",
+  "python_version": "3.13.16",
+  "pytorch_version": "2.11.0+cu130",
+  "cuda_runtime": "13.0",
+  "ckpt_file": "CKPT_SMOKE_EXP0000_MID_ep02.pt",
+  "ckpt_sha256": "2FF4BE602906C1FBCF2DA15EB3FC075C02116E93150367CBC6BA65427B4B60C7",
+  "ckpt_bytes": 14772937,
+  "summary_file": "EXP0000_SMOKE_summary.json",
+  "status": "Completed_Diagnostic_Smoke_Pass"
 }

@@ -1,0 +1,54 @@
+{
+  "experiment_id": "EXP0000_SMOKE",
+  "status": "diagnostic_smoke_only_non_reportable",
+  "device": "cuda",
+  "cuda_available": true,
+  "gpu_name": "Tesla T4",
+  "zero_test_access": true,
+  "tiny_overfit": {
+    "n_patients": 64,
+    "loss_step0": 3.734614133834839,
+    "loss_step29": 0.7538642883300781,
+    "grad_ratio_clin_vs_mol": 0.05042923320724911
+  },
+  "checkpoint_recovery": {
+    "ckpt_file": "CKPT_SMOKE_EXP0000_MID_ep02.pt",
+    "ckpt_sha256": "2FF4BE602906C1FBCF2DA15EB3FC075C02116E93150367CBC6BA65427B4B60C7",
+    "ckpt_bytes": 14772937,
+    "breslow_present": true,
+    "reload_pred_max_diff": 0.0,
+    "reload_surv_max_diff": 0.0,
+    "ref_losses": [
+      4.941281795501709,
+      4.8021228313446045,
+      4.661265850067139,
+      4.498985131581624
+    ],
+    "resumed_losses": [
+      4.941281795501709,
+      4.8021228313446045,
+      4.661265850067139,
+      4.498985131581624
+    ],
+    "max_resume_weight_diff": 0.0
+  },
+  "deepsurv_val_smoke": {
+    "harrell_c": 0.6669719805154253,
+    "uno_ipcw_c": 0.670945406374208,
+    "ibs": 0.1839286984608579,
+    "bss_ibs": 0.06698423010018717,
+    "attn_max_row_err": 9.313225746154785e-08,
+    "attn_norm_entropy_cm": 0.9898085118677595,
+    "branch_attribution_share": {
+      "share_clin_num": 0.015145333867252343,
+      "share_mol_struct_num": 0.0012342242098499572,
+      "share_mrna": 0.7915121021277755,
+      "share_cna": 0.19210833979512223
+    }
+  },
+  "discrete_heads_smoke": {
+    "logistic_hazard_final_loss": 4.878236293792725,
+    "deephit_k2_final_loss": 2.5355560779571533,
+    "deephit_k2_max_total_cif": 0.9552192687988281
+  }
+}

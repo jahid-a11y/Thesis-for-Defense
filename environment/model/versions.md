@@ -15,7 +15,7 @@
 | **Operating System** | `Windows-11-10.0.26300-SP0` | Local execution workstation |
 | **Python Interpreter** | `3.14.8` | Phase-2 isolated `.venv_model` |
 | **CPU Inventory** | `12` logical cores (`torch` threads `10`) | Local deterministic CPU runs verified |
-| **GPU / CUDA** | `None` (`nvidia-smi` not present; `torch.cuda.is_available() == False`) | `torch==2.15.0+cpu` installed; CUDA GPU runtime pending `UD11` (`Google Colab T4/L4`) |
+| **GPU / CUDA** | `None` local (`nvidia-smi` not present); **Kaggle Cloud Verified: `2x Tesla T4 15360 MiB`, Driver `580.178.04`, `CUDA 13.0`** | Verified in `EXP0000_SMOKE` at commit `b5f1b9d` (`Python 3.13.16`, `PyTorch 2.11.0+cu130`, `sksurv 0.28.0`, `lifelines 0.30.3`, `scipy 1.16.3`, `sklearn 1.9.1`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, `max_resume_weight_diff=0.0`) |
 
 ---
 
