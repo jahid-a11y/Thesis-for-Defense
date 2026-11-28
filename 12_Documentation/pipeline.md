@@ -1,4 +1,4 @@
-# Pipeline Usage & Repository Workflow (`STEP-001`–`STEP-029`)
+# Pipeline Usage & Repository Workflow (`STEP-001`–`STEP-030`)
 
 ## Governing Architecture
 
@@ -31,4 +31,4 @@ python -m src.relapse_net.preprocessing.materialize_release
 - `models/`: `encoders.py`, `multimodal_survival.py` (`Tier 3–5` unified backbone), `classical_baselines.py` (`Tier 1–2`)
 - `eval/`: `metrics.py`, `calibration.py`, `stats_tests.py` (`Harrell`, `Uno IPCW C`, `C^td`, `IPCW IBS`/`BSS`/`DCA`, `D-cal`, `B=1000` bootstrap, Holm-Bonferroni)
 - `xai/`: `shap_faithfulness.py` (`Train`-only SHAP background, gradient attributions, attention entropy, `K=5` rank stability, `Deletion/Insertion` curves)
-- `training/`: `smoke_recovery.py`, `tabular_features.py`, `eval_suite.py`, `classical_runner.py`, `neural_runner.py`, `experiment_runner.py`, `audit_g10.py` (`STEP-026`–`STEP-029` SHA-256 checkpoints, equal 25-trial Optuna `Val` tuning, `K=5` multi-seed runners, & `75/75` fresh-CPU checkpoint reload audit)
+- `training/`: `smoke_recovery.py`, `tabular_features.py`, `eval_suite.py`, `classical_runner.py`, `neural_runner.py`, `experiment_runner.py`, `audit_g10.py`, `step030_sensitivity.py` (`STEP-026`–`STEP-030` checkpoints, `25`-trial Optuna `Val` tuning, `75/75` reload audit, `EXP0015–0018` missingness/block-dropout/boundary/TxSens suites)

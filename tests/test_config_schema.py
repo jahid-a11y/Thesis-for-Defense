@@ -81,7 +81,7 @@ class TestT14ConfigValidator(unittest.TestCase):
         reg_path = ROOT / "07_Experiments" / "experiment_registry.csv"
         with reg_path.open("r", encoding="utf-8", newline="") as f:
             rows = {r["ExperimentID"]: r for r in csv.DictReader(f)}
-        for i in range(1, 15):
+        for i in range(1, 19):
             exp_id = f"EXP{i:04d}"
             self.assertIn(exp_id, rows)
             cfg_path = ROOT / rows[exp_id]["ConfigPath"]

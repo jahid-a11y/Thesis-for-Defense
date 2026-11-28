@@ -1,0 +1,841 @@
+{
+  "records": [
+    {
+      "model_id": "MODEL0013",
+      "scenario": "clean",
+      "uno_c_mean": 0.6861277422040144,
+      "uno_c_std": 0.00442556094894917,
+      "delta_uno_c": 0.0,
+      "ibs_mean": 0.17662635304621996,
+      "delta_ibs": 0.0
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "clean",
+      "uno_c_mean": 0.6846377745321638,
+      "uno_c_std": 0.004863834700147578,
+      "delta_uno_c": 0.0,
+      "ibs_mean": 0.17666939361545,
+      "delta_ibs": 0.0
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "clean",
+      "uno_c_mean": 0.6861277422040144,
+      "uno_c_std": 0.00442556094894917,
+      "delta_uno_c": 0.0,
+      "ibs_mean": 0.17662635445709216,
+      "delta_ibs": 0.0
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "clean",
+      "uno_c_mean": 0.6807810194349184,
+      "uno_c_std": 0.005819119474532064,
+      "delta_uno_c": 0.0,
+      "ibs_mean": 0.17764065639501161,
+      "delta_ibs": 0.0
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "clean",
+      "uno_c_mean": 0.6804019601608493,
+      "uno_c_std": 0.005750693787478048,
+      "delta_uno_c": 0.0,
+      "ibs_mean": 0.175221399476474,
+      "delta_ibs": 0.0
+    },
+    {
+      "model_id": "RSF_Zero",
+      "scenario": "clean",
+      "uno_c_mean": 0.6850097882358724,
+      "uno_c_std": 0.0,
+      "delta_uno_c": 0.0,
+      "ibs_mean": 0.175011606639188,
+      "delta_ibs": 0.0
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "mcar_175permille",
+      "uno_c_mean": 0.6867974015659418,
+      "uno_c_std": 0.009373062191096628,
+      "delta_uno_c": 0.0006696593619274216,
+      "ibs_mean": 0.17682812752986798,
+      "delta_ibs": 0.0002017744836480262
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "mcar_175permille",
+      "uno_c_mean": 0.686273822857141,
+      "uno_c_std": 0.00934021948157751,
+      "delta_uno_c": 0.0016360483249772129,
+      "ibs_mean": 0.17682597275292908,
+      "delta_ibs": 0.0001565791374790737
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "mcar_175permille",
+      "uno_c_mean": 0.6867974015659418,
+      "uno_c_std": 0.009373062191096628,
+      "delta_uno_c": 0.0006696593619274216,
+      "ibs_mean": 0.1768281278323262,
+      "delta_ibs": 0.00020177337523405448
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "mcar_175permille",
+      "uno_c_mean": 0.6808688213214141,
+      "uno_c_std": 0.008773648673178727,
+      "delta_uno_c": 8.780188649570864e-05,
+      "ibs_mean": 0.1775797790787242,
+      "delta_ibs": -6.087731628742765e-05
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "mcar_175permille",
+      "uno_c_mean": 0.680356512172956,
+      "uno_c_std": 0.007795077088544513,
+      "delta_uno_c": -4.544798789329896e-05,
+      "ibs_mean": 0.1750150366700147,
+      "delta_ibs": -0.00020636280645930372
+    },
+    {
+      "model_id": "RSF_Zero",
+      "scenario": "mcar_175permille",
+      "uno_c_mean": 0.6845214648730087,
+      "uno_c_std": 0.0020238970487303633,
+      "delta_uno_c": -0.0004883233628637518,
+      "ibs_mean": 0.17594505450446973,
+      "delta_ibs": 0.0009334478652817391
+    },
+    {
+      "model_id": "RSF_MICE",
+      "scenario": "mcar_175permille",
+      "uno_c_mean": 0.68312792479063,
+      "uno_c_std": 0.001972714130531258,
+      "delta_uno_c": -0.0018818634452424376,
+      "ibs_mean": 0.17548743412705126,
+      "delta_ibs": 0.0004758274878632618
+    },
+    {
+      "model_id": "RSF_KNN",
+      "scenario": "mcar_175permille",
+      "uno_c_mean": 0.6838666238718506,
+      "uno_c_std": 0.002447156526078516,
+      "delta_uno_c": -0.0011431643640218425,
+      "ibs_mean": 0.17535478573930952,
+      "delta_ibs": 0.0003431791001215212
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "mcar_350permille",
+      "uno_c_mean": 0.6804135175226691,
+      "uno_c_std": 0.007371665839091323,
+      "delta_uno_c": -0.0057142246813453035,
+      "ibs_mean": 0.1783888865012676,
+      "delta_ibs": 0.001762533455047649
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "mcar_350permille",
+      "uno_c_mean": 0.6801451696379804,
+      "uno_c_std": 0.007401728759264697,
+      "delta_uno_c": -0.00449260489418335,
+      "ibs_mean": 0.17836389971473626,
+      "delta_ibs": 0.0016945060992862582
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "mcar_350permille",
+      "uno_c_mean": 0.6804135175226691,
+      "uno_c_std": 0.007371665839091323,
+      "delta_uno_c": -0.0057142246813453035,
+      "ibs_mean": 0.17838888745359566,
+      "delta_ibs": 0.001762532996503502
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "mcar_350permille",
+      "uno_c_mean": 0.6779817505403745,
+      "uno_c_std": 0.007727604359735923,
+      "delta_uno_c": -0.0027992688945439603,
+      "ibs_mean": 0.1785815036367266,
+      "delta_ibs": 0.000940847241714976
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "mcar_350permille",
+      "uno_c_mean": 0.6767734185737955,
+      "uno_c_std": 0.007896354910172801,
+      "delta_uno_c": -0.003628541587053835,
+      "ibs_mean": 0.1761469794247709,
+      "delta_ibs": 0.0009255799482968952
+    },
+    {
+      "model_id": "RSF_Zero",
+      "scenario": "mcar_350permille",
+      "uno_c_mean": 0.6835990582052425,
+      "uno_c_std": 0.003694914534428387,
+      "delta_uno_c": -0.0014107300306299697,
+      "ibs_mean": 0.17758504758188684,
+      "delta_ibs": 0.002573440942698846
+    },
+    {
+      "model_id": "RSF_MICE",
+      "scenario": "mcar_350permille",
+      "uno_c_mean": 0.6832954434687938,
+      "uno_c_std": 0.004025837561435752,
+      "delta_uno_c": -0.0017143447670786571,
+      "ibs_mean": 0.17662238061955227,
+      "delta_ibs": 0.0016107739803642718
+    },
+    {
+      "model_id": "RSF_KNN",
+      "scenario": "mcar_350permille",
+      "uno_c_mean": 0.684236503730515,
+      "uno_c_std": 0.0032027077208368403,
+      "delta_uno_c": -0.0007732845053574078,
+      "ibs_mean": 0.1761360067062623,
+      "delta_ibs": 0.001124400067074316
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "mcar_525permille",
+      "uno_c_mean": 0.6744426676774871,
+      "uno_c_std": 0.006433342532399416,
+      "delta_uno_c": -0.01168507452652734,
+      "ibs_mean": 0.17937885474449203,
+      "delta_ibs": 0.0027525016982720696
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "mcar_525permille",
+      "uno_c_mean": 0.6745490692040959,
+      "uno_c_std": 0.007061948487278949,
+      "delta_uno_c": -0.010088705328067937,
+      "ibs_mean": 0.17935403705108088,
+      "delta_ibs": 0.002684643435630879
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "mcar_525permille",
+      "uno_c_mean": 0.6744457914061235,
+      "uno_c_std": 0.00643002579758337,
+      "delta_uno_c": -0.011681950797890917,
+      "ibs_mean": 0.17937885583922686,
+      "delta_ibs": 0.0027525013821347033
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "mcar_525permille",
+      "uno_c_mean": 0.6743219791389877,
+      "uno_c_std": 0.0077192184995271635,
+      "delta_uno_c": -0.006459040295930696,
+      "ibs_mean": 0.1797651660744482,
+      "delta_ibs": 0.002124509679436587
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "mcar_525permille",
+      "uno_c_mean": 0.6752473472853394,
+      "uno_c_std": 0.008143228474295067,
+      "delta_uno_c": -0.00515461287550989,
+      "ibs_mean": 0.17647380178173086,
+      "delta_ibs": 0.0012524023052568611
+    },
+    {
+      "model_id": "RSF_Zero",
+      "scenario": "mcar_525permille",
+      "uno_c_mean": 0.6773754964585673,
+      "uno_c_std": 0.004552239400749887,
+      "delta_uno_c": -0.007634291777305124,
+      "ibs_mean": 0.1792907733346106,
+      "delta_ibs": 0.004279166695422609
+    },
+    {
+      "model_id": "RSF_MICE",
+      "scenario": "mcar_525permille",
+      "uno_c_mean": 0.6757978893865538,
+      "uno_c_std": 0.008176590580474163,
+      "delta_uno_c": -0.009211898849318612,
+      "ibs_mean": 0.17880264692452238,
+      "delta_ibs": 0.0037910402853343905
+    },
+    {
+      "model_id": "RSF_KNN",
+      "scenario": "mcar_525permille",
+      "uno_c_mean": 0.6780362025439558,
+      "uno_c_std": 0.004168594071479275,
+      "delta_uno_c": -0.0069735856919166395,
+      "ibs_mean": 0.17761242526091203,
+      "delta_ibs": 0.002600818621724038
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "mar_175permille",
+      "uno_c_mean": 0.6868318460852747,
+      "uno_c_std": 0.007564553258572277,
+      "delta_uno_c": 0.0007041038812602984,
+      "ibs_mean": 0.1762411587625737,
+      "delta_ibs": -0.00038519428364625075
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "mar_175permille",
+      "uno_c_mean": 0.6865999766700391,
+      "uno_c_std": 0.007414491617548785,
+      "delta_uno_c": 0.0019622021378753463,
+      "ibs_mean": 0.17626989889116176,
+      "delta_ibs": -0.00039949472428824073
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "mar_175permille",
+      "uno_c_mean": 0.6868292187651778,
+      "uno_c_std": 0.007569235444509423,
+      "delta_uno_c": 0.0007014765611633722,
+      "ibs_mean": 0.17624115964234754,
+      "delta_ibs": -0.0003851948147446105
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "mar_175permille",
+      "uno_c_mean": 0.6834879252032232,
+      "uno_c_std": 0.006478256225594992,
+      "delta_uno_c": 0.0027069057683047903,
+      "ibs_mean": 0.1769427723272274,
+      "delta_ibs": -0.0006978840677842046
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "mar_175permille",
+      "uno_c_mean": 0.680946483429459,
+      "uno_c_std": 0.00658733120507872,
+      "delta_uno_c": 0.0005445232686096535,
+      "ibs_mean": 0.17505594181215248,
+      "delta_ibs": -0.0001654576643215222
+    },
+    {
+      "model_id": "RSF_Zero",
+      "scenario": "mar_175permille",
+      "uno_c_mean": 0.6843116077960721,
+      "uno_c_std": 0.002674443577709587,
+      "delta_uno_c": -0.0006981804398003,
+      "ibs_mean": 0.17576796478216652,
+      "delta_ibs": 0.0007563581429785304
+    },
+    {
+      "model_id": "RSF_MICE",
+      "scenario": "mar_175permille",
+      "uno_c_mean": 0.6833997197842061,
+      "uno_c_std": 0.001433741728784924,
+      "delta_uno_c": -0.0016100684516663355,
+      "ibs_mean": 0.17552445835481953,
+      "delta_ibs": 0.0005128517156315349
+    },
+    {
+      "model_id": "RSF_KNN",
+      "scenario": "mar_175permille",
+      "uno_c_mean": 0.6833583158634357,
+      "uno_c_std": 0.0007849485850820977,
+      "delta_uno_c": -0.0016514723724367908,
+      "ibs_mean": 0.17540399448565447,
+      "delta_ibs": 0.0003923878464664743
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "mar_350permille",
+      "uno_c_mean": 0.6784525326091319,
+      "uno_c_std": 0.010584436152721859,
+      "delta_uno_c": -0.007675209594882548,
+      "ibs_mean": 0.1777274123910215,
+      "delta_ibs": 0.001101059344801536
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "mar_350permille",
+      "uno_c_mean": 0.6777684806251406,
+      "uno_c_std": 0.010655366536030692,
+      "delta_uno_c": -0.006869293907023177,
+      "ibs_mean": 0.17775905691147437,
+      "delta_ibs": 0.0010896632960243624
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "mar_350permille",
+      "uno_c_mean": 0.6784525326091319,
+      "uno_c_std": 0.010584436152721859,
+      "delta_uno_c": -0.007675209594882548,
+      "ibs_mean": 0.17772741293165498,
+      "delta_ibs": 0.0011010584745628216
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "mar_350permille",
+      "uno_c_mean": 0.6772365460942723,
+      "uno_c_std": 0.010568158287711602,
+      "delta_uno_c": -0.003544473340646115,
+      "ibs_mean": 0.1786454338333013,
+      "delta_ibs": 0.0010047774382896946
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "mar_350permille",
+      "uno_c_mean": 0.678377152628837,
+      "uno_c_std": 0.00848679241399225,
+      "delta_uno_c": -0.002024807532012285,
+      "ibs_mean": 0.17544975682218128,
+      "delta_ibs": 0.00022835734570728072
+    },
+    {
+      "model_id": "RSF_Zero",
+      "scenario": "mar_350permille",
+      "uno_c_mean": 0.6820017333163149,
+      "uno_c_std": 0.0032054689522399912,
+      "delta_uno_c": -0.003008054919557579,
+      "ibs_mean": 0.17749702735265385,
+      "delta_ibs": 0.002485420713465858
+    },
+    {
+      "model_id": "RSF_MICE",
+      "scenario": "mar_350permille",
+      "uno_c_mean": 0.6795997144670863,
+      "uno_c_std": 0.004465141704463519,
+      "delta_uno_c": -0.005410073768786106,
+      "ibs_mean": 0.17707052664306447,
+      "delta_ibs": 0.0020589200038764743
+    },
+    {
+      "model_id": "RSF_KNN",
+      "scenario": "mar_350permille",
+      "uno_c_mean": 0.6816249361049875,
+      "uno_c_std": 0.0027569895012051634,
+      "delta_uno_c": -0.0033848521308849078,
+      "ibs_mean": 0.17614209956137428,
+      "delta_ibs": 0.0011304929221862825
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "mar_525permille",
+      "uno_c_mean": 0.6685306604363872,
+      "uno_c_std": 0.006552208356305397,
+      "delta_uno_c": -0.0175970817676272,
+      "ibs_mean": 0.1813377849824652,
+      "delta_ibs": 0.004711431936245236
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "mar_525permille",
+      "uno_c_mean": 0.6682391054157207,
+      "uno_c_std": 0.007127686058036419,
+      "delta_uno_c": -0.016398669116443054,
+      "ibs_mean": 0.18137468516498242,
+      "delta_ibs": 0.00470529154953242
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "mar_525permille",
+      "uno_c_mean": 0.6685306604363872,
+      "uno_c_std": 0.006552208356305397,
+      "delta_uno_c": -0.0175970817676272,
+      "ibs_mean": 0.1813377855889501,
+      "delta_ibs": 0.004711431131857957
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "mar_525permille",
+      "uno_c_mean": 0.6698777049229112,
+      "uno_c_std": 0.007646120179592931,
+      "delta_uno_c": -0.010903314512007212,
+      "ibs_mean": 0.18119018867928366,
+      "delta_ibs": 0.0035495322842720445
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "mar_525permille",
+      "uno_c_mean": 0.6749296059687742,
+      "uno_c_std": 0.006712533142331411,
+      "delta_uno_c": -0.005472354192075146,
+      "ibs_mean": 0.17672867561694716,
+      "delta_ibs": 0.0015072761404731627
+    },
+    {
+      "model_id": "RSF_Zero",
+      "scenario": "mar_525permille",
+      "uno_c_mean": 0.6747931522942285,
+      "uno_c_std": 0.005788912860664231,
+      "delta_uno_c": -0.010216635941643903,
+      "ibs_mean": 0.17996168328093654,
+      "delta_ibs": 0.004950076641748541
+    },
+    {
+      "model_id": "RSF_MICE",
+      "scenario": "mar_525permille",
+      "uno_c_mean": 0.6747175376776644,
+      "uno_c_std": 0.005651135280231664,
+      "delta_uno_c": -0.010292250558208038,
+      "ibs_mean": 0.17940466909390787,
+      "delta_ibs": 0.004393062454719876
+    },
+    {
+      "model_id": "RSF_KNN",
+      "scenario": "mar_525permille",
+      "uno_c_mean": 0.6716952290585526,
+      "uno_c_std": 0.005041500409142124,
+      "delta_uno_c": -0.013314559177319829,
+      "ibs_mean": 0.17878586461332646,
+      "delta_ibs": 0.0037742579741384674
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "mnar_175permille",
+      "uno_c_mean": 0.6824727395203163,
+      "uno_c_std": 0.0061544200451891925,
+      "delta_uno_c": -0.0036550026836981164,
+      "ibs_mean": 0.17804364158922284,
+      "delta_ibs": 0.0014172885430028814
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "mnar_175permille",
+      "uno_c_mean": 0.6820099481253182,
+      "uno_c_std": 0.006658805436153282,
+      "delta_uno_c": -0.002627826406845557,
+      "ibs_mean": 0.17801325815696117,
+      "delta_ibs": 0.0013438645415111694
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "mnar_175permille",
+      "uno_c_mean": 0.6824727395203163,
+      "uno_c_std": 0.0061544200451891925,
+      "delta_uno_c": -0.0036550026836981164,
+      "ibs_mean": 0.17804364258030775,
+      "delta_ibs": 0.0014172881232155932
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "mnar_175permille",
+      "uno_c_mean": 0.6782320801797687,
+      "uno_c_std": 0.00767145717895143,
+      "delta_uno_c": -0.0025489392551497625,
+      "ibs_mean": 0.17875295365009058,
+      "delta_ibs": 0.00111229725507897
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "mnar_175permille",
+      "uno_c_mean": 0.6781022023702366,
+      "uno_c_std": 0.007315539553749783,
+      "delta_uno_c": -0.0022997577906127553,
+      "ibs_mean": 0.17574340754025858,
+      "delta_ibs": 0.0005220080637845792
+    },
+    {
+      "model_id": "RSF_Zero",
+      "scenario": "mnar_175permille",
+      "uno_c_mean": 0.6824957951120755,
+      "uno_c_std": 0.0016624241933632508,
+      "delta_uno_c": -0.002513993123796965,
+      "ibs_mean": 0.17746535651211212,
+      "delta_ibs": 0.002453749872924127
+    },
+    {
+      "model_id": "RSF_MICE",
+      "scenario": "mnar_175permille",
+      "uno_c_mean": 0.6838395502244724,
+      "uno_c_std": 0.0014900619147957188,
+      "delta_uno_c": -0.0011702380114000377,
+      "ibs_mean": 0.17630367217486817,
+      "delta_ibs": 0.0012920655356801758
+    },
+    {
+      "model_id": "RSF_KNN",
+      "scenario": "mnar_175permille",
+      "uno_c_mean": 0.6848716832178138,
+      "uno_c_std": 0.0015169986918382717,
+      "delta_uno_c": -0.00013810501805866515,
+      "ibs_mean": 0.17583836569641628,
+      "delta_ibs": 0.0008267590572282879
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "mnar_350permille",
+      "uno_c_mean": 0.6739727734192562,
+      "uno_c_std": 0.006984387562605861,
+      "delta_uno_c": -0.012154968784758191,
+      "ibs_mean": 0.18096867720588097,
+      "delta_ibs": 0.004342324159661015
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "mnar_350permille",
+      "uno_c_mean": 0.6736056962534018,
+      "uno_c_std": 0.007120109930472218,
+      "delta_uno_c": -0.011032078278761959,
+      "ibs_mean": 0.1808858102376628,
+      "delta_ibs": 0.004216416622212782
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "mnar_350permille",
+      "uno_c_mean": 0.6739727734192562,
+      "uno_c_std": 0.006984387562605861,
+      "delta_uno_c": -0.012154968784758191,
+      "ibs_mean": 0.18096867817167764,
+      "delta_ibs": 0.004342323714585483
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "mnar_350permille",
+      "uno_c_mean": 0.6721583205578866,
+      "uno_c_std": 0.009355065471034464,
+      "delta_uno_c": -0.00862269887703182,
+      "ibs_mean": 0.18058375250150635,
+      "delta_ibs": 0.002943096106494736
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "mnar_350permille",
+      "uno_c_mean": 0.6737501588586097,
+      "uno_c_std": 0.007170609039401187,
+      "delta_uno_c": -0.006651801302239635,
+      "ibs_mean": 0.1765272459691609,
+      "delta_ibs": 0.0013058464926868907
+    },
+    {
+      "model_id": "RSF_Zero",
+      "scenario": "mnar_350permille",
+      "uno_c_mean": 0.672874825297881,
+      "uno_c_std": 0.0032579802793713908,
+      "delta_uno_c": -0.012134962937991434,
+      "ibs_mean": 0.18060016525454878,
+      "delta_ibs": 0.005588558615360784
+    },
+    {
+      "model_id": "RSF_MICE",
+      "scenario": "mnar_350permille",
+      "uno_c_mean": 0.6728250984803589,
+      "uno_c_std": 0.0015275189702221748,
+      "delta_uno_c": -0.012184689755513567,
+      "ibs_mean": 0.18003442572397507,
+      "delta_ibs": 0.005022819084787078
+    },
+    {
+      "model_id": "RSF_KNN",
+      "scenario": "mnar_350permille",
+      "uno_c_mean": 0.6723224912311614,
+      "uno_c_std": 0.003633362229266188,
+      "delta_uno_c": -0.012687297004711051,
+      "ibs_mean": 0.17861049714824154,
+      "delta_ibs": 0.003598890509053543
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "mnar_525permille",
+      "uno_c_mean": 0.6681325507279923,
+      "uno_c_std": 0.007670784418772229,
+      "delta_uno_c": -0.017995191476022132,
+      "ibs_mean": 0.1823658525027059,
+      "delta_ibs": 0.005739499456485941
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "mnar_525permille",
+      "uno_c_mean": 0.6676770510464594,
+      "uno_c_std": 0.008133870021871848,
+      "delta_uno_c": -0.016960723485704432,
+      "ibs_mean": 0.1821834727901464,
+      "delta_ibs": 0.005514079174696401
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "mnar_525permille",
+      "uno_c_mean": 0.6681325507279923,
+      "uno_c_std": 0.007670784418772229,
+      "delta_uno_c": -0.017995191476022132,
+      "ibs_mean": 0.1823658530585456,
+      "delta_ibs": 0.005739498601453452
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "mnar_525permille",
+      "uno_c_mean": 0.6680457005058744,
+      "uno_c_std": 0.008344109961429744,
+      "delta_uno_c": -0.012735318929044004,
+      "ibs_mean": 0.18156866386928697,
+      "delta_ibs": 0.003928007474275352
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "mnar_525permille",
+      "uno_c_mean": 0.6700598715803383,
+      "uno_c_std": 0.005946672767998975,
+      "delta_uno_c": -0.010342088580511,
+      "ibs_mean": 0.1770768592113701,
+      "delta_ibs": 0.0018554597348960922
+    },
+    {
+      "model_id": "RSF_Zero",
+      "scenario": "mnar_525permille",
+      "uno_c_mean": 0.6553863713376704,
+      "uno_c_std": 0.005681616250894074,
+      "delta_uno_c": -0.029623416898202026,
+      "ibs_mean": 0.18324739739311044,
+      "delta_ibs": 0.008235790753922445
+    },
+    {
+      "model_id": "RSF_MICE",
+      "scenario": "mnar_525permille",
+      "uno_c_mean": 0.6531726963387658,
+      "uno_c_std": 0.0066112097691095936,
+      "delta_uno_c": -0.031837091897106595,
+      "ibs_mean": 0.18336489009917759,
+      "delta_ibs": 0.008353283459989591
+    },
+    {
+      "model_id": "RSF_KNN",
+      "scenario": "mnar_525permille",
+      "uno_c_mean": 0.6540480248936497,
+      "uno_c_std": 0.006913264685308443,
+      "delta_uno_c": -0.03096176334222278,
+      "ibs_mean": 0.1828852635714043,
+      "delta_ibs": 0.00787365693221631
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "mrna_drop",
+      "uno_c_mean": 0.6536481158965612,
+      "uno_c_std": 0.01724464895708203,
+      "delta_uno_c": -0.03247962630745316,
+      "ibs_mean": 0.18026570926551608,
+      "delta_ibs": 0.0036393562192961193
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "mrna_drop",
+      "uno_c_mean": 0.6542964951735936,
+      "uno_c_std": 0.016874568099593746,
+      "delta_uno_c": -0.030341279358570228,
+      "ibs_mean": 0.18003878926275604,
+      "delta_ibs": 0.0033693956473060394
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "mrna_drop",
+      "uno_c_mean": 0.6370685296272658,
+      "uno_c_std": 0.017351559876490757,
+      "delta_uno_c": -0.04905921257674861,
+      "ibs_mean": 0.18430020073430795,
+      "delta_ibs": 0.00767384627721579
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "mrna_drop",
+      "uno_c_mean": 0.6560655173024353,
+      "uno_c_std": 0.006954572952552134,
+      "delta_uno_c": -0.02471550213248308,
+      "ibs_mean": 0.17903066864414746,
+      "delta_ibs": 0.0013900122491358469
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "mrna_drop",
+      "uno_c_mean": 0.6600832850799904,
+      "uno_c_std": 0.006486379426400289,
+      "delta_uno_c": -0.02031867508085894,
+      "ibs_mean": 0.17946745992833263,
+      "delta_ibs": 0.00424606045185863
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "cna_drop",
+      "uno_c_mean": 0.675633362050691,
+      "uno_c_std": 0.002257955330965602,
+      "delta_uno_c": -0.01049438015332338,
+      "ibs_mean": 0.1804567524307243,
+      "delta_ibs": 0.0038303993845043294
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "cna_drop",
+      "uno_c_mean": 0.6744597443616989,
+      "uno_c_std": 0.0025337337876310817,
+      "delta_uno_c": -0.010178030170464925,
+      "ibs_mean": 0.18052407838970747,
+      "delta_ibs": 0.003854684774257461
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "cna_drop",
+      "uno_c_mean": 0.6594323720868623,
+      "uno_c_std": 0.0026303910965007654,
+      "delta_uno_c": -0.026695370117152062,
+      "ibs_mean": 0.18257097537441896,
+      "delta_ibs": 0.005944620917326809
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "cna_drop",
+      "uno_c_mean": 0.6693140341015033,
+      "uno_c_std": 0.005674740819849857,
+      "delta_uno_c": -0.01146698533341517,
+      "ibs_mean": 0.18112465624530816,
+      "delta_ibs": 0.003483999850296543
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "cna_drop",
+      "uno_c_mean": 0.6698795288022559,
+      "uno_c_std": 0.004237188792636743,
+      "delta_uno_c": -0.010522431358593431,
+      "ibs_mean": 0.17674629697156896,
+      "delta_ibs": 0.0015248974950949623
+    },
+    {
+      "model_id": "MODEL0013",
+      "scenario": "dual_omics_drop",
+      "uno_c_mean": 0.6293604244246308,
+      "uno_c_std": 0.01720607048462838,
+      "delta_uno_c": -0.0567673177793836,
+      "ibs_mean": 0.1843765706987906,
+      "delta_ibs": 0.00775021765257064
+    },
+    {
+      "model_id": "MODEL0018",
+      "scenario": "dual_omics_drop",
+      "uno_c_mean": 0.6289163920345825,
+      "uno_c_std": 0.01751022130039805,
+      "delta_uno_c": -0.055721382497581295,
+      "ibs_mean": 0.18439012671608568,
+      "delta_ibs": 0.007720733100635674
+    },
+    {
+      "model_id": "MODEL0019",
+      "scenario": "dual_omics_drop",
+      "uno_c_mean": 0.6089255314358446,
+      "uno_c_std": 0.019299627153788294,
+      "delta_uno_c": -0.0772022107681698,
+      "ibs_mean": 0.19160616131262018,
+      "delta_ibs": 0.014979806855528022
+    },
+    {
+      "model_id": "MODEL0009",
+      "scenario": "dual_omics_drop",
+      "uno_c_mean": 0.6323797044656491,
+      "uno_c_std": 0.004844922394205974,
+      "delta_uno_c": -0.04840131496926936,
+      "ibs_mean": 0.18394138685717054,
+      "delta_ibs": 0.006300730462158927
+    },
+    {
+      "model_id": "MODEL0011",
+      "scenario": "dual_omics_drop",
+      "uno_c_mean": 0.6345480659813872,
+      "uno_c_std": 0.0065513589873037355,
+      "delta_uno_c": -0.04585389417946206,
+      "ibs_mean": 0.18516192416946098,
+      "delta_ibs": 0.00994052469298698
+    }
+  ]
+}

@@ -8,8 +8,8 @@
 ## Execution Summary
 
 - **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), `G03` (`PASS`, `DEC0019`, `2026-11-28`), `G04` (`PASS`, `DEC0002`, `DEC0003`, `2026-11-28`), `G05` (`PASS`, `DEC0004`, `DEC0005`, `2026-11-28`), `G06` (`PASS`, `FEATREL0001–0003`, `2026-11-28`), `G07` (`PASS`, `SPLIT0001`, `DEC0007`, `2026-11-28`), **`G08` (`PASS`, `PP0001`, `REL0001`, `DEC0006`, `2026-11-28`)**, **`G09` (`PASS`, `UD08–16`, `EXP0000_SMOKE`, `CKPT0000`, `2026-11-28`)**, and **`G10` (`PASS`, `EXP0001–0014`, `75/75` Checkpoints, `MODEL0001–0019`, `2026-11-29`)**.
-- **Completed Steps:** `STEP-001`–`STEP-029` **COMPLETE (`G01–G10 PASS`; `EXP0001–0014` Kaggle + `75/75` CPU Reload Verified)** — see [validation_matrix_summary.md](../07_Experiments/validation_matrix_summary.md).
-- **Immediate Action (`STEP-030` -> `G11` Freeze):** Execute remaining `STEP-030` sensitivity & missingness stress runs (`EXP0015–EXP0018`, `Train/Val` only) before locking **`G11` Freeze** (`STEP-031`) prior to `Sealed Test`.
+- **Completed Steps:** `STEP-001`–`STEP-029` **COMPLETE (`G01–G10 PASS`; `EXP0001–0014` Kaggle + `75/75` CPU Reload Verified)**; **`STEP-030` `EXP0017` & `EXP0018` Completed + `EXP0015/0016` Tier 1 Verified & Kaggle Zip Ready** — see [step030_sensitivity_summary.md](../07_Experiments/step030_sensitivity_summary.md).
+- **Immediate Action (`STEP-030` Finish / `STEP-031` -> `G11` Freeze):** Optionally run `EXP0015–0016` (`MC0013`) on Kaggle GPU (`S11_STEP030_kaggle_train_val.zip`) OR freeze winning validation models & thresholds (`G11` PASS) to unseal `Sealed Test` once (`STEP-032–036`).
 - **Active Open Decisions Blocking Future Gates:** `UD17–UD20`, `UD22–UD24` (`S13–S16`).
 
 ## Gate Status Overview

@@ -1,0 +1,40 @@
+experiment_id: EXP0015
+research_question_id: RQ1;RQ2
+comparison_factor: 'Preprocessing ablation (PP0002: iterative_ridge/knn imputation,
+  quantile/std scaling, top_k in {1024,2048,4096})'
+parent_comparison: EXP0010
+approval_record: DEC0004;DEC0005;DEC0006;DEC0016;G09_PASS;G10_PASS
+source_commit: 9589ccc
+release_id: REL0001
+manifest_sha256: 69B57A95994EB9BE78DAC3F8032632A83CCAD2BAB0E3BC15167B86219F6D1524
+feature_map_sha256: 3F74BDE28A791BD22892D7348ED75BC1CD73DD4725CEF20062561FE0C849FCAB
+model:
+  candidate_id: MC0013
+  tier: Sensitivity_PP0002
+  fusion_type: Bidirectional_CrossAttn_Plus_SigmoidGate
+  loss_family: cox_ph
+  architecture_mode: cross_attn_gated
+  tokenizer_mode: plr
+  missing_policy: mask_key
+  parent_experiment: EXP0010
+training:
+  mode: multiseed
+  seeds:
+  - 42
+  - 101
+  - 202
+  - 303
+  - 404
+  early_stopping_partition: val
+  deterministic_mode: true
+  compute_target: kaggle_gpu
+  n_trials: 0
+  patience: 20
+  max_epochs: 120
+evaluation:
+  horizons_months:
+  - 36
+  - 60
+  - 120
+  bootstrap_resamples: 1000
+  zero_test_access: true

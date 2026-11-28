@@ -68,10 +68,14 @@ def _build_neural_model(
     params: Mapping[str, Any],
     device: str | torch.device,
 ) -> MultimodalSurvivalNet:
-    cat_names = manifest["schema"]["categorical_feature_names"]
-    vocab_map = manifest["schema"]["categorical_vocab_sizes"]
-    clin_vocabs = [int(vocab_map[c]) for c in cat_names[:7]]
-    mol_vocabs = [int(vocab_map[c]) for c in cat_names[7:]]
+    schema = manifest["schema"]
+    cat_names = schema["categorical_feature_names"]
+    vocab_map = schema["categorical_vocab_sizes"]
+    n_clin_num = int(schema.get("n_clin_num", 5))
+    n_mol_num = int(schema.get("n_mol_num", 1))
+    n_clin_cat = int(schema.get("n_clin_cat", 7))
+    clin_vocabs = [int(vocab_map[c]) for c in cat_names[:n_clin_cat]]
+    mol_vocabs = [int(vocab_map[c]) for c in cat_names[n_clin_cat:]]
     if loss_family == "cox_ph":
         out_dim = 1
     elif loss_family == "logistic_hazard":
@@ -85,8 +89,8 @@ def _build_neural_model(
     return MultimodalSurvivalNet(
         clin_cat_vocab_sizes=clin_vocabs,
         mol_cat_vocab_sizes=mol_vocabs,
-        n_clin_num=5,
-        n_mol_num=1,
+        n_clin_num=n_clin_num,
+        n_mol_num=n_mol_num,
         mrna_dim=mrna_dim,
         cna_dim=cna_dim,
         d_model=int(params.get("d_model", 64)),

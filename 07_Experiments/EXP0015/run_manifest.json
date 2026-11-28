@@ -1,0 +1,7 @@
+{
+  "experiment_id": "EXP0015",
+  "config_sha256": "5518F27A7249D49580C57EDE181C4AC11C1BD4190EFB0BAA4791DC7506FC5533",
+  "source_commit": "9589ccc",
+  "zero_test_access": true,
+  "status": "Materialized_Tier1Verified_KaggleT5Ready"
+}

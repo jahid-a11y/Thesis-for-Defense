@@ -1,0 +1,7 @@
+{
+  "experiment_id": "EXP0018",
+  "config_sha256": "11AC2D8BD11D80280C756A6EED71E01B78A2602F8334CB221319C5818B764CE3",
+  "source_commit": "9589ccc",
+  "zero_test_access": true,
+  "status": "Completed_Val_Stress"
+}

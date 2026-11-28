@@ -36,18 +36,32 @@ class TabularTransformState:
     omics_svd_k: int
 
     def transform_clinical(self, part: PartitionData, manifest: Mapping[str, Any]) -> np.ndarray:
-        cat_names = manifest["schema"]["categorical_feature_names"]
-        vocab_map = manifest["schema"]["categorical_vocab_sizes"]
-        clin_vocabs = [int(vocab_map[c]) for c in cat_names[:7]]
-        raw = np.hstack([part.numeric[:, :5], part.missing_flags[:, :5], _one_hot_cats(part.categorical_ids[:, :7], clin_vocabs)])
+        schema = manifest["schema"]
+        cat_names = schema["categorical_feature_names"]
+        vocab_map = schema["categorical_vocab_sizes"]
+        n_clin_num = int(schema.get("n_clin_num", 5))
+        n_clin_cat = int(schema.get("n_clin_cat", 7))
+        clin_vocabs = [int(vocab_map[c]) for c in cat_names[:n_clin_cat]]
+        raw = np.hstack([
+            part.numeric[:, :n_clin_num],
+            part.missing_flags[:, :n_clin_num],
+            _one_hot_cats(part.categorical_ids[:, :n_clin_cat], clin_vocabs),
+        ])
         return self.clin_vt.transform(raw).astype(np.float32)
 
     def transform_multimodal(self, part: PartitionData, manifest: Mapping[str, Any]) -> np.ndarray:
-        cat_names = manifest["schema"]["categorical_feature_names"]
-        vocab_map = manifest["schema"]["categorical_vocab_sizes"]
-        mol_vocabs = [int(vocab_map[c]) for c in cat_names[7:]]
+        schema = manifest["schema"]
+        cat_names = schema["categorical_feature_names"]
+        vocab_map = schema["categorical_vocab_sizes"]
+        n_clin_num = int(schema.get("n_clin_num", 5))
+        n_clin_cat = int(schema.get("n_clin_cat", 7))
+        mol_vocabs = [int(vocab_map[c]) for c in cat_names[n_clin_cat:]]
         clin_part = self.transform_clinical(part, manifest)
-        struct_mol = np.hstack([part.numeric[:, 5:6], part.missing_flags[:, 5:6], _one_hot_cats(part.categorical_ids[:, 7:], mol_vocabs)])
+        struct_mol = np.hstack([
+            part.numeric[:, n_clin_num:],
+            part.missing_flags[:, n_clin_num:],
+            _one_hot_cats(part.categorical_ids[:, n_clin_cat:], mol_vocabs),
+        ])
 
         if self.omics_svd_k > 0 and self.rna_svd is not None and self.cna_svd is not None:
             rna_feat = self.rna_svd.transform(part.mrna).astype(np.float32)
@@ -74,12 +88,19 @@ def fit_tabular_transforms(
     if tr.partition.strip().lower() != "train":
         raise PermissionError(f"Tabular feature transforms must be fitted strictly on 'train' (got {tr.partition!r}).")
 
-    cat_names = manifest["schema"]["categorical_feature_names"]
-    vocab_map = manifest["schema"]["categorical_vocab_sizes"]
-    clin_vocabs = [int(vocab_map[c]) for c in cat_names[:7]]
-    mol_vocabs = [int(vocab_map[c]) for c in cat_names[7:]]
+    schema = manifest["schema"]
+    cat_names = schema["categorical_feature_names"]
+    vocab_map = schema["categorical_vocab_sizes"]
+    n_clin_num = int(schema.get("n_clin_num", 5))
+    n_clin_cat = int(schema.get("n_clin_cat", 7))
+    clin_vocabs = [int(vocab_map[c]) for c in cat_names[:n_clin_cat]]
+    mol_vocabs = [int(vocab_map[c]) for c in cat_names[n_clin_cat:]]
 
-    raw_clin = np.hstack([tr.numeric[:, :5], tr.missing_flags[:, :5], _one_hot_cats(tr.categorical_ids[:, :7], clin_vocabs)])
+    raw_clin = np.hstack([
+        tr.numeric[:, :n_clin_num],
+        tr.missing_flags[:, :n_clin_num],
+        _one_hot_cats(tr.categorical_ids[:, :n_clin_cat], clin_vocabs),
+    ])
     clin_vt = VarianceThreshold(threshold=0.0).fit(raw_clin)
     clin_tr = clin_vt.transform(raw_clin)
 
@@ -99,7 +120,11 @@ def fit_tabular_transforms(
 
     full_scaler = None
     if scale_multimodal:
-        struct_mol = np.hstack([tr.numeric[:, 5:6], tr.missing_flags[:, 5:6], _one_hot_cats(tr.categorical_ids[:, 7:], mol_vocabs)])
+        struct_mol = np.hstack([
+            tr.numeric[:, n_clin_num:],
+            tr.missing_flags[:, n_clin_num:],
+            _one_hot_cats(tr.categorical_ids[:, n_clin_cat:], mol_vocabs),
+        ])
         raw_mm = np.hstack([clin_tr, struct_mol, rna_feat, tr.mrna_mask[:, None], cna_feat, tr.cna_mask[:, None]])
         full_scaler = StandardScaler().fit(raw_mm)
 

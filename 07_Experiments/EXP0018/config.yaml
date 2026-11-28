@@ -1,0 +1,37 @@
+experiment_id: EXP0018
+research_question_id: RQ2;RQ3
+comparison_factor: MCAR/MAR/MNAR clinical corruption (17.5/35.0/52.5%) + MICE/kNN
+  vs native tokens + whole-omics block dropout (mRNA=0, CNA=0)
+parent_comparison: EXP0010;EXP0008;EXP0009;EXP0014;EXP0003
+approval_record: DEC0004;DEC0005;DEC0006;DEC0016;G09_PASS;G10_PASS
+source_commit: 9589ccc
+release_id: REL0001
+manifest_sha256: 69B57A95994EB9BE78DAC3F8032632A83CCAD2BAB0E3BC15167B86219F6D1524
+feature_map_sha256: 3F74BDE28A791BD22892D7348ED75BC1CD73DD4725CEF20062561FE0C849FCAB
+model:
+  candidate_id: MC0013
+  tier: Stress_Missingness_BlockDrop
+  fusion_type: Frozen_Inference_Stress_Suite
+  loss_family: cox_ph
+  architecture_mode: cross_attn_gated
+training:
+  mode: sensitivity_eval
+  seeds:
+  - 42
+  - 101
+  - 202
+  - 303
+  - 404
+  early_stopping_partition: val
+  deterministic_mode: true
+  compute_target: frozen_cpu_eval
+  n_trials: 0
+  patience: 20
+  max_epochs: 120
+evaluation:
+  horizons_months:
+  - 36
+  - 60
+  - 120
+  bootstrap_resamples: 1000
+  zero_test_access: true

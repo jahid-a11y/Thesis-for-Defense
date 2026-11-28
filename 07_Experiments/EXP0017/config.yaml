@@ -1,0 +1,37 @@
+experiment_id: EXP0017
+research_question_id: UD05
+comparison_factor: 'Endpoint boundary sensitivity: Stage 0-3 exclusion (n_train=5,
+  n_val=3 Stage IV) and T=0 eps=0.01 audit (3 recurred -> 1978)'
+parent_comparison: EXP0010;EXP0011;EXP0003
+approval_record: DEC0004;DEC0005;DEC0006;DEC0016;G09_PASS;G10_PASS
+source_commit: 9589ccc
+release_id: REL0001
+manifest_sha256: 69B57A95994EB9BE78DAC3F8032632A83CCAD2BAB0E3BC15167B86219F6D1524
+feature_map_sha256: 3F74BDE28A791BD22892D7348ED75BC1CD73DD4725CEF20062561FE0C849FCAB
+model:
+  candidate_id: MC0013
+  tier: Sensitivity_EndpointBoundary
+  fusion_type: Frozen_Inference_Stage0to3_Boundary
+  loss_family: cox_ph
+  architecture_mode: cross_attn_gated
+training:
+  mode: sensitivity_eval
+  seeds:
+  - 42
+  - 101
+  - 202
+  - 303
+  - 404
+  early_stopping_partition: val
+  deterministic_mode: true
+  compute_target: frozen_cpu_eval
+  n_trials: 0
+  patience: 20
+  max_epochs: 120
+evaluation:
+  horizons_months:
+  - 36
+  - 60
+  - 120
+  bootstrap_resamples: 1000
+  zero_test_access: true

@@ -1,0 +1,9 @@
+{
+  "REL0001_TxSens": {
+    "manifest_sha256": "7D7D19612415872CEBF83CD0A09CB6D6C573B24A2BE1AA123FE556BFC5158381",
+    "n_clin_cat": 11,
+    "top_k": 4096,
+    "tier1_rsf_val_uno_c": 0.6766271802389685,
+    "tier1_rsf_val_ibs": 0.17540267942205817
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "n_train_stage4_excluded": 5,
+  "n_val_stage4_excluded": 3,
+  "val_n_all": 295,
+  "val_n_stage0_3": 292,
+  "stage0_3_comparison": [
+    {
+      "model": "MC0001_ClinCox",
+      "val_all_uno_c": 0.6213597020175998,
+      "val_stage0_3_uno_c": 0.6159757900036926,
+      "delta_uno_c": -0.005383912013907199,
+      "val_all_ibs": 0.18520399746420968,
+      "val_stage0_3_ibs": 0.18479822959864278,
+      "delta_ibs": -0.00040576786556689726
+    },
+    {
+      "model": "MC0003_RSF",
+      "val_all_uno_c": 0.6854484101995785,
+      "val_stage0_3_uno_c": 0.6824819799947374,
+      "delta_uno_c": -0.0029664302048411084,
+      "val_all_ibs": 0.17482637873760404,
+      "val_stage0_3_ibs": 0.173611232132207,
+      "delta_ibs": -0.0012151466053970383
+    },
+    {
+      "model": "MC0011_EarlyConcat",
+      "val_all_uno_c": 0.6878215193042194,
+      "val_stage0_3_uno_c": 0.6875753159787601,
+      "delta_uno_c": -0.00024620332545932655,
+      "val_all_ibs": 0.1758791156251804,
+      "val_stage0_3_ibs": 0.17425353710319977,
+      "delta_ibs": -0.0016255785219806418
+    },
+    {
+      "model": "MC0012_LateFusion",
+      "val_all_uno_c": 0.6840516219774392,
+      "val_stage0_3_uno_c": 0.6832776210272306,
+      "delta_uno_c": -0.0007740009502086309,
+      "val_all_ibs": 0.17409105097537864,
+      "val_stage0_3_ibs": 0.1727954890236208,
+      "delta_ibs": -0.0012955619517578398
+    },
+    {
+      "model": "MC0013_CrossAttnGate",
+      "val_all_uno_c": 0.6943075601555526,
+      "val_stage0_3_uno_c": 0.6937033243830384,
+      "delta_uno_c": -0.0006042357725142278,
+      "val_all_ibs": 0.17290982246877148,
+      "val_stage0_3_ibs": 0.17132731306051913,
+      "delta_ibs": -0.0015825094082523583
+    },
+    {
+      "model": "MC0014_LogisticHazard",
+      "val_all_uno_c": 0.6871913651292724,
+      "val_stage0_3_uno_c": 0.68505028483415,
+      "delta_uno_c": -0.0021410802951223884,
+      "val_all_ibs": 0.17390088407838453,
+      "val_stage0_3_ibs": 0.17240288568651713,
+      "delta_ibs": -0.0014979983918674
+    }
+  ],
+  "raw_ds0001_t0_recurred_count": 3,
+  "t0_recurred_eps001_cohort_total": 1978
+}

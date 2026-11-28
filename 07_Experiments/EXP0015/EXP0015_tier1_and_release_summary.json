@@ -1,0 +1,23 @@
+{
+  "PP0002_iter_quantile_4096": {
+    "manifest_sha256": "376BFA83347AE230E173889F97F2AD9F2DDDBDD0092498FC5D4C2E959BA54062",
+    "n_clin_cat": 7,
+    "top_k": 4096,
+    "tier1_rsf_val_uno_c": 0.6779369463149111,
+    "tier1_rsf_val_ibs": 0.17553306713021186
+  },
+  "PP0002_knn_std_2048": {
+    "manifest_sha256": "B88FF9F3B4BC5D34483CA392A220FE5276D04A5D4C7EE02DADF43D8417286492",
+    "n_clin_cat": 7,
+    "top_k": 2048,
+    "tier1_rsf_val_uno_c": 0.6777341395323967,
+    "tier1_rsf_val_ibs": 0.17674345474494876
+  },
+  "PP0002_median_std_1024": {
+    "manifest_sha256": "8569D8B4DAE0E6054C0FEC78983148D3CF0966AB6648786C4A9C5790D8CD76C7",
+    "n_clin_cat": 7,
+    "top_k": 1024,
+    "tier1_rsf_val_uno_c": 0.6612444905964092,
+    "tier1_rsf_val_ibs": 0.1789486001018134
+  }
+}
