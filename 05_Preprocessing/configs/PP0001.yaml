@@ -1,0 +1,62 @@
+# PP0001 Fit-Isolated Preprocessing Configuration (STEP-019 / UD06)
+# Strictly design-only until SPLIT0001 locks at STEP-020 (G07 PASS). Fit occurs ONLY in STEP-021.
+preprocessing_id: PP0001
+version: v1.0.0
+feature_release_id: FEATREL0001
+dataset_id: DS0001
+leakage_blacklist_sha256: D8D4291BE579A4FAA2BCEF62454C4A66CCEB047A7C1AD688A0D8BE5B276948A7
+feature_map_sha256: 3F74BDE28A791BD22892D7348ED75BC1CD73DD4725CEF20062561FE0C849FCAB
+fit_partition: train_only
+seed: 42
+status: Design_Verified_SyntheticTestsOnly_Pending_UD06_And_STEP020_Split
+
+clinical:
+  numeric_columns:
+    - AGE_AT_DIAGNOSIS
+    - TUMOR_SIZE
+    - LYMPH_NODES_EXAMINED_POSITIVE
+    - NPI
+    - NPI_CANONICAL
+    - TMB_NONSYNONYMOUS
+  categorical_columns:
+    - GRADE
+    - TUMOR_STAGE
+    - CELLULARITY
+    - INFERRED_MENOPAUSAL_STATE
+    - LATERALITY
+    - HISTOLOGICAL_SUBTYPE
+    - ONCOTREE_CODE
+    - ER_STATUS
+    - ER_IHC
+    - PR_STATUS
+    - HER2_STATUS
+    - HER2_SNP6
+    - THREEGENE
+    - CLAUDIN_SUBTYPE
+    - INTCLUST
+  log1p_columns:
+    - TUMOR_SIZE
+    - LYMPH_NODES_EXAMINED_POSITIVE
+    - TMB_NONSYNONYMOUS
+  imputer_strategy: median          # STEP-030 ablations: [knn, iterative_ridge]
+  scaler_strategy: standard         # STEP-030 ablations: [robust, quantile]
+  min_cat_freq: 5
+  special_tokens:
+    MISSING: 0
+    UNK: 1
+
+omics:
+  mrna:
+    max_nan_rate_train: 0.20
+    winsor_quantiles: [0.001, 0.999]
+    filter_method: mad              # Strictly unsupervised! Zero outcome correlation!
+    top_k_genes: 4096               # Ablation grid: [1024, 2048, 4096]
+    scale_mode: zscore
+    emit_block_mask: true
+  cna:
+    max_nan_rate_train: 0.20
+    winsor_quantiles: [0.0, 1.0]    # Discrete GISTIC {-2,-1,0,1,2}
+    filter_method: mad
+    top_k_genes: 4096
+    scale_mode: zscore
+    emit_block_mask: true
