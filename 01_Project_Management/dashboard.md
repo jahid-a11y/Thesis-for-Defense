@@ -7,10 +7,10 @@
 
 ## Execution Summary
 
-- **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), `G03` (`PASS`, `DEC0019`, `2026-11-28`), `G04` (`PASS`, `DEC0002`, `DEC0003`, `2026-11-28`), `G05` (`PASS`, `DEC0004`, `DEC0005`, `2026-11-28`), `G06` (`PASS`, `FEATREL0001–0003`, `2026-11-28`), `G07` (`PASS`, `SPLIT0001`, `DEC0007`, `2026-11-28`), and **`G08` (`PASS`, `PP0001`, `REL0001`, `DEC0006`, `2026-11-28`)**.
-- **Completed Steps:** `STEP-001`–`STEP-025` **COMPLETE (`G01–G08 PASS`; Modular `src/relapse_net/` + `53/53` Tests Passing)**; **`STEP-026` Kaggle GPU Execution PASS** ([EXP0000_SMOKE_summary.json](../07_Experiments/EXP0000_SMOKE/EXP0000_SMOKE_summary.json), `CKPT0000` `0.0` restore diff on `Tesla T4`).
-- **Immediate Action (`G09` Sign-Off -> `STEP-027–028`):** Confirm Method Reviewer + Researcher + Supervisor **`G09 PASS`** sign-off on [G09_assessment_2026-11-28.md](./reviews/G09_assessment_2026-11-28.md) to unlock **`S11 / STEP-027–028`** full training & validation hyperparameter tuning.
-- **Active Open Decisions Blocking Future Gates:** Formal Supervisor/Reviewer ratification on `UD08–UD16` (`G09`); `UD17–UD20`, `UD22–UD24` (`S13–S16`).
+- **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), `G03` (`PASS`, `DEC0019`, `2026-11-28`), `G04` (`PASS`, `DEC0002`, `DEC0003`, `2026-11-28`), `G05` (`PASS`, `DEC0004`, `DEC0005`, `2026-11-28`), `G06` (`PASS`, `FEATREL0001–0003`, `2026-11-28`), `G07` (`PASS`, `SPLIT0001`, `DEC0007`, `2026-11-28`), **`G08` (`PASS`, `PP0001`, `REL0001`, `DEC0006`, `2026-11-28`)**, and **`G09` (`PASS`, `UD08–16`, `EXP0000_SMOKE`, `CKPT0000`, `2026-11-28`)**.
+- **Completed Steps:** `STEP-001`–`STEP-026` **COMPLETE (`G01–G09 PASS`; Kaggle GPU `Tesla T4` `EXP0000_SMOKE` + `CKPT0000` `0.0` Restore Diff Verified `b5f1b9d`)**.
+- **Immediate Action (`S11 / STEP-027–028`):** Register immutable `EXP0001–EXP0014` bundles and run fair `25`-trial Optuna `Val`-only tuning + `K=5` multi-seed training on **Kaggle GPU** (`zero Test access`).
+- **Active Open Decisions Blocking Future Gates:** `UD17–UD20`, `UD22–UD24` (`S13–S16`).
 
 ## Gate Status Overview
 
@@ -24,5 +24,5 @@
 | `G06` Bio coherence & `FEATREL` | **`PASS`** (`2026-11-28`) | [G06_assessment_2026-11-28.md](./reviews/G06_assessment_2026-11-28.md), [feature_releases.csv](../04_Features_Endpoints/feature_releases.csv), [endpoint_audit.md](../04_Features_Endpoints/reviews/endpoint_audit.md) |
 | `G07` Grouped split `SPLIT0001` | **`PASS`** (`2026-11-28`) | [G07_assessment_2026-11-28.md](./reviews/G07_assessment_2026-11-28.md), [DEC0007.md](./decision_log/DEC0007.md), [report.md](../03_Datasets/splits/SPLIT0001/report.md) |
 | `G08` Train-fitted `REL0001` | **`PASS`** (`2026-11-28`) | [G08_assessment_2026-11-28.md](./reviews/G08_assessment_2026-11-28.md), [DEC0006.md](./decision_log/DEC0006.md), [PP0001.md](../05_Preprocessing/reports/PP0001.md), [releases.csv](../03_Datasets/releases.csv) |
-| `G09` Pipeline & smoke readiness | `NOT ASSESSED` *(Kaggle GPU Smoke PASS; Awaiting Sign-Off)* | [G09_assessment_2026-11-28.md](./reviews/G09_assessment_2026-11-28.md), [EXP0000_SMOKE_summary.json](../07_Experiments/EXP0000_SMOKE/EXP0000_SMOKE_summary.json), [checkpoint_registry.csv](../08_Checkpoints/checkpoint_registry.csv) |
+| `G09` Pipeline & smoke readiness | **`PASS`** (`2026-11-28`) | [G09_assessment_2026-11-28.md](./reviews/G09_assessment_2026-11-28.md), [EXP0000_SMOKE_summary.json](../07_Experiments/EXP0000_SMOKE/EXP0000_SMOKE_summary.json), [checkpoint_registry.csv](../08_Checkpoints/checkpoint_registry.csv) |
 | `G10–G17` | `NOT ASSESSED` | Downstream scientific evidence & assessments in `gates.csv` |

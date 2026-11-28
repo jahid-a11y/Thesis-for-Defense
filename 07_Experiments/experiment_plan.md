@@ -4,7 +4,7 @@
 - **Date:** `2026-11-28`
 - **Owner:** Jahidul Islam (`232-15-258`)
 - **Fixed Data & Compute Contract:** `REL0001` (`Train = 1,385 / Val = 295`, `G08 PASS`); primary training & tuning strictly on **Kaggle GPU** (`DEC0011 / UD11`); **zero `Sealed Test` evaluation prior to `STEP-031` (`G11` Freeze)**.
-- **Status:** `Locked (UD12–UD16 Researcher Confirmed 2026-11-28; Supervisor & Reviewer Ratification Bundled at G09)`
+- **Status:** `Locked & Ratified (UD12–UD16; G09 PASS 2026-11-28)`
 
 ---
 

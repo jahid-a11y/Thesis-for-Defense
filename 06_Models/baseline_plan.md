@@ -3,7 +3,7 @@
 - **Authority:** `OS §5.1`, `OS §5.4`, `research_questions.md` (`RQ1–RQ3`), `DEC0001` (`UD01`), `DEC0005` (`UD05`)
 - **Date:** `2026-11-28`
 - **Owner:** Jahidul Islam (`232-15-258`)
-- **Status:** `Locked (UD08–UD10 Researcher Confirmed 2026-11-28; Supervisor Ratification at G09)`
+- **Status:** `Locked & Ratified (UD08–UD10; G09 PASS 2026-11-28)`
 - **Fixed Data Contract:** Strictly identical `REL0001` splits (`Train = 1,385 / Val = 295 / Sealed Test = 295`, `G08 PASS`); zero `Test` touching before `G11` freeze.
 
 ---

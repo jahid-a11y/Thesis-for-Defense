@@ -3,7 +3,7 @@
 - **TemplateID / Authority:** `OS §5.1–5.2`, `Blueprint STEP-022`, `research_questions.md` (`RQ1–RQ3`), `PP0001.yaml` / `REL0001` (`G08 PASS`)
 - **Date:** `2026-11-28`
 - **Owner:** Jahidul Islam (`232-15-258`)
-- **Status:** `Locked (UD08–UD10 Researcher Confirmed 2026-11-28; Supervisor Ratification Bundled at G09)`
+- **Status:** `Locked & Ratified (UD08–UD10; G09 PASS 2026-11-28)`
 
 ---
 
