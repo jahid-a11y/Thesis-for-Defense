@@ -8,9 +8,9 @@
 ## Execution Summary
 
 - **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), `G03` (`PASS`, `DEC0019`, `2026-11-28`), `G04` (`PASS`, `DEC0002`, `DEC0003`, `2026-11-28`), `G05` (`PASS`, `DEC0004`, `DEC0005`, `2026-11-28`), `G06` (`PASS`, `FEATREL0001–0003`, `2026-11-28`), `G07` (`PASS`, `SPLIT0001`, `DEC0007`, `2026-11-28`), and **`G08` (`PASS`, `PP0001`, `REL0001`, `DEC0006`, `2026-11-28`)**.
-- **Completed Steps:** `STEP-001`–`STEP-021` **COMPLETE (`G01–G08 PASS`)** (`STEP-019` fit-isolated `PP0001`, `STEP-020` `SPLIT0001` `70/15/15`, & `STEP-021` `REL0001` in [PP0001.md](../05_Preprocessing/reports/PP0001.md) [`Train=1,385 / Val=295 / Sealed Test=295`; `4,096` `mRNA` + `4,096` `CNA`; `0` NaNs/leakage]).
-- **Immediate Action (`STEP-022`, Stage `S10` -> `G09`):** Specify `UD08–UD10` (`architecture_spec.md`, `baseline_plan.md`, `06_Models/candidates.csv`) and prepare `UD08–UD15` options for Supervisor & Method Reviewer decision prior to `STEP-023` (`environment/model/`).
-- **Active Open Decisions Blocking Future Gates:** `UD08–UD16` (`S10 / G09`).
+- **Completed Steps:** `STEP-001`–`STEP-022` **COMPLETE (`G01–G08 PASS`; `UD08–UD10` Operational Confirmations Locked)** (`STEP-022`: [architecture_spec.md](../06_Models/architecture_spec.md), [baseline_plan.md](../06_Models/baseline_plan.md), [candidates.csv](../06_Models/candidates.csv) [`MC0001–MC0015`, `PyTorch+pycox`]).
+- **Immediate Action (`STEP-023`, Stage `S10` -> `G09`):** Pin and verify Phase-2 `environment/model/` (runtime Python/DL/survival compatibility + deterministic seed/persistence checks, **`UD11`**) before locking `STEP-024` (`UD12–UD16`).
+- **Active Open Decisions Blocking Future Gates:** Supervisor ratification on `UD08–UD10` (`G09`); **`UD11`** (`STEP-023`); **`UD12–UD16`** (`STEP-024 / G09`).
 
 ## Gate Status Overview
 
