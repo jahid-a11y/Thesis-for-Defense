@@ -1,0 +1,7 @@
+DatasetID,FileName,SourceURL,Kind,Bytes,SHA256,DataRowCount,ColCount,ReadOnlyLocked
+DS0001,LICENSE,https://raw.githubusercontent.com/cBioPortal/datahub/master/public/brca_metabric/LICENSE,text,455,AA607179437132751F7C8FCD9F2B4ED97677DED9812AD97B99ABD380AE77AEC2,1,,True
+DS0001,meta_study.txt,https://raw.githubusercontent.com/cBioPortal/datahub/master/public/brca_metabric/meta_study.txt,text,372,E3520792252F2910C10CB9361F48A66BEEADED678616173DB9F455D9AF1AA06B,7,,True
+DS0001,data_clinical_patient.txt,https://media.githubusercontent.com/media/cBioPortal/datahub/master/public/brca_metabric/data_clinical_patient.txt,cbioportal_tsv,408387,2A6BBADC6E4B2B07C0505559D438DA959FC5C9ABA55C7194ABC394E2D6454995,2509,24,True
+DS0001,data_clinical_sample.txt,https://media.githubusercontent.com/media/cBioPortal/datahub/master/public/brca_metabric/data_clinical_sample.txt,cbioportal_tsv,299020,9A2291E065E2A0A5337B4EAEB09836E70B1BC3E1ED17714A013B53515697E6DC,2509,13,True
+DS0001,data_mrna_illumina_microarray_zscores_ref_diploid_samples.txt,https://media.githubusercontent.com/media/cBioPortal/datahub/master/public/brca_metabric/data_mrna_illumina_microarray_zscores_ref_diploid_samples.txt,cbioportal_tsv,303120338,F2EC4E1BADC6F3A49C5DB323E90FAF3CB091CD29E880F58B3163BF24D30F6B7C,20603,1982,True
+DS0001,data_cna.txt,https://media.githubusercontent.com/media/cBioPortal/datahub/master/public/brca_metabric/data_cna.txt,cbioportal_tsv,106059806,45C9BB67A8EC460DE599E88B6C4A9A3014E0C43E443F6C94848CFE2FC4C99A0E,22544,2175,True

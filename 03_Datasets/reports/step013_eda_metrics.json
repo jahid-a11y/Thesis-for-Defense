@@ -1,0 +1,1400 @@
+{
+  "DS0001": {
+    "dataset_id": "DS0001",
+    "patient_rows": 2509,
+    "unique_patient_ids": 2509,
+    "sample_rows": 2509,
+    "unique_sample_ids": 2509,
+    "multi_sample_patients": 0,
+    "pat_vs_sam_id_diff": {
+      "in_patient_only": 0,
+      "in_sample_only": 0
+    },
+    "merged_rows": 2509,
+    "exact_feature_row_dups_ex_ids": 5,
+    "signature_cols_checked": [
+      "AGE_AT_DIAGNOSIS",
+      "NPI",
+      "TUMOR_SIZE",
+      "OS_MONTHS",
+      "RFS_MONTHS",
+      "INTCLUST",
+      "CLAUDIN_SUBTYPE"
+    ],
+    "rows_in_identical_clinical_signature_groups": 104,
+    "clinical_summary": {
+      "rows": 2509,
+      "cols": [
+        "PATIENT_ID",
+        "LYMPH_NODES_EXAMINED_POSITIVE",
+        "NPI",
+        "CELLULARITY",
+        "CHEMOTHERAPY",
+        "COHORT",
+        "ER_IHC",
+        "HER2_SNP6",
+        "HORMONE_THERAPY",
+        "INFERRED_MENOPAUSAL_STATE",
+        "SEX",
+        "INTCLUST",
+        "AGE_AT_DIAGNOSIS",
+        "OS_MONTHS",
+        "OS_STATUS",
+        "CLAUDIN_SUBTYPE",
+        "THREEGENE",
+        "VITAL_STATUS",
+        "LATERALITY",
+        "RADIO_THERAPY",
+        "HISTOLOGICAL_SUBTYPE",
+        "BREAST_SURGERY",
+        "RFS_MONTHS",
+        "RFS_STATUS",
+        "SAMPLE_ID",
+        "CANCER_TYPE",
+        "CANCER_TYPE_DETAILED",
+        "ER_STATUS",
+        "HER2_STATUS",
+        "GRADE",
+        "ONCOTREE_CODE",
+        "PR_STATUS",
+        "SAMPLE_TYPE",
+        "TUMOR_SIZE",
+        "TUMOR_STAGE",
+        "TMB_NONSYNONYMOUS"
+      ],
+      "missingness": {
+        "PATIENT_ID": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "LYMPH_NODES_EXAMINED_POSITIVE": {
+          "missing": 266,
+          "pct": 10.6
+        },
+        "NPI": {
+          "missing": 222,
+          "pct": 8.85
+        },
+        "CELLULARITY": {
+          "missing": 592,
+          "pct": 23.6
+        },
+        "CHEMOTHERAPY": {
+          "missing": 529,
+          "pct": 21.08
+        },
+        "COHORT": {
+          "missing": 11,
+          "pct": 0.44
+        },
+        "ER_IHC": {
+          "missing": 83,
+          "pct": 3.31
+        },
+        "HER2_SNP6": {
+          "missing": 529,
+          "pct": 21.08
+        },
+        "HORMONE_THERAPY": {
+          "missing": 529,
+          "pct": 21.08
+        },
+        "INFERRED_MENOPAUSAL_STATE": {
+          "missing": 529,
+          "pct": 21.08
+        },
+        "SEX": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "INTCLUST": {
+          "missing": 529,
+          "pct": 21.08
+        },
+        "AGE_AT_DIAGNOSIS": {
+          "missing": 11,
+          "pct": 0.44
+        },
+        "OS_MONTHS": {
+          "missing": 528,
+          "pct": 21.04
+        },
+        "OS_STATUS": {
+          "missing": 528,
+          "pct": 21.04
+        },
+        "CLAUDIN_SUBTYPE": {
+          "missing": 529,
+          "pct": 21.08
+        },
+        "THREEGENE": {
+          "missing": 745,
+          "pct": 29.69
+        },
+        "VITAL_STATUS": {
+          "missing": 529,
+          "pct": 21.08
+        },
+        "LATERALITY": {
+          "missing": 639,
+          "pct": 25.47
+        },
+        "RADIO_THERAPY": {
+          "missing": 529,
+          "pct": 21.08
+        },
+        "HISTOLOGICAL_SUBTYPE": {
+          "missing": 135,
+          "pct": 5.38
+        },
+        "BREAST_SURGERY": {
+          "missing": 554,
+          "pct": 22.08
+        },
+        "RFS_MONTHS": {
+          "missing": 121,
+          "pct": 4.82
+        },
+        "RFS_STATUS": {
+          "missing": 21,
+          "pct": 0.84
+        },
+        "SAMPLE_ID": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "CANCER_TYPE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "CANCER_TYPE_DETAILED": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "ER_STATUS": {
+          "missing": 40,
+          "pct": 1.59
+        },
+        "HER2_STATUS": {
+          "missing": 529,
+          "pct": 21.08
+        },
+        "GRADE": {
+          "missing": 121,
+          "pct": 4.82
+        },
+        "ONCOTREE_CODE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "PR_STATUS": {
+          "missing": 529,
+          "pct": 21.08
+        },
+        "SAMPLE_TYPE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "TUMOR_SIZE": {
+          "missing": 149,
+          "pct": 5.94
+        },
+        "TUMOR_STAGE": {
+          "missing": 721,
+          "pct": 28.74
+        },
+        "TMB_NONSYNONYMOUS": {
+          "missing": 0,
+          "pct": 0.0
+        }
+      },
+      "numeric_summary": {
+        "AGE_AT_DIAGNOSIS": {
+          "n_valid": 2498,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 0,
+          "n_lt_zero": 0,
+          "min": 21.93,
+          "q25": 50.92,
+          "median": 61.11,
+          "q75": 70.0,
+          "max": 96.29
+        },
+        "NPI": {
+          "n_valid": 2287,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 0,
+          "n_lt_zero": 0,
+          "min": 1.0,
+          "q25": 3.048,
+          "median": 4.044,
+          "q75": 5.04,
+          "max": 7.2
+        },
+        "LYMPH_NODES_EXAMINED_POSITIVE": {
+          "n_valid": 2243,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 1196,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 2.0,
+          "max": 45.0
+        },
+        "TUMOR_SIZE": {
+          "n_valid": 2360,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 0,
+          "n_lt_zero": 0,
+          "min": 1.0,
+          "q25": 17.0,
+          "median": 22.41,
+          "q75": 30.0,
+          "max": 182.0
+        },
+        "TMB_NONSYNONYMOUS": {
+          "n_valid": 2509,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 152,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 3.9226,
+          "median": 6.5376,
+          "q75": 9.1526,
+          "max": 104.6014
+        },
+        "RFS_MONTHS": {
+          "n_valid": 2388,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 4,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 41.1,
+          "median": 100.4167,
+          "q75": 169.875,
+          "max": 389.3333
+        },
+        "OS_MONTHS": {
+          "n_valid": 1981,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 1,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 60.8667,
+          "median": 116.4667,
+          "q75": 185.1333,
+          "max": 355.2
+        }
+      },
+      "categorical_summary": {
+        "SEX": {
+          "Female": 2509
+        },
+        "COHORT": {
+          "1": 809,
+          "3": 763,
+          "2": 288,
+          "4": 238,
+          "5": 170,
+          "7": 105,
+          "8": 82,
+          "9": 40,
+          "<MISSING>": 11,
+          "6": 3
+        },
+        "TUMOR_STAGE": {
+          "2": 979,
+          "<MISSING>": 721,
+          "1": 630,
+          "3": 144,
+          "0": 24,
+          "4": 11
+        },
+        "GRADE": {
+          "3": 1198,
+          "2": 976,
+          "1": 214,
+          "<MISSING>": 121
+        },
+        "CELLULARITY": {
+          "High": 965,
+          "Moderate": 737,
+          "<MISSING>": 592,
+          "Low": 215
+        },
+        "ER_STATUS": {
+          "Positive": 1825,
+          "Negative": 644,
+          "<MISSING>": 40
+        },
+        "ER_IHC": {
+          "Positve": 1817,
+          "Negative": 609,
+          "<MISSING>": 83
+        },
+        "PR_STATUS": {
+          "Positive": 1040,
+          "Negative": 940,
+          "<MISSING>": 529
+        },
+        "HER2_STATUS": {
+          "Negative": 1733,
+          "<MISSING>": 529,
+          "Positive": 247
+        },
+        "HER2_SNP6": {
+          "NEUTRAL": 1436,
+          "<MISSING>": 529,
+          "GAIN": 438,
+          "LOSS": 101,
+          "UNDEF": 5
+        },
+        "CLAUDIN_SUBTYPE": {
+          "LumA": 700,
+          "<MISSING>": 529,
+          "LumB": 475,
+          "Her2": 224,
+          "claudin-low": 218,
+          "Basal": 209,
+          "Normal": 148,
+          "NC": 6
+        },
+        "THREEGENE": {
+          "<MISSING>": 745,
+          "ER+/HER2- Low Prolif": 640,
+          "ER+/HER2- High Prolif": 617,
+          "ER-/HER2-": 309,
+          "HER2+": 198
+        },
+        "INTCLUST": {
+          "<MISSING>": 529,
+          "8": 299,
+          "3": 290,
+          "4ER+": 260,
+          "10": 226,
+          "7": 190,
+          "5": 190,
+          "9": 146,
+          "1": 139,
+          "6": 85,
+          "4ER-": 83,
+          "2": 72
+        },
+        "CHEMOTHERAPY": {
+          "NO": 1568,
+          "<MISSING>": 529,
+          "YES": 412
+        },
+        "HORMONE_THERAPY": {
+          "YES": 1216,
+          "NO": 764,
+          "<MISSING>": 529
+        },
+        "RADIO_THERAPY": {
+          "YES": 1173,
+          "NO": 807,
+          "<MISSING>": 529
+        },
+        "BREAST_SURGERY": {
+          "MASTECTOMY": 1170,
+          "BREAST CONSERVING": 785,
+          "<MISSING>": 554
+        },
+        "INFERRED_MENOPAUSAL_STATE": {
+          "Post": 1556,
+          "<MISSING>": 529,
+          "Pre": 424
+        },
+        "HISTOLOGICAL_SUBTYPE": {
+          "Ductal/NST": 1810,
+          "Mixed": 269,
+          "Lobular": 192,
+          "<MISSING>": 135,
+          "Medullary": 32,
+          "Mucinous": 25,
+          "Tubular/ cribriform": 23,
+          "Other": 21,
+          "Metaplastic": 2
+        },
+        "RFS_STATUS": {
+          "0:Not Recurred": 1486,
+          "1:Recurred": 1002,
+          "<MISSING>": 21
+        },
+        "OS_STATUS": {
+          "1:DECEASED": 1144,
+          "0:LIVING": 837,
+          "<MISSING>": 528
+        },
+        "VITAL_STATUS": {
+          "Living": 837,
+          "Died of Disease": 646,
+          "<MISSING>": 529,
+          "Died of Other Causes": 497
+        },
+        "SAMPLE_TYPE": {
+          "Primary": 2509
+        }
+      }
+    },
+    "mrna_info": {
+      "file": "data_mrna_illumina_microarray_zscores_ref_diploid_samples.txt",
+      "gene_rows": 20603,
+      "unique_nonempty_genes": 20384,
+      "duplicate_or_blank_gene_rows": 219,
+      "dup_gene_symbol_count": 219,
+      "sample_cols": 1980,
+      "unique_sample_cols": 1980,
+      "total_cells": 40793940,
+      "nan_cells": 16,
+      "nan_pct": 0.0,
+      "gene_rows_gt50pct_nan": 0,
+      "sample_cols_100pct_nan": 0,
+      "min_val": -10.23,
+      "max_val": 34.7515,
+      "top_cna_levels": {}
+    },
+    "cna_info": {
+      "file": "data_cna.txt",
+      "gene_rows": 22544,
+      "unique_nonempty_genes": 22542,
+      "duplicate_or_blank_gene_rows": 2,
+      "dup_gene_symbol_count": 2,
+      "sample_cols": 2173,
+      "unique_sample_cols": 2173,
+      "total_cells": 48988112,
+      "nan_cells": 2356,
+      "nan_pct": 0.0048,
+      "gene_rows_gt50pct_nan": 0,
+      "sample_cols_100pct_nan": 0,
+      "min_val": -2.0,
+      "max_val": 2.0,
+      "top_cna_levels": {
+        "0": 35554031,
+        "-1": 7746526,
+        "1": 4264438,
+        "2": 1375087,
+        "-2": 45674
+      }
+    },
+    "modality_intersections": {
+      "clin_samples": 2509,
+      "mrna_samples": 1980,
+      "cna_samples": 2173,
+      "clin_and_mrna": 1980,
+      "clin_and_cna": 2173,
+      "clin_and_mrna_and_cna": 1980,
+      "mrna_only_not_in_clin": 0,
+      "cna_only_not_in_clin": 0,
+      "rfs_valid_t_gt_0": 2376,
+      "complete_rfs_mrna_cna": 1975
+    },
+    "competing_risk_crosstab_rfs_vs_vital": {
+      "<MISSING>": {
+        "0:Not Recurred": 309,
+        "1:Recurred": 199,
+        "<MISSING>": 21
+      },
+      "Died of Disease": {
+        "0:Not Recurred": 0,
+        "1:Recurred": 646,
+        "<MISSING>": 0
+      },
+      "Died of Other Causes": {
+        "0:Not Recurred": 432,
+        "1:Recurred": 65,
+        "<MISSING>": 0
+      },
+      "Living": {
+        "0:Not Recurred": 745,
+        "1:Recurred": 92,
+        "<MISSING>": 0
+      }
+    },
+    "competing_risk_crosstab_rfs_vs_os": {
+      "0:LIVING": {
+        "0:Not Recurred": 745,
+        "1:Recurred": 92,
+        "<MISSING>": 0
+      },
+      "1:DECEASED": {
+        "0:Not Recurred": 432,
+        "1:Recurred": 711,
+        "<MISSING>": 1
+      },
+      "<MISSING>": {
+        "0:Not Recurred": 309,
+        "1:Recurred": 199,
+        "<MISSING>": 20
+      }
+    }
+  },
+  "DS0002": {
+    "dataset_id": "DS0002",
+    "patient_rows": 1084,
+    "unique_patient_ids": 1084,
+    "sample_rows": 1084,
+    "unique_sample_ids": 1084,
+    "multi_sample_patients": 0,
+    "pat_vs_sam_id_diff": {
+      "in_patient_only": 0,
+      "in_sample_only": 0
+    },
+    "merged_rows": 1084,
+    "exact_feature_row_dups_ex_ids": 0,
+    "signature_cols_checked": [
+      "AGE",
+      "AJCC_PATHOLOGIC_TUMOR_STAGE",
+      "OS_MONTHS",
+      "PFS_MONTHS",
+      "SUBTYPE",
+      "TMB_NONSYNONYMOUS"
+    ],
+    "rows_in_identical_clinical_signature_groups": 0,
+    "clinical_summary": {
+      "rows": 1084,
+      "cols": [
+        "PATIENT_ID",
+        "SUBTYPE",
+        "CANCER_TYPE_ACRONYM",
+        "OTHER_PATIENT_ID",
+        "AGE",
+        "SEX",
+        "AJCC_PATHOLOGIC_TUMOR_STAGE",
+        "AJCC_STAGING_EDITION",
+        "DAYS_LAST_FOLLOWUP",
+        "DAYS_TO_BIRTH",
+        "DAYS_TO_INITIAL_PATHOLOGIC_DIAGNOSIS",
+        "ETHNICITY",
+        "FORM_COMPLETION_DATE",
+        "HISTORY_NEOADJUVANT_TRTYN",
+        "ICD_10",
+        "ICD_O_3_HISTOLOGY",
+        "ICD_O_3_SITE",
+        "INFORMED_CONSENT_VERIFIED",
+        "NEW_TUMOR_EVENT_AFTER_INITIAL_TREATMENT",
+        "PATH_M_STAGE",
+        "PATH_N_STAGE",
+        "PATH_T_STAGE",
+        "PERSON_NEOPLASM_CANCER_STATUS",
+        "PRIMARY_LYMPH_NODE_PRESENTATION_ASSESSMENT",
+        "PRIOR_DX",
+        "RACE",
+        "RADIATION_THERAPY",
+        "WEIGHT",
+        "IN_PANCANPATHWAYS_FREEZE",
+        "OS_STATUS",
+        "OS_MONTHS",
+        "DSS_STATUS",
+        "DSS_MONTHS",
+        "DFS_STATUS",
+        "DFS_MONTHS",
+        "PFS_STATUS",
+        "PFS_MONTHS",
+        "GENETIC_ANCESTRY_LABEL",
+        "SAMPLE_ID",
+        "ONCOTREE_CODE",
+        "CANCER_TYPE",
+        "CANCER_TYPE_DETAILED",
+        "TUMOR_TYPE",
+        "GRADE",
+        "TISSUE_PROSPECTIVE_COLLECTION_INDICATOR",
+        "TISSUE_RETROSPECTIVE_COLLECTION_INDICATOR",
+        "TISSUE_SOURCE_SITE_CODE",
+        "TUMOR_TISSUE_SITE",
+        "ANEUPLOIDY_SCORE",
+        "SAMPLE_TYPE",
+        "MSI_SCORE_MANTIS",
+        "MSI_SENSOR_SCORE",
+        "SOMATIC_STATUS",
+        "TMB_NONSYNONYMOUS",
+        "TISSUE_SOURCE_SITE",
+        "TBL_SCORE"
+      ],
+      "missingness": {
+        "PATIENT_ID": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "SUBTYPE": {
+          "missing": 103,
+          "pct": 9.5
+        },
+        "CANCER_TYPE_ACRONYM": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "OTHER_PATIENT_ID": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "AGE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "SEX": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "AJCC_PATHOLOGIC_TUMOR_STAGE": {
+          "missing": 5,
+          "pct": 0.46
+        },
+        "AJCC_STAGING_EDITION": {
+          "missing": 140,
+          "pct": 12.92
+        },
+        "DAYS_LAST_FOLLOWUP": {
+          "missing": 104,
+          "pct": 9.59
+        },
+        "DAYS_TO_BIRTH": {
+          "missing": 15,
+          "pct": 1.38
+        },
+        "DAYS_TO_INITIAL_PATHOLOGIC_DIAGNOSIS": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "ETHNICITY": {
+          "missing": 169,
+          "pct": 15.59
+        },
+        "FORM_COMPLETION_DATE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "HISTORY_NEOADJUVANT_TRTYN": {
+          "missing": 1,
+          "pct": 0.09
+        },
+        "ICD_10": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "ICD_O_3_HISTOLOGY": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "ICD_O_3_SITE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "INFORMED_CONSENT_VERIFIED": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "NEW_TUMOR_EVENT_AFTER_INITIAL_TREATMENT": {
+          "missing": 199,
+          "pct": 18.36
+        },
+        "PATH_M_STAGE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "PATH_N_STAGE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "PATH_T_STAGE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "PERSON_NEOPLASM_CANCER_STATUS": {
+          "missing": 123,
+          "pct": 11.35
+        },
+        "PRIMARY_LYMPH_NODE_PRESENTATION_ASSESSMENT": {
+          "missing": 364,
+          "pct": 33.58
+        },
+        "PRIOR_DX": {
+          "missing": 1,
+          "pct": 0.09
+        },
+        "RACE": {
+          "missing": 90,
+          "pct": 8.3
+        },
+        "RADIATION_THERAPY": {
+          "missing": 101,
+          "pct": 9.32
+        },
+        "WEIGHT": {
+          "missing": 1084,
+          "pct": 100.0
+        },
+        "IN_PANCANPATHWAYS_FREEZE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "OS_STATUS": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "OS_MONTHS": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "DSS_STATUS": {
+          "missing": 20,
+          "pct": 1.85
+        },
+        "DSS_MONTHS": {
+          "missing": 2,
+          "pct": 0.18
+        },
+        "DFS_STATUS": {
+          "missing": 142,
+          "pct": 13.1
+        },
+        "DFS_MONTHS": {
+          "missing": 143,
+          "pct": 13.19
+        },
+        "PFS_STATUS": {
+          "missing": 1,
+          "pct": 0.09
+        },
+        "PFS_MONTHS": {
+          "missing": 2,
+          "pct": 0.18
+        },
+        "GENETIC_ANCESTRY_LABEL": {
+          "missing": 123,
+          "pct": 11.35
+        },
+        "SAMPLE_ID": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "ONCOTREE_CODE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "CANCER_TYPE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "CANCER_TYPE_DETAILED": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "TUMOR_TYPE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "GRADE": {
+          "missing": 1084,
+          "pct": 100.0
+        },
+        "TISSUE_PROSPECTIVE_COLLECTION_INDICATOR": {
+          "missing": 4,
+          "pct": 0.37
+        },
+        "TISSUE_RETROSPECTIVE_COLLECTION_INDICATOR": {
+          "missing": 4,
+          "pct": 0.37
+        },
+        "TISSUE_SOURCE_SITE_CODE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "TUMOR_TISSUE_SITE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "ANEUPLOIDY_SCORE": {
+          "missing": 43,
+          "pct": 3.97
+        },
+        "SAMPLE_TYPE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "MSI_SCORE_MANTIS": {
+          "missing": 50,
+          "pct": 4.61
+        },
+        "MSI_SENSOR_SCORE": {
+          "missing": 9,
+          "pct": 0.83
+        },
+        "SOMATIC_STATUS": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "TMB_NONSYNONYMOUS": {
+          "missing": 18,
+          "pct": 1.66
+        },
+        "TISSUE_SOURCE_SITE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "TBL_SCORE": {
+          "missing": 2,
+          "pct": 0.18
+        }
+      },
+      "numeric_summary": {
+        "AGE": {
+          "n_valid": 1084,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 0,
+          "n_lt_zero": 0,
+          "min": 26.0,
+          "q25": 49.0,
+          "median": 58.0,
+          "q75": 67.0,
+          "max": 90.0
+        },
+        "ANEUPLOIDY_SCORE": {
+          "n_valid": 1041,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 27,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 5.0,
+          "median": 11.0,
+          "q75": 19.0,
+          "max": 35.0
+        },
+        "TMB_NONSYNONYMOUS": {
+          "n_valid": 1066,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 57,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 0.8333,
+          "median": 1.3,
+          "q75": 2.3,
+          "max": 180.8333
+        },
+        "MSI_SCORE_MANTIS": {
+          "n_valid": 1034,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 0,
+          "n_lt_zero": 0,
+          "min": 0.217,
+          "q25": 0.2776,
+          "median": 0.2971,
+          "q75": 0.3219,
+          "max": 0.8283
+        },
+        "MSI_SENSOR_SCORE": {
+          "n_valid": 1075,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 131,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 0.03,
+          "median": 0.19,
+          "q75": 0.535,
+          "max": 32.92
+        },
+        "PFS_MONTHS": {
+          "n_valid": 1082,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 13,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 14.0875,
+          "median": 25.1175,
+          "q75": 51.3693,
+          "max": 281.2901
+        },
+        "DFS_MONTHS": {
+          "n_valid": 941,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 11,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 14.2683,
+          "median": 24.986,
+          "q75": 50.9583,
+          "max": 281.2901
+        },
+        "DSS_MONTHS": {
+          "n_valid": 1082,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 13,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 14.7039,
+          "median": 27.0079,
+          "q75": 55.0021,
+          "max": 282.901
+        },
+        "OS_MONTHS": {
+          "n_valid": 1084,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 13,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 14.7204,
+          "median": 27.0079,
+          "q75": 55.0021,
+          "max": 282.901
+        }
+      },
+      "categorical_summary": {
+        "SEX": {
+          "Female": 1072,
+          "Male": 12
+        },
+        "SUBTYPE": {
+          "BRCA_LumA": 499,
+          "BRCA_LumB": 197,
+          "BRCA_Basal": 171,
+          "<MISSING>": 103,
+          "BRCA_Her2": 78,
+          "BRCA_Normal": 36
+        },
+        "AJCC_PATHOLOGIC_TUMOR_STAGE": {
+          "STAGE IIA": 355,
+          "STAGE IIB": 255,
+          "STAGE IIIA": 155,
+          "STAGE I": 89,
+          "STAGE IA": 86,
+          "STAGE IIIC": 64,
+          "STAGE IIIB": 28,
+          "STAGE IV": 19,
+          "STAGE X": 14,
+          "STAGE IB": 6,
+          "STAGE II": 6,
+          "<MISSING>": 5,
+          "STAGE III": 2
+        },
+        "PATH_T_STAGE": {
+          "T2": 626,
+          "T1C": 219,
+          "T3": 136,
+          "T1": 40,
+          "T4B": 27,
+          "T1B": 16,
+          "T4": 9,
+          "TX": 3,
+          "T4D": 3,
+          "T1A": 2,
+          "T2B": 1,
+          "T3A": 1,
+          "T2A": 1
+        },
+        "PATH_N_STAGE": {
+          "N0": 329,
+          "N1A": 164,
+          "N0 (I-)": 154,
+          "N1": 123,
+          "N2A": 64,
+          "N2": 55,
+          "N3A": 46,
+          "N1MI": 36,
+          "N1B": 32,
+          "N0 (I+)": 28,
+          "N3": 26,
+          "NX": 20,
+          "N3B": 3,
+          "N1C": 2,
+          "N3C": 1,
+          "N0 (MOL+)": 1
+        },
+        "PATH_M_STAGE": {
+          "M0": 895,
+          "MX": 162,
+          "M1": 21,
+          "CM0 (I+)": 6
+        },
+        "GRADE": {
+          "<MISSING>": 1084
+        },
+        "HISTORY_NEOADJUVANT_TRTYN": {
+          "No": 1077,
+          "Yes": 6,
+          "<MISSING>": 1
+        },
+        "RADIATION_THERAPY": {
+          "Yes": 549,
+          "No": 434,
+          "<MISSING>": 101
+        },
+        "NEW_TUMOR_EVENT_AFTER_INITIAL_TREATMENT": {
+          "No": 785,
+          "<MISSING>": 199,
+          "Yes": 100
+        },
+        "PFS_STATUS": {
+          "0:CENSORED": 938,
+          "1:PROGRESSION": 145,
+          "<MISSING>": 1
+        },
+        "DFS_STATUS": {
+          "0:DiseaseFree": 858,
+          "<MISSING>": 142,
+          "1:Recurred/Progressed": 84
+        },
+        "DSS_STATUS": {
+          "0:ALIVE OR DEAD TUMOR FREE": 981,
+          "1:DEAD WITH TUMOR": 83,
+          "<MISSING>": 20
+        },
+        "OS_STATUS": {
+          "0:LIVING": 933,
+          "1:DECEASED": 151
+        },
+        "SAMPLE_TYPE": {
+          "Primary": 1084
+        },
+        "ONCOTREE_CODE": {
+          "IDC": 780,
+          "ILC": 201,
+          "BRCNOS": 77,
+          "IMMC": 17,
+          "MBC": 8,
+          "BRCA": 1
+        }
+      }
+    },
+    "mrna_info": {
+      "file": "data_mrna_seq_v2_rsem_zscores_ref_diploid_samples.txt",
+      "gene_rows": 20471,
+      "unique_nonempty_genes": 20430,
+      "duplicate_or_blank_gene_rows": 41,
+      "dup_gene_symbol_count": 41,
+      "sample_cols": 1082,
+      "unique_sample_cols": 1082,
+      "total_cells": 22149622,
+      "nan_cells": 494474,
+      "nan_pct": 2.2324,
+      "gene_rows_gt50pct_nan": 457,
+      "sample_cols_100pct_nan": 0,
+      "min_val": -5.208,
+      "max_val": 38010.1147,
+      "top_cna_levels": {}
+    },
+    "cna_info": {
+      "file": "data_cna.txt",
+      "gene_rows": 25128,
+      "unique_nonempty_genes": 25087,
+      "duplicate_or_blank_gene_rows": 41,
+      "dup_gene_symbol_count": 41,
+      "sample_cols": 1070,
+      "unique_sample_cols": 1070,
+      "total_cells": 26886960,
+      "nan_cells": 0,
+      "nan_pct": 0.0,
+      "gene_rows_gt50pct_nan": 0,
+      "sample_cols_100pct_nan": 0,
+      "min_val": -2.0,
+      "max_val": 2.0,
+      "top_cna_levels": {
+        "0": 14773669,
+        "-1": 6088065,
+        "1": 5531103,
+        "2": 412409,
+        "-2": 81714
+      }
+    },
+    "modality_intersections": {
+      "clin_samples": 1084,
+      "mrna_samples": 1082,
+      "cna_samples": 1070,
+      "clin_and_mrna": 1082,
+      "clin_and_cna": 1070,
+      "clin_and_mrna_and_cna": 1068,
+      "mrna_only_not_in_clin": 0,
+      "cna_only_not_in_clin": 0,
+      "pfs_valid_t_gt_0": 1069,
+      "complete_pfs_mrna_cna": 1053,
+      "dfs_valid_t_gt_0": 930,
+      "complete_dfs_mrna_cna": 916
+    }
+  },
+  "DS0003": {
+    "dataset_id": "DS0003",
+    "gpl11154_rows": 3069,
+    "gpl18573_rows": 340,
+    "total_series_matrix_rows": 3409,
+    "unique_sample_titles": 3409,
+    "unique_scanb_external_ids": 3409,
+    "expr_total_cols": 3409,
+    "expr_base_cols": 3273,
+    "expr_replicate_cols": 136,
+    "overlap_clin_vs_base_expr": 3273,
+    "in_clin_only": 136,
+    "in_base_expr_only": 0,
+    "repl_roots_matching_clin": 136,
+    "expr_gene_rows": 30865,
+    "expr_unique_genes": 30865,
+    "expr_nan_cells": 0,
+    "expr_nan_pct": 0.0,
+    "expr_rows_gt50pct_nan": 0,
+    "expr_min": -3.3219,
+    "expr_max": 25.0001,
+    "os_months_median": 52.44,
+    "os_months_q25": 39.82,
+    "os_months_q75": 65.84,
+    "os_days_le_zero": 0,
+    "clinical_summary": {
+      "rows": 3409,
+      "cols": [
+        "GEO_GSM",
+        "SAMPLE_TITLE",
+        "PLATFORM",
+        "scan-b external id",
+        "instrument model",
+        "age at diagnosis",
+        "tumor size",
+        "lymph node group",
+        "lymph node status",
+        "er status",
+        "pgr status",
+        "her2 status",
+        "ki67 status",
+        "nhg",
+        "er prediction mgc",
+        "pgr prediction mgc",
+        "her2 prediction mgc",
+        "ki67 prediction mgc",
+        "nhg prediction mgc",
+        "er prediction sgc",
+        "pgr prediction sgc",
+        "her2 prediction sgc",
+        "ki67 prediction sgc",
+        "pam50 subtype",
+        "overall survival days",
+        "overall survival event",
+        "endocrine treated",
+        "chemo treated"
+      ],
+      "missingness": {
+        "GEO_GSM": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "SAMPLE_TITLE": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "PLATFORM": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "scan-b external id": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "instrument model": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "age at diagnosis": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "tumor size": {
+          "missing": 35,
+          "pct": 1.03
+        },
+        "lymph node group": {
+          "missing": 101,
+          "pct": 2.96
+        },
+        "lymph node status": {
+          "missing": 101,
+          "pct": 2.96
+        },
+        "er status": {
+          "missing": 220,
+          "pct": 6.45
+        },
+        "pgr status": {
+          "missing": 358,
+          "pct": 10.5
+        },
+        "her2 status": {
+          "missing": 128,
+          "pct": 3.75
+        },
+        "ki67 status": {
+          "missing": 1818,
+          "pct": 53.33
+        },
+        "nhg": {
+          "missing": 65,
+          "pct": 1.91
+        },
+        "er prediction mgc": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "pgr prediction mgc": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "her2 prediction mgc": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "ki67 prediction mgc": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "nhg prediction mgc": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "er prediction sgc": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "pgr prediction sgc": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "her2 prediction sgc": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "ki67 prediction sgc": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "pam50 subtype": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "overall survival days": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "overall survival event": {
+          "missing": 0,
+          "pct": 0.0
+        },
+        "endocrine treated": {
+          "missing": 22,
+          "pct": 0.65
+        },
+        "chemo treated": {
+          "missing": 21,
+          "pct": 0.62
+        }
+      },
+      "numeric_summary": {
+        "age at diagnosis": {
+          "n_valid": 3409,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 0,
+          "n_lt_zero": 0,
+          "min": 24.0,
+          "q25": 53.0,
+          "median": 64.0,
+          "q75": 71.0,
+          "max": 96.0
+        },
+        "tumor size": {
+          "n_valid": 3374,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 5,
+          "n_lt_zero": 0,
+          "min": 0.0,
+          "q25": 12.0,
+          "median": 17.0,
+          "q75": 24.0,
+          "max": 126.0
+        },
+        "overall survival days": {
+          "n_valid": 3409,
+          "non_numeric_artifacts": 0,
+          "n_le_zero": 0,
+          "n_lt_zero": 0,
+          "min": 56.0,
+          "q25": 1212.0,
+          "median": 1596.0,
+          "q75": 2004.0,
+          "max": 2474.0
+        }
+      },
+      "categorical_summary": {
+        "PLATFORM": {
+          "GPL11154_HiSeq2000": 3069,
+          "GPL18573_NextSeq500": 340
+        },
+        "lymph node group": {
+          "NodeNegative": 2027,
+          "1to3": 897,
+          "4toX": 312,
+          "<MISSING>": 101,
+          "SubMicroMet": 72
+        },
+        "lymph node status": {
+          "NodeNegative": 2099,
+          "NodePositive": 1209,
+          "<MISSING>": 101
+        },
+        "nhg": {
+          "G2": 1593,
+          "G3": 1246,
+          "G1": 505,
+          "<MISSING>": 65
+        },
+        "er status": {
+          "1": 2935,
+          "0": 254,
+          "<MISSING>": 220
+        },
+        "pgr status": {
+          "1": 2644,
+          "0": 407,
+          "<MISSING>": 358
+        },
+        "her2 status": {
+          "0": 2843,
+          "1": 438,
+          "<MISSING>": 128
+        },
+        "ki67 status": {
+          "<MISSING>": 1818,
+          "1": 940,
+          "0": 651
+        },
+        "pam50 subtype": {
+          "LumA": 1709,
+          "LumB": 767,
+          "Basal": 360,
+          "Her2": 348,
+          "Normal": 225
+        },
+        "overall survival event": {
+          "0": 3056,
+          "1": 353
+        },
+        "endocrine treated": {
+          "1": 2626,
+          "0": 761,
+          "<MISSING>": 22
+        },
+        "chemo treated": {
+          "0": 2017,
+          "1": 1371,
+          "<MISSING>": 21
+        }
+      }
+    }
+  },
+  "cross_cohort_gene_overlaps": {
+    "mrna_ds1_metabric": 20384,
+    "mrna_ds2_tcga": 20430,
+    "mrna_ds3_scanb": 30865,
+    "mrna_ds1_inter_ds2": 18725,
+    "mrna_ds1_inter_ds3": 18505,
+    "mrna_all3_inter": 17908,
+    "cna_ds1_metabric": 22542,
+    "cna_ds2_tcga": 25087,
+    "cna_ds1_inter_ds2": 21996,
+    "ds1_mrna_inter_ds1_cna": 18136,
+    "ds2_mrna_inter_ds2_cna": 19413
+  }
+}

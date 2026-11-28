@@ -8,8 +8,8 @@
 | `S02` Repository & Registries | `STEP-002–003` | `G02` | **`DONE — G02 PASS (2026-11-27)`** |
 | `S03` Literature Search & Intake | `STEP-004–007` | Feeds `G03` | **`DONE — STEP-006 & STEP-007 COMPLETE (34/34: 22/22 Included + 12/12 Excluded; CLAIM0001–CLAIM0087)`** |
 | `S04` Gap Testing & RQ Lock | `STEP-008–009` | `G03` | **`DONE — G03 PASS (2026-11-28)`** |
-| `S05–S06` Dataset Provenance (`15,054` Audit) | `STEP-010–013` | `G04` | **`IN PROGRESS — Next Immediate Action (STEP-010)`** |
-| `S07–S08` Ontology, Leakage Firewall & Endpoint QA | `STEP-014–018` | `G05`, `G06` | `NOT STARTED` |
+| `S05–S06` Dataset Provenance (`Public DS0001–0003`) | `STEP-010–013` | `G04` | **`COMPLETE — G04 PASS (`UD02` & `UD03` Approved `2026-11-28`)`** |
+| `S07–S08` Ontology, Leakage Firewall & Endpoint QA | `STEP-014–018` | `G05`, `G06` | **`READY TO START — Next: STEP-014 (`UD04`)`** |
 | `S09` Grouped Split & Train-Fitted Release | `STEP-019–021` | `G07`, `G08` | `NOT STARTED` |
 | `S10` DL/Survival Stack & Smoke Recovery | `STEP-022–026` | `G09` | `NOT STARTED` |
 | `S11` Controlled Baselines & Ablations | `STEP-027–030` | `G10` | `NOT STARTED` |

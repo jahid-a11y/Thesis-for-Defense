@@ -1,0 +1,4 @@
+DatasetID,FileName,SourceURL,Kind,Bytes,SHA256,DataRowCount,ColCount,ReadOnlyLocked
+DS0003,GSE96058-GPL11154_series_matrix.txt.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96058/matrix/GSE96058-GPL11154_series_matrix.txt.gz,geo_matrix_gz,218719,47E4E488911F688A9C9AC7A0BB1223A22259CA1DCAE2A1A7501AE5B5E55794CE,25,3069,True
+DS0003,GSE96058-GPL18573_series_matrix.txt.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96058/matrix/GSE96058-GPL18573_series_matrix.txt.gz,geo_matrix_gz,42307,89E8BD7305D2700B64ED202C6BEAE628CAD51459B79D57E374226913B0A1D711,25,340,True
+DS0003,GSE96058_gene_expression_3273_samples_and_136_replicates_transformed.csv.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96058/suppl/GSE96058_gene_expression_3273_samples_and_136_replicates_transformed.csv.gz,csv_gz,591676211,3C717BAF7960E1F1477A72744A399A42FABBA113C9E7ECB3D55997574D7E9732,30865,3410,True
