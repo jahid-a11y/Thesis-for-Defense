@@ -1,0 +1,33 @@
+experiment_id: EXP0001
+research_question_id: RQ1
+comparison_factor: Routine 12-variable clinical Cox-PH guard (P0034 benchmark)
+parent_comparison: None_PrimaryClinicalGuard
+approval_record: DEC0008;DEC0009;DEC0010;DEC0011;DEC0012;DEC0013;DEC0014;DEC0015;DEC0016;G09_PASS
+source_commit: 2205d5f
+release_id: REL0001
+manifest_sha256: 69B57A95994EB9BE78DAC3F8032632A83CCAD2BAB0E3BC15167B86219F6D1524
+feature_map_sha256: 3F74BDE28A791BD22892D7348ED75BC1CD73DD4725CEF20062561FE0C849FCAB
+model:
+  candidate_id: MC0001
+  tier: T1_Classical
+  fusion_type: None_ClinicalOnly
+  loss_family: classical_cox
+  classical_backend: lifelines_cox
+  feature_mode: clinical
+training:
+  mode: deterministic
+  seeds:
+  - 42
+  early_stopping_partition: val
+  deterministic_mode: true
+  compute_target: kaggle_gpu
+  n_trials: 25
+  patience: 20
+  max_epochs: 120
+evaluation:
+  horizons_months:
+  - 36
+  - 60
+  - 120
+  bootstrap_resamples: 1000
+  zero_test_access: true

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import copy
+import csv
+import hashlib
 import unittest
 from pathlib import Path
 
@@ -74,6 +76,20 @@ class TestT14ConfigValidator(unittest.TestCase):
         loaded = validate_experiment_config_file(smoke_cfg, strict_official=True)
         self.assertEqual(loaded["experiment_id"], "EXP0000")
         self.assertTrue(loaded["evaluation"]["zero_test_access"])
+
+    def test_live_exp0001_to_exp0014_configs_validate(self) -> None:
+        reg_path = ROOT / "07_Experiments" / "experiment_registry.csv"
+        with reg_path.open("r", encoding="utf-8", newline="") as f:
+            rows = {r["ExperimentID"]: r for r in csv.DictReader(f)}
+        for i in range(1, 15):
+            exp_id = f"EXP{i:04d}"
+            self.assertIn(exp_id, rows)
+            cfg_path = ROOT / rows[exp_id]["ConfigPath"]
+            loaded = validate_experiment_config_file(cfg_path, strict_official=True)
+            self.assertEqual(loaded["experiment_id"], exp_id)
+            self.assertTrue(loaded["evaluation"]["zero_test_access"])
+            actual_sha = hashlib.sha256(cfg_path.read_bytes()).hexdigest().upper()
+            self.assertEqual(rows[exp_id]["ConfigHash"], actual_sha)
 
 
 if __name__ == "__main__":

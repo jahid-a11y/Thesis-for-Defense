@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP0012",
+  "candidate_id": "MC0015",
+  "release_id": "REL0001",
+  "manifest_sha256": "69B57A95994EB9BE78DAC3F8032632A83CCAD2BAB0E3BC15167B86219F6D1524",
+  "config_sha256": "D1C9B6ACDA04611FEDFD5FDB7D0874E5E4BC700B587F0EC9A93A9155E2A794E2",
+  "source_commit": "2205d5f",
+  "allowed_partitions": [
+    "train",
+    "val"
+  ],
+  "zero_test_access": true,
+  "status": "Registered_Pending_Kaggle_Execution"
+}

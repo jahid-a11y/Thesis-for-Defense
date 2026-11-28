@@ -9,7 +9,7 @@
 
 - **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), `G03` (`PASS`, `DEC0019`, `2026-11-28`), `G04` (`PASS`, `DEC0002`, `DEC0003`, `2026-11-28`), `G05` (`PASS`, `DEC0004`, `DEC0005`, `2026-11-28`), `G06` (`PASS`, `FEATREL0001–0003`, `2026-11-28`), `G07` (`PASS`, `SPLIT0001`, `DEC0007`, `2026-11-28`), **`G08` (`PASS`, `PP0001`, `REL0001`, `DEC0006`, `2026-11-28`)**, and **`G09` (`PASS`, `UD08–16`, `EXP0000_SMOKE`, `CKPT0000`, `2026-11-28`)**.
 - **Completed Steps:** `STEP-001`–`STEP-026` **COMPLETE (`G01–G09 PASS`; Kaggle GPU `Tesla T4` `EXP0000_SMOKE` + `CKPT0000` `0.0` Restore Diff Verified `b5f1b9d`)**.
-- **Immediate Action (`S11 / STEP-027–028`):** Register immutable `EXP0001–EXP0014` bundles and run fair `25`-trial Optuna `Val`-only tuning + `K=5` multi-seed training on **Kaggle GPU** (`zero Test access`).
+- **Immediate Action (`S11 / STEP-027–028`):** Execute registered immutable matrix **`EXP0001–EXP0014`** (`25`-trial `Val` Optuna parity + `K=5` seeds) on **Kaggle GPU** (`zero Test access`; see [2026-11-28_S11_STEP-027_028_training_pipeline.md](./diary/2026-11-28_S11_STEP-027_028_training_pipeline.md)).
 - **Active Open Decisions Blocking Future Gates:** `UD17–UD20`, `UD22–UD24` (`S13–S16`).
 
 ## Gate Status Overview
