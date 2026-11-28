@@ -1,0 +1,33 @@
+# EXP0000_SMOKE — Diagnostic End-to-End Pipeline & Recovery Check (`STEP-026`)
+experiment_id: EXP0000
+research_question_id: RQ1;RQ2;RQ3
+comparison_factor: "diagnostic_smoke_only (non-reportable): End-to-end Train+Val pipeline, tiny-subset overfit, Breslow/Discrete/DeepHit finite checks, & mid-run checkpoint SHA-256 restore"
+approval_record: "DEC0008;DEC0009;DEC0010;DEC0011;DEC0012;DEC0013;DEC0014;DEC0015;DEC0016"
+source_commit: e4df437
+release_id: REL0001
+manifest_sha256: 69B57A95994EB9BE78DAC3F8032632A83CCAD2BAB0E3BC15167B86219F6D1524
+feature_map_sha256: 3F74BDE28A791BD22892D7348ED75BC1CD73DD4725CEF20062561FE0C849FCAB
+
+model:
+  candidate_id: MC0013
+  tier: T5_Proposed
+  fusion_type: Bidirectional_CrossAttn_Plus_SigmoidGate
+  loss_family: cox_ph
+  also_smoke_losses:
+    - logistic_hazard
+    - deephit_competing
+
+training:
+  mode: smoke
+  seeds: [42]
+  early_stopping_partition: val
+  deterministic_mode: true
+  compute_target: kaggle_gpu
+  batch_size: 256
+  tiny_overfit_n: 64
+  max_epochs: 4
+
+evaluation:
+  horizons_months: [36, 60, 120]
+  bootstrap_resamples: 1000
+  zero_test_access: true

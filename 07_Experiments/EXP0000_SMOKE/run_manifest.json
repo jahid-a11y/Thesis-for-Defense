@@ -1,0 +1,12 @@
+{
+  "experiment_id": "EXP0000",
+  "run_label": "EXP0000_SMOKE",
+  "reportable": false,
+  "release_id": "REL0001",
+  "manifest_sha256": "69B57A95994EB9BE78DAC3F8032632A83CCAD2BAB0E3BC15167B86219F6D1524",
+  "feature_map_sha256": "3F74BDE28A791BD22892D7348ED75BC1CD73DD4725CEF20062561FE0C849FCAB",
+  "allowed_partitions": ["train", "val"],
+  "zero_test_access": true,
+  "compute_target": "kaggle_gpu",
+  "status": "Prepared_Pending_Kaggle_Execution"
+}

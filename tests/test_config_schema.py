@@ -69,6 +69,12 @@ class TestT14ConfigValidator(unittest.TestCase):
         with self.assertRaises(ConfigValidationError):
             assert_valid_experiment_config(bad)
 
+    def test_exp0000_smoke_config_validates(self) -> None:
+        smoke_cfg = ROOT / "07_Experiments" / "EXP0000_SMOKE" / "config.yaml"
+        loaded = validate_experiment_config_file(smoke_cfg, strict_official=True)
+        self.assertEqual(loaded["experiment_id"], "EXP0000")
+        self.assertTrue(loaded["evaluation"]["zero_test_access"])
+
 
 if __name__ == "__main__":
     unittest.main()
