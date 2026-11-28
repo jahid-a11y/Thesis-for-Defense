@@ -10,8 +10,8 @@
 | `S04` Gap Testing & RQ Lock | `STEP-008–009` | `G03` | **`DONE — G03 PASS (2026-11-28)`** |
 | `S05–S06` Dataset Provenance (`Public DS0001–0003`) | `STEP-010–013` | `G04` | **`COMPLETE — G04 PASS (`UD02` & `UD03` Approved `2026-11-28`)`** |
 | `S07–S08` Ontology, Leakage Firewall & Endpoint QA | `STEP-014–018` | `G05`, `G06` | **`COMPLETE — G05 & G06 PASS (`FEATREL0001–0003` Approved `2026-11-28`)`** |
-| `S09` Grouped Split & Train-Fitted Release | `STEP-019–021` | `G07`, `G08` | **`G07 PASS (`SPLIT0001` Approved `2026-11-28`) — Launching STEP-021 (`REL0001 / G08`)`** |
-| `S10` DL/Survival Stack & Smoke Recovery | `STEP-022–026` | `G09` | `NOT STARTED` |
+| `S09` Grouped Split & Train-Fitted Release | `STEP-019–021` | `G07`, `G08` | **`COMPLETE — G07 & G08 PASS (`SPLIT0001` & `REL0001` Approved `2026-11-28`)`** |
+| `S10` DL/Survival Stack & Smoke Recovery | `STEP-022–026` | `G09` | **`IN PROGRESS — STEP-022 (`UD08–UD15` Architecture, Stack & Protocol Specs)`** |
 | `S11` Controlled Baselines & Ablations | `STEP-027–030` | `G10` | `NOT STARTED` |
 | `S12–S14` Freeze, Final Test, XAI QA & `TRIPOD+AI` | `STEP-031–038` | `G11–G14` | `NOT STARTED` |
 | `S15` Thesis, Q1 Paper & Archive | `STEP-039–046` | `G15–G16` | `NOT STARTED` |

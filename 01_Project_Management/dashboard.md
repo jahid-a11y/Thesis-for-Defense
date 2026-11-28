@@ -7,10 +7,10 @@
 
 ## Execution Summary
 
-- **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), `G03` (`PASS`, `DEC0019`, `2026-11-28`), `G04` (`PASS`, `DEC0002`, `DEC0003`, `2026-11-28`), `G05` (`PASS`, `DEC0004`, `DEC0005`, `2026-11-28`), `G06` (`PASS`, `FEATREL0001–0003`, `2026-11-28`), and **`G07` (`PASS`, `SPLIT0001`, `DEC0007`, `2026-11-28`)**.
-- **Completed Steps:** `STEP-001`–`STEP-020` **COMPLETE (`G01–G07 PASS`)** (`STEP-019` fit-isolated `PP0001` design; **`STEP-020` `SPLIT0001` `70/15/15`** in [report.md](../03_Datasets/splits/SPLIT0001/report.md) [`Train=1,385`, `Val=295`, `Sealed Test=295`; `0` overlap; `40.65%/40.00%/40.34%` relapse parity]).
-- **Immediate Action (`STEP-021`, Stage `S09` -> `G08`):** Fit `PP0001` strictly on `SPLIT0001/train`, deterministically transform `Train`/`Val`/`Sealed Test` into restricted `REL0001`, verify zero-NaN/anti-leakage integrity (`test_release_integrity.py`), and pass **`G08`** (`UD06`).
-- **Active Open Decisions Blocking Future Gates:** Supervisor ratification on `UD06` (`G08`), `UD08–UD16` (`S10 / G09`).
+- **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), `G03` (`PASS`, `DEC0019`, `2026-11-28`), `G04` (`PASS`, `DEC0002`, `DEC0003`, `2026-11-28`), `G05` (`PASS`, `DEC0004`, `DEC0005`, `2026-11-28`), `G06` (`PASS`, `FEATREL0001–0003`, `2026-11-28`), `G07` (`PASS`, `SPLIT0001`, `DEC0007`, `2026-11-28`), and **`G08` (`PASS`, `PP0001`, `REL0001`, `DEC0006`, `2026-11-28`)**.
+- **Completed Steps:** `STEP-001`–`STEP-021` **COMPLETE (`G01–G08 PASS`)** (`STEP-019` fit-isolated `PP0001`, `STEP-020` `SPLIT0001` `70/15/15`, & `STEP-021` `REL0001` in [PP0001.md](../05_Preprocessing/reports/PP0001.md) [`Train=1,385 / Val=295 / Sealed Test=295`; `4,096` `mRNA` + `4,096` `CNA`; `0` NaNs/leakage]).
+- **Immediate Action (`STEP-022`, Stage `S10` -> `G09`):** Specify `UD08–UD10` (`architecture_spec.md`, `baseline_plan.md`, `06_Models/candidates.csv`) and prepare `UD08–UD15` options for Supervisor & Method Reviewer decision prior to `STEP-023` (`environment/model/`).
+- **Active Open Decisions Blocking Future Gates:** `UD08–UD16` (`S10 / G09`).
 
 ## Gate Status Overview
 
@@ -23,4 +23,5 @@
 | `G05` Ontology, firewall & endpoint | **`PASS`** (`2026-11-28`) | [G05_assessment_2026-11-28.md](./reviews/G05_assessment_2026-11-28.md), [DEC0004.md](./decision_log/DEC0004.md), [DEC0005.md](./decision_log/DEC0005.md), [endpoint_spec.md](../04_Features_Endpoints/endpoint_spec.md) |
 | `G06` Bio coherence & `FEATREL` | **`PASS`** (`2026-11-28`) | [G06_assessment_2026-11-28.md](./reviews/G06_assessment_2026-11-28.md), [feature_releases.csv](../04_Features_Endpoints/feature_releases.csv), [endpoint_audit.md](../04_Features_Endpoints/reviews/endpoint_audit.md) |
 | `G07` Grouped split `SPLIT0001` | **`PASS`** (`2026-11-28`) | [G07_assessment_2026-11-28.md](./reviews/G07_assessment_2026-11-28.md), [DEC0007.md](./decision_log/DEC0007.md), [report.md](../03_Datasets/splits/SPLIT0001/report.md) |
-| `G08–G17` | `NOT ASSESSED` | Downstream scientific evidence & assessments in `gates.csv` |
+| `G08` Train-fitted `REL0001` | **`PASS`** (`2026-11-28`) | [G08_assessment_2026-11-28.md](./reviews/G08_assessment_2026-11-28.md), [DEC0006.md](./decision_log/DEC0006.md), [PP0001.md](../05_Preprocessing/reports/PP0001.md), [releases.csv](../03_Datasets/releases.csv) |
+| `G09–G17` | `NOT ASSESSED` | Downstream scientific evidence & assessments in `gates.csv` |
