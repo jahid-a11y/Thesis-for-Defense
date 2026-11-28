@@ -8,8 +8,8 @@
 ## Execution Summary
 
 - **Completed Gates:** `G01` (`PASS`, `DEC0001`, `DEC0021`), `G02` (`PASS`), `G03` (`PASS`, `DEC0019`, `2026-11-28`), `G04` (`PASS`, `DEC0002`, `DEC0003`, `2026-11-28`), `G05` (`PASS`, `DEC0004`, `DEC0005`, `2026-11-28`), `G06` (`PASS`, `FEATREL0001–0003`, `2026-11-28`), `G07` (`PASS`, `SPLIT0001`, `DEC0007`, `2026-11-28`), and **`G08` (`PASS`, `PP0001`, `REL0001`, `DEC0006`, `2026-11-28`)**.
-- **Completed Steps:** `STEP-001`–`STEP-024` **COMPLETE (`G01–G08 PASS`; `UD08–UD16` Operational Confirmations Locked)** (`STEP-024`: [experiment_plan.md](../07_Experiments/experiment_plan.md) [`EXP0001–EXP0020`], [protocol.md](../09_Evaluation/protocol.md), [xai_protocol.md](../09_Evaluation/xai_protocol.md), [validate_config.py](../src/relapse_net/configs/validate_config.py)).
-- **Immediate Action (`STEP-025`, Stage `S10` -> `G09`):** Implement modular `src/relapse_net/` (`data`, `models`, `losses`, `evaluation`, `xai`) + synthetic unit tests prior to `STEP-026` smoke recovery & `G09`.
+- **Completed Steps:** `STEP-001`–`STEP-025` **COMPLETE (`G01–G08 PASS`; Modular `src/relapse_net/` + Synthetic Tests Passing)** (`STEP-025`: [pipeline.md](../12_Documentation/pipeline.md) — `data/`, `losses/`, `models/`, `eval/`, `xai/`, `configs/` + unit tests verified).
+- **Immediate Action (`STEP-026`, Stage `S10` -> `G09`):** Define `08_Checkpoints/checkpoint_policy.md`, prepare `EXP0000_SMOKE` Kaggle GPU end-to-end diagnostic + tiny-overfit + checkpoint SHA-256 restore proof, and pass **`G09`**.
 - **Active Open Decisions Blocking Future Gates:** Formal Supervisor/Reviewer ratification on `UD08–UD16` (`G09`); `UD17–UD20`, `UD22–UD24` (`S13–S16`).
 
 ## Gate Status Overview
