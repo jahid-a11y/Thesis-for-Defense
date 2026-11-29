@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import zipfile
@@ -18,6 +19,7 @@ from src.relapse_net.configs.validate_config import validate_experiment_config_f
 from src.relapse_net.data.release_loader import PartitionData, load_rel0001_partitions
 from src.relapse_net.eval.calibration import CensoringKM, fit_censoring_km, ipcw_brier_and_ibs
 from src.relapse_net.eval.metrics import harrell_c_index, uno_ipcw_c_index
+from src.relapse_net.eval.stats_tests import paired_bootstrap_delta_p
 from src.relapse_net.features.feature_harmony import (
     normalize_binary_receptor,
     normalize_er_ihc,
@@ -39,7 +41,7 @@ from src.relapse_net.preprocessing.materialize_release import (
 )
 from src.relapse_net.preprocessing.omics import FitIsolatedOmicsPreprocessor
 from src.relapse_net.preprocessing.tabular import FitIsolatedClinicalPreprocessor
-from src.relapse_net.training.audit_g10 import _recompute_neural_val_predictions
+from src.relapse_net.training.audit_g10 import _compute_val_logit60_slope, _recompute_neural_val_predictions
 from src.relapse_net.training.experiment_runner import _aggregate_seed_metrics
 from src.relapse_net.training.neural_runner import _build_neural_model, tune_and_run_neural_survival
 from src.relapse_net.training.smoke_recovery import load_and_verify_checkpoint
@@ -613,4 +615,252 @@ def run_step030_kaggle_matrix(
     out_payload = {"device": str(device), "zero_test_access": True, "variants": variants_summary, "leaderboard": leaderboard}
     (out_dir / "step030_kaggle_results.json").write_text(json.dumps(out_payload, indent=2) + "\n", encoding="utf-8")
     return out_payload
+
+
+def audit_step030_kaggle_results(
+    *,
+    root: Path,
+    kaggle_out_dir: Path,
+    sensitivity_releases_dir: Path,
+    exp10_ref_dir: Path,
+    exp10_ref_release_dir: Path,
+    n_bootstrap: int = 1000,
+    tol: float = 1e-4,
+    backup_name: str = "08_Checkpoints/results.zip",
+    owner: str = "Jahidul Islam",
+    audit_date: str = "2026-11-29",
+) -> dict[str, Any]:
+    """Verify 20 STEP-030 checkpoints on CPU, compute Val ensembles/bootstrap, and finalize EXP0015/EXP0016 outputs."""
+    res_path = kaggle_out_dir / "step030_kaggle_results.json"
+    kaggle_res = json.loads(res_path.read_text(encoding="utf-8"))
+
+    ref_rel_map, _ = load_rel0001_partitions(exp10_ref_release_dir, partitions=("train", "val"))
+    tr_ref, va_ref = ref_rel_map["train"], ref_rel_map["val"]
+    with np.load(exp10_ref_dir / "EXP0010_primary_val_preds.npz", allow_pickle=False) as ref_npz:
+        risk_keys = [k for k in sorted(ref_npz.files) if k.endswith("_va_risk")]
+        surv_keys = [k.replace("_va_risk", "_va_surv") for k in risk_keys]
+        ref_risk = np.mean(np.stack([ref_npz[k] for k in risk_keys], axis=0), axis=0)
+        ref_surv = np.mean(np.stack([ref_npz[k] for k in surv_keys], axis=0), axis=0)
+    first_exp = next(iter(kaggle_res["variants"].values()))["experiment_id"]
+    first_cfg = validate_experiment_config_file(root / "07_Experiments" / str(first_exp) / "config.yaml", strict_official=True)
+    ref_horizons = [float(h) for h in first_cfg["evaluation"]["horizons_months"]]
+    ref_uno_ens = uno_ipcw_c_index(tr_ref.t_rfs, tr_ref.e_rfs, va_ref.t_rfs, va_ref.e_rfs, ref_risk)
+    ref_ibs_ens = float(ipcw_brier_and_ibs(tr_ref.t_rfs, tr_ref.e_rfs, va_ref.t_rfs, va_ref.e_rfs, ref_surv, ref_horizons)["ibs"])
+
+    exp_variant_audits: dict[str, dict[str, Any]] = {"EXP0015": {}, "EXP0016": {}}
+    ckpt_audit_rows: list[dict[str, Any]] = []
+
+    for vname, vobj in kaggle_res["variants"].items():
+        exp_id = str(vobj["experiment_id"])
+        cfg_path = root / "07_Experiments" / exp_id / "config.yaml"
+        cfg = validate_experiment_config_file(cfg_path, strict_official=True)
+        cfg_sha = hashlib.sha256(cfg_path.read_bytes()).hexdigest().upper()
+        horizons = [float(h) for h in cfg["evaluation"]["horizons_months"]]
+
+        dmap, manifest = load_rel0001_partitions(sensitivity_releases_dir / vname, partitions=("train", "val"))
+        tr, va = dmap["train"], dmap["val"]
+        if not (np.array_equal(va.t_rfs, va_ref.t_rfs) and np.array_equal(va.e_rfs, va_ref.e_rfs)):
+            raise ValueError(f"Validation target mismatch between {vname} and reference REL0001")
+
+        va_t = va.to_torch_dict("cpu")
+        mrna_dim, cna_dim = int(va.mrna.shape[1]), int(va.cna.shape[1])
+        ckm = fit_censoring_km(tr.t_rfs, tr.e_rfs)
+        best_params = vobj["best_params"]
+
+        n_bins = int(cfg["model"].get("n_bins", 20))
+        num_causes = int(cfg["model"].get("num_causes", 2))
+        npz_path = kaggle_out_dir / "step030_runs" / vname / f"{vname}_val_preds.npz"
+        risks, survs = [], []
+        max_rdiff, max_sdiff = 0.0, 0.0
+        with np.load(npz_path, allow_pickle=False) as npz_preds:
+            for sr in vobj["seed_runs"]:
+                seed = int(sr["seed"])
+                ckpt_p = kaggle_out_dir / "step030_runs" / vname / "checkpoints" / f"CKPT_{exp_id}_{vname}_seed{seed}_best.pt"
+                actual_sha = sha256_file(ckpt_p)
+                if actual_sha != str(sr["ckpt_sha256"]).upper():
+                    raise ValueError(f"Checksum mismatch on {ckpt_p}: {actual_sha} != {sr['ckpt_sha256']}")
+
+                arch_m = str(cfg["model"].get("architecture_mode", "cross_attn_gated"))
+                tok_m = str(cfg["model"].get("tokenizer_mode", "plr"))
+                miss_p = str(cfg["model"].get("missing_policy", "mask_key"))
+                loss_f = str(cfg["model"].get("loss_family", "cox_ph"))
+                fresh_model = _build_neural_model(
+                    manifest=manifest, mrna_dim=mrna_dim, cna_dim=cna_dim,
+                    architecture_mode=arch_m,
+                    tokenizer_mode=tok_m,
+                    missing_policy=miss_p,
+                    loss_family=loss_f,
+                    n_bins=n_bins, num_causes=num_causes, params=best_params, device="cpu",
+                )
+                info = load_and_verify_checkpoint(
+                    ckpt_p, expected_sha256=actual_sha, model=fresh_model, device="cpu", restore_rng=False
+                )
+                re_risk, re_surv = _recompute_neural_val_predictions(
+                    model=fresh_model, va_t=va_t, loss_family=loss_f,
+                    horizons=horizons, n_bins=n_bins, num_causes=num_causes, breslow=info["breslow"], time_grid=info["time_grid"],
+                )
+                saved_risk, saved_surv = npz_preds[f"seed_{seed}_va_risk"], npz_preds[f"seed_{seed}_va_surv"]
+                rdiff = float(np.max(np.abs(re_risk - saved_risk)))
+                sdiff = float(np.max(np.abs(re_surv - saved_surv)))
+                if sdiff > tol or not np.allclose(re_risk, saved_risk, rtol=tol, atol=tol):
+                    raise AssertionError(f"Reload drift on {ckpt_p.name}: risk_diff={rdiff}, surv_diff={sdiff}")
+                max_rdiff, max_sdiff = max(max_rdiff, rdiff), max(max_sdiff, sdiff)
+                risks.append(saved_risk)
+                survs.append(saved_surv)
+
+                rel_ckpt = ckpt_p.relative_to(root).as_posix() if ckpt_p.is_relative_to(root) else str(ckpt_p)
+                ckpt_audit_rows.append({
+                    "experiment_id": exp_id,
+                    "variant": vname,
+                    "seed": seed,
+                    "epoch": int(info["epoch"]),
+                    "config_hash": cfg_sha,
+                    "source_commit": "6e2f9e4",
+                    "artifact_path": rel_ckpt,
+                    "sha256": actual_sha,
+                    "bytes": int(info["bytes"]),
+                    "risk_diff": rdiff,
+                    "surv_diff": sdiff,
+                })
+
+        ens_risk = np.mean(np.stack(risks, axis=0), axis=0)
+        ens_surv = np.mean(np.stack(survs, axis=0), axis=0)
+        ens_uno = uno_ipcw_c_index(tr.t_rfs, tr.e_rfs, va.t_rfs, va.e_rfs, ens_risk)
+        ens_harrell = harrell_c_index(va.t_rfs, va.e_rfs, ens_risk)
+        ens_ibs = float(ipcw_brier_and_ibs(tr.t_rfs, tr.e_rfs, va.t_rfs, va.e_rfs, ens_surv, horizons, censoring_km=ckm)["ibs"])
+        ens_slope = _compute_val_logit60_slope(va.t_rfs, va.e_rfs, ens_surv)
+
+        p_uno = paired_bootstrap_delta_p(
+            va.e_rfs,
+            lambda idx, tr=tr, va=va, er=ens_risk: uno_ipcw_c_index(tr.t_rfs, tr.e_rfs, va.t_rfs[idx], va.e_rfs[idx], er[idx]),
+            lambda idx: uno_ipcw_c_index(tr_ref.t_rfs, tr_ref.e_rfs, va_ref.t_rfs[idx], va_ref.e_rfs[idx], ref_risk[idx]),
+            n_boot=n_bootstrap, seed=42,
+        )
+        p_ibs = paired_bootstrap_delta_p(
+            va.e_rfs,
+            lambda idx, tr=tr, va=va, es=ens_surv: float(ipcw_brier_and_ibs(tr.t_rfs, tr.e_rfs, va.t_rfs[idx], va.e_rfs[idx], es[idx], horizons)["ibs"]),
+            lambda idx: float(ipcw_brier_and_ibs(tr_ref.t_rfs, tr_ref.e_rfs, va_ref.t_rfs[idx], va_ref.e_rfs[idx], ref_surv[idx], horizons)["ibs"]),
+            n_boot=n_bootstrap, seed=42,
+        )
+
+        exp_variant_audits[exp_id][vname] = {
+            "experiment_id": exp_id,
+            "variant": vname,
+            "manifest_sha256": str(manifest.get("manifest_sha256", "")),
+            "n_clin_cat": int(manifest["schema"].get("n_clin_cat", 7)),
+            "mrna_dim": mrna_dim,
+            "aggregate": vobj["aggregate"],
+            "ensemble": {
+                "uno_c": float(ens_uno),
+                "harrell_c": float(ens_harrell),
+                "ibs": float(ens_ibs),
+                "logit60_slope": float(ens_slope),
+            },
+            "paired_vs_exp0010": {
+                "delta_uno_c": float(p_uno["delta_point"]),
+                "uno_ci_low": float(p_uno["ci_low"]),
+                "uno_ci_high": float(p_uno["ci_high"]),
+                "uno_p_value": float(p_uno["p_value"]),
+                "delta_ibs": float(p_ibs["delta_point"]),
+                "ibs_p_value": float(p_ibs["p_value"]),
+            },
+            "max_risk_diff": float(max_rdiff),
+            "max_surv_diff": float(max_sdiff),
+        }
+
+    # Write sanitized EXP0015 & EXP0016 summaries, observations.md, and updated run_manifest.json
+    for exp_id in ("EXP0015", "EXP0016"):
+        exp_dir = root / "07_Experiments" / exp_id
+        vmap = exp_variant_audits[exp_id]
+        summary_out = {
+            "experiment_id": exp_id,
+            "device": kaggle_res.get("device", "cuda"),
+            "zero_test_access": True,
+            "n_bootstrap": n_bootstrap,
+            "variants": vmap,
+        }
+        (exp_dir / f"{exp_id}_val_summary.json").write_text(json.dumps(summary_out, indent=2) + "\n", encoding="utf-8")
+
+        rm_path = exp_dir / "run_manifest.json"
+        if rm_path.is_file():
+            rm = json.loads(rm_path.read_text(encoding="utf-8"))
+        else:
+            rm = {"experiment_id": exp_id}
+        rm.update({
+            "source_commit": "6e2f9e4",
+            "device": kaggle_res.get("device", "cuda"),
+            "zero_test_access": True,
+            "status": "Completed_Val_Sensitivity",
+            "val_summary_file": f"{exp_id}_val_summary.json",
+        })
+        rm_path.write_text(json.dumps(rm, indent=2) + "\n", encoding="utf-8")
+
+        title = "Preprocessing Ablations (`PP0002`)" if exp_id == "EXP0015" else "Treatment Confounding Sensitivity (`REL0001_TxSens`)"
+        obs_lines = [
+            f"# Observations — `{exp_id}` {title} (`Val` Only, `STEP-030`)\n\n",
+            f"- **Device / Release Policy:** `{kaggle_res.get('device', 'cuda')}` / `zero_test_access: true` (Parent Baseline: `EXP0010` `MODEL0013` `Ens Uno C = {ref_uno_ens:.4f}`, `IBS = {ref_ibs_ens:.4f}`)\n\n",
+            "| Variant | `n_cat` / `genes` | Mean Uno C ± SD | Ens Uno C | Ens IBS | Logit60 Slope | Δ Uno C vs `EXP0010` (95% CI, p) | Max Reload Diff |\n",
+            "|---|---|---:|---:|---:|---:|---|---:|\n",
+        ]
+        for vname, rec in vmap.items():
+            agg = rec["aggregate"]
+            ens = rec["ensemble"]
+            pv = rec["paired_vs_exp0010"]
+            obs_lines.append(
+                f"| `{vname}` | `{rec['n_clin_cat']}` / `{rec['mrna_dim']}` | "
+                f"`{agg['uno_ipcw_c_mean']:.4f} ± {agg['uno_ipcw_c_std']:.4f}` | "
+                f"`{ens['uno_c']:.4f}` | `{ens['ibs']:.4f}` | `{ens['logit60_slope']:.3f}` | "
+                f"`{pv['delta_uno_c']:+.4f}` (`[{pv['uno_ci_low']:+.4f}, {pv['uno_ci_high']:+.4f}]`, `p={pv['uno_p_value']:.4f}`) | "
+                f"`{max(rec['max_risk_diff'], rec['max_surv_diff']):.2e}` |\n"
+            )
+        (exp_dir / "observations.md").write_text("".join(obs_lines), encoding="utf-8")
+
+    # Update checkpoint_registry.csv cleanly (idempotent by artifact_path)
+    ckpt_reg = root / "08_Checkpoints" / "checkpoint_registry.csv"
+    if ckpt_reg.is_file():
+        with ckpt_reg.open("r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            fieldnames = list(reader.fieldnames or [])
+            existing_rows = list(reader)
+        existing_paths = {r["ArtifactPath"] for r in existing_rows}
+        max_num = max(
+            (int(r["CheckpointID"].replace("CKPT", "")) for r in existing_rows if r["CheckpointID"].startswith("CKPT")),
+            default=0,
+        )
+        for cr in ckpt_audit_rows:
+            if cr["artifact_path"] in existing_paths:
+                continue
+            max_num += 1
+            existing_rows.append({
+                "CheckpointID": f"CKPT{max_num:04d}",
+                "ExperimentID": cr["experiment_id"],
+                "RunID": f"RUN{int(cr['experiment_id'].replace('EXP', '')):04d}",
+                "EpochStep": f"ep{cr['epoch']:02d}",
+                "Role": "best_val",
+                "StateComponents": "model;optimizer;breslow_baseline;rng_states;lineage",
+                "ConfigHash": cr["config_hash"],
+                "ModelHash": cr["source_commit"],
+                "ArtifactPath": cr["artifact_path"],
+                "SHA256": cr["sha256"],
+                "Bytes": str(cr["bytes"]),
+                "BackupPath": backup_name,
+                "RestoreEvidence": f"sha256_ok;risk_diff={cr['risk_diff']:.2e};surv_diff={cr['surv_diff']:.2e}",
+                "Owner": owner,
+                "Version": "v1.0.0",
+                "Status": "Verified_STEP030_Reload",
+                "Created": audit_date,
+                "Updated": audit_date,
+                "EvidencePath": f"07_Experiments/{cr['experiment_id']}/observations.md",
+            })
+        with ckpt_reg.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fieldnames)
+            w.writeheader()
+            w.writerows(existing_rows)
+
+    return {
+        "n_ckpts_verified": len(ckpt_audit_rows),
+        "max_reload_diff": max((max(r["risk_diff"], r["surv_diff"]) for r in ckpt_audit_rows), default=0.0),
+        "experiments": exp_variant_audits,
+        "checkpoint_rows": ckpt_audit_rows,
+    }
 

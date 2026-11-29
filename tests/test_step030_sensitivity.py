@@ -18,6 +18,7 @@ if _HAS_PHASE2:
     from src.relapse_net.training.step030_sensitivity import (
         apply_clinical_missingness,
         apply_omics_block_dropout,
+        audit_step030_kaggle_results,
         run_step030_kaggle_matrix,
     )
 
@@ -94,6 +95,13 @@ class TestStep030SensitivityHelpers(unittest.TestCase):
             rng = np.random.default_rng(7)
             base_cats = ["GRADE", "TUMOR_STAGE", "CELLULARITY", "INFERRED_MENOPAUSAL_STATE", "LATERALITY", "HISTOLOGICAL_SUBTYPE", "ONCOTREE_CODE", "ER_STATUS", "ER_IHC", "PR_STATUS", "HER2_STATUS", "HER2_SNP6", "THREEGENE", "CLAUDIN_SUBTYPE", "INTCLUST"]
             tx_cats = [*base_cats[:7], "CHEMOTHERAPY", "HORMONE_THERAPY", "RADIO_THERAPY", "BREAST_SURGERY", *base_cats[7:]]
+            fixed_splits = {
+                part: (
+                    rng.uniform(5.0, 120.0, size=n).astype(np.float32),
+                    np.array(([1, 0] * (n // 2))[:n], dtype=np.int64),
+                )
+                for part, n in (("train", 30), ("val", 16))
+            }
             for vname, n_cat, d_om in (
                 ("PP0002_iter_quantile_4096", 7, 16),
                 ("PP0002_knn_std_2048", 7, 12),
@@ -105,6 +113,7 @@ class TestStep030SensitivityHelpers(unittest.TestCase):
                 cats = tx_cats if n_cat == 11 else base_cats
                 files_sha = {}
                 for part, n in (("train", 30), ("val", 16)):
+                    t_part, e_part = fixed_splits[part]
                     cp = vdir / f"{part}_clinical.npz"
                     op = vdir / f"{part}_omics.npz"
                     np.savez_compressed(
@@ -112,9 +121,9 @@ class TestStep030SensitivityHelpers(unittest.TestCase):
                         numeric_matrix=rng.normal(size=(n, 6)).astype(np.float32),
                         missing_flags=np.zeros((n, 6), dtype=np.float32),
                         categorical_ids=rng.integers(0, 3, size=(n, len(cats)), dtype=np.int64),
-                        t_rfs_months=rng.uniform(5.0, 120.0, size=n).astype(np.float32),
-                        e_rfs=np.array(([1, 0] * (n // 2))[:n], dtype=np.int64),
-                        k_competing=np.array(([1, 0] * (n // 2))[:n], dtype=np.int64),
+                        t_rfs_months=t_part,
+                        e_rfs=e_part,
+                        k_competing=e_part,
                     )
                     np.savez_compressed(
                         op, patient_ids=np.array([f"{part}_{i}" for i in range(n)]),
@@ -129,6 +138,24 @@ class TestStep030SensitivityHelpers(unittest.TestCase):
             res = run_step030_kaggle_matrix(repo_root=repo_root, input_root=input_root, out_dir=out_dir, device="cpu")
             self.assertEqual(len(res["leaderboard"]), 4)
             self.assertTrue((out_dir / "step030_kaggle_leaderboard.csv").is_file())
+
+            # Audit synthetic outputs end-to-end against synthetic EXP0010 reference
+            exp10_ref = repo_root / "07_Experiments" / "EXP0010"
+            ref_payload = {f"seed_{s}_va_risk": np.zeros(16, dtype=np.float32) for s in (42, 101, 202, 303, 404)}
+            ref_payload.update({f"seed_{s}_va_surv": np.full((16, 3), 0.7, dtype=np.float32) for s in (42, 101, 202, 303, 404)})
+            np.savez_compressed(exp10_ref / "EXP0010_primary_val_preds.npz", **ref_payload)
+            audit = audit_step030_kaggle_results(
+                root=repo_root,
+                kaggle_out_dir=out_dir,
+                sensitivity_releases_dir=input_root,
+                exp10_ref_dir=exp10_ref,
+                exp10_ref_release_dir=input_root / "PP0002_iter_quantile_4096",
+                n_bootstrap=20,
+            )
+            self.assertEqual(audit["n_ckpts_verified"], 4)
+            self.assertLessEqual(audit["max_reload_diff"], 1e-4)
+            self.assertTrue((repo_root / "07_Experiments" / "EXP0015" / "observations.md").is_file())
+            self.assertTrue((repo_root / "07_Experiments" / "EXP0016" / "observations.md").is_file())
 
 
 if __name__ == "__main__":

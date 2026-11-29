@@ -39,3 +39,12 @@
 | `EXP0011:primary` | `+0.0071` | `[-0.0099, +0.0239]` | `0.3930` | `1.0000` | `-0.0010` |
 | `EXP0013:primary` | `+0.0200` | `[+0.0011, +0.0385]` | `0.0370` | `0.2960` | `-0.0052` |
 | `EXP0014:primary` | `+0.0004` | `[-0.0019, +0.0029]` | `0.7530` | `1.0000` | `-0.0001` |
+
+## `STEP-030` Deep Sensitivity & Missingness Audit (`EXP0015–EXP0018`, Zero Test Exposure)
+
+- **Checkpoint Coverage Extended:** Added `20/20` Kaggle `.pt` checkpoints (`CKPT0076–CKPT0095`, `EXP0015–EXP0016`, `results.zip`) verified by SHA-256 & local CPU reload (`max diff = 6.26e-07`, total `95/95` neural checkpoints verified across `S11`).
+- **Dispositions (`EXP0015–EXP0018`, details in [step030_sensitivity_summary.md](./step030_sensitivity_summary.md)):**
+  - `EXP0015 (PP0002)`: Alternative `iterative_quantile (0.6831)`, `knn_std_2048 (0.6832)`, and `median_std_1024 (0.6814)` all trail `PP0001 (0.6943)`, `p >= 0.0970`.
+  - `EXP0016 (TxSens)`: Adding `4` adjuvant/surgical indicators lowers `Ens Uno C` to `0.6843` (`-0.0100`, `p = 0.1560`), validating `DEC0004`.
+  - `EXP0017 (Stage 0–3)`: Excluding Stage IV shifts `MODEL0013` `Ens Uno C` by `-0.0006` (`0.6937`) with lower `IBS = 0.1713`.
+  - `EXP0018 (Stress)`: Under `52.5% MNAR` and omics block-dropout, native `-1e9` masking (`MODEL0013`) outperforms `RSF_MICE/KNN` (`+0.014–0.015` `Uno C`) and `LearnableToken` (`+0.016–0.021` `Uno C`).

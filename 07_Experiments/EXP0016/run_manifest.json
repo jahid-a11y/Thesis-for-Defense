@@ -1,7 +1,9 @@
 {
   "experiment_id": "EXP0016",
   "config_sha256": "C5ACDCEDC95141B868330207E80079123AAADA29C1E4AA7BB5BD8C97D72C6272",
-  "source_commit": "9589ccc",
+  "source_commit": "6e2f9e4",
   "zero_test_access": true,
-  "status": "Materialized_Tier1Verified_KaggleT5Ready"
+  "status": "Completed_Val_Sensitivity",
+  "device": "cuda",
+  "val_summary_file": "EXP0016_val_summary.json"
 }

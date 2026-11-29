@@ -1,0 +1,78 @@
+{
+  "experiment_id": "EXP0016",
+  "device": "cuda",
+  "zero_test_access": true,
+  "n_bootstrap": 1000,
+  "variants": {
+    "REL0001_TxSens": {
+      "experiment_id": "EXP0016",
+      "variant": "REL0001_TxSens",
+      "manifest_sha256": "",
+      "n_clin_cat": 11,
+      "mrna_dim": 4096,
+      "aggregate": {
+        "n_seeds": 5,
+        "harrell_c_mean": 0.6689620716932428,
+        "harrell_c_std": 0.008740570101281991,
+        "uno_ipcw_c_mean": 0.6733464762461596,
+        "uno_ipcw_c_std": 0.0099427169697406,
+        "antolini_td_c_mean": 0.6689790139906728,
+        "antolini_td_c_std": 0.00875419779754666,
+        "composite_uno_ibs_mean": 0.5844118233140032,
+        "composite_uno_ibs_std": 0.011740922233609254,
+        "ibs_mean": 0.1778693058643128,
+        "ibs_std": 0.004720149354542507,
+        "bss_ibs_mean": 0.09772173270799207,
+        "bss_ibs_std": 0.023943918599564233,
+        "calibration_slope_mean": 0.6885928742741333,
+        "calibration_slope_std": 0.06616684747305566,
+        "oe_ratio_60m_mean": 0.969359451877321,
+        "oe_ratio_60m_std": 0.026927621298978802,
+        "d_cal_p_value_mean": 0.10811118421282277,
+        "d_cal_p_value_std": 0.143711934608776,
+        "train_seconds_mean": 5.193938584199998,
+        "train_seconds_std": 0.17380860977391271,
+        "param_count_mean": 663731.0,
+        "param_count_std": 0.0,
+        "gate_mean_mean": 0.4955713748931885,
+        "gate_mean_std": 0.00790310840103756,
+        "grad_ratio_clin_vs_mol_mean": 0.2321679036522765,
+        "grad_ratio_clin_vs_mol_std": 0.015286235848378179,
+        "auc_36m_mean": 0.7261997332255725,
+        "auc_36m_std": 0.024532393319773218,
+        "ipcw_36m_roc_mean": 0.7261998249079219,
+        "ipcw_36m_f1_mean": 0.41902879963182943,
+        "auc_60m_mean": 0.7278762448274184,
+        "auc_60m_std": 0.018616483442568825,
+        "ipcw_60m_roc_mean": 0.7278763749294501,
+        "ipcw_60m_f1_mean": 0.5122815095302606,
+        "auc_120m_mean": 0.6811069657172123,
+        "auc_120m_std": 0.011375000710930592,
+        "ipcw_120m_roc_mean": 0.681107670223372,
+        "ipcw_120m_f1_mean": 0.5770899451791898,
+        "branch_attribution_share_mean": {
+          "share_clin_num": 0.03091187215006184,
+          "share_mol_struct_num": 0.00242903811164596,
+          "share_mrna": 0.6059930890235867,
+          "share_cna": 0.36066600071470556
+        }
+      },
+      "ensemble": {
+        "uno_c": 0.6843141122024143,
+        "harrell_c": 0.6797535284566385,
+        "ibs": 0.1740795057882983,
+        "logit60_slope": 0.6481615882392263
+      },
+      "paired_vs_exp0010": {
+        "delta_uno_c": -0.00999344795313828,
+        "uno_ci_low": -0.02520800164586332,
+        "uno_ci_high": 0.003202879225567364,
+        "uno_p_value": 0.156,
+        "delta_ibs": 0.0011696833195268264,
+        "ibs_p_value": 0.6
+      },
+      "max_risk_diff": 4.76837158203125e-07,
+      "max_surv_diff": 1.7881393432617188e-07
+    }
+  }
+}
