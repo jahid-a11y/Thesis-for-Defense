@@ -1,0 +1,1506 @@
+{
+  "freeze_id": "G11_FREEZE_REL0001_v1",
+  "freeze_date": "2026-11-29",
+  "zero_test_access_verified": true,
+  "selection_criterion": "Highest Val 5-seed mean & ensemble Uno IPCW C-index across G10-verified candidates, validated under STEP-030 PP0002/TxSens/Stage0-3/Stress suites",
+  "primary_proposed_model_id": "MODEL0013",
+  "secondary_proposed_model_ids": [
+    "MODEL0014",
+    "MODEL0015",
+    "MODEL0016"
+  ],
+  "planned_seven_comparators": [
+    "MODEL0001",
+    "MODEL0002",
+    "MODEL0003",
+    "MODEL0004",
+    "MODEL0005",
+    "MODEL0009",
+    "MODEL0011"
+  ],
+  "all_frozen_model_ids": [
+    "MODEL0001",
+    "MODEL0002",
+    "MODEL0003",
+    "MODEL0004",
+    "MODEL0005",
+    "MODEL0006",
+    "MODEL0007",
+    "MODEL0008",
+    "MODEL0009",
+    "MODEL0010",
+    "MODEL0011",
+    "MODEL0012",
+    "MODEL0013",
+    "MODEL0014",
+    "MODEL0015",
+    "MODEL0016",
+    "MODEL0017",
+    "MODEL0018",
+    "MODEL0019"
+  ],
+  "horizons_months": [
+    36.0,
+    60.0,
+    120.0
+  ],
+  "release_id": "REL0001",
+  "pp0001_fit_state_hash": "28BB7E60E7E8E482CE345A2B0576B20AFF7E4AE8A0A1E6BA9A1DC7D84A93A6F3",
+  "test_custody": {
+    "test_clinical.npz": {
+      "sha256": "C4FBB5A236BA9C468F0340DD6F63BB08D8A7A7652EDE4781A55CEA741870644F",
+      "bytes": 9599,
+      "mtime_utc": "2026-11-28T07:07:13Z",
+      "matches_rel0001_manifest": true
+    },
+    "test_omics.npz": {
+      "sha256": "35D572A173304F4E434852D68BCE505AC3EE9EB7F8DB48B5685518DE9B0A7230",
+      "bytes": 4906814,
+      "mtime_utc": "2026-11-28T07:07:13Z",
+      "matches_rel0001_manifest": true
+    }
+  },
+  "frozen_models": {
+    "MODEL0001": {
+      "model_id": "MODEL0001",
+      "experiment_id": "EXP0001",
+      "arm": "primary",
+      "kind": "classical_lifelines_cox",
+      "seeds": [
+        42
+      ],
+      "artifact_sha256": {
+        "MODEL0001_EXP0001_lifelines_cox_frozen.pkl": "89F9BBC35CC00B2ECD022B5A1F3377DD269ABD129B8DD73E1295DABE1B273499"
+      },
+      "val_ens_uno_c": 0.6213597020175998,
+      "val_ens_ibs": 0.18520399746420968,
+      "train_risk_tertiles": [
+        -0.1839978794256846,
+        0.12297457704941432
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.20846188068389893,
+          "val_ipcw_roc_auc": 0.6843342367165275,
+          "val_ipcw_f1": 0.4058790869333656,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.295083224773407,
+          "val_ipcw_roc_auc": 0.6535965264324861,
+          "val_ipcw_f1": 0.4780029338440478,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.41654306650161743,
+          "val_ipcw_roc_auc": 0.6243227499877728,
+          "val_ipcw_f1": 0.48261341157574605,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S12_Frozen_Classical/MODEL0001_EXP0001_lifelines_cox_frozen.pkl"
+      ]
+    },
+    "MODEL0002": {
+      "model_id": "MODEL0002",
+      "experiment_id": "EXP0002",
+      "arm": "primary",
+      "kind": "classical_coxnet",
+      "seeds": [
+        42
+      ],
+      "artifact_sha256": {
+        "MODEL0002_EXP0002_coxnet_frozen.pkl": "276DF1086C32B21FC99184C02785E99B2D93D3BF3C87A4E998D6D3A8A5660C3E"
+      },
+      "val_ens_uno_c": 0.6618470837220026,
+      "val_ens_ibs": 0.17788796170183532,
+      "train_risk_tertiles": [
+        -0.3114521602789561,
+        0.18153058489163718
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.19559550285339355,
+          "val_ipcw_roc_auc": 0.7331222325594723,
+          "val_ipcw_f1": 0.45150594935875693,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.28122538328170776,
+          "val_ipcw_roc_auc": 0.7214538421472343,
+          "val_ipcw_f1": 0.5128639514524492,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.3979993462562561,
+          "val_ipcw_roc_auc": 0.6586315589208154,
+          "val_ipcw_f1": 0.5265394305210814,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S12_Frozen_Classical/MODEL0002_EXP0002_coxnet_frozen.pkl"
+      ]
+    },
+    "MODEL0003": {
+      "model_id": "MODEL0003",
+      "experiment_id": "EXP0003",
+      "arm": "primary",
+      "kind": "classical_rsf",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "MODEL0003_EXP0003_rsf_frozen.pkl": "CF2CE92B8069ACF9CBBCF5B2EE8970676284D97AC28080A525E7783362FE4354"
+      },
+      "val_ens_uno_c": 0.6857599870252594,
+      "val_ens_ibs": 0.1748181845018892,
+      "train_risk_tertiles": [
+        114.77416483561198,
+        174.41644795735678
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.2086881399154663,
+          "val_ipcw_roc_auc": 0.7650019185547101,
+          "val_ipcw_f1": 0.4841646248790935,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.28925198316574097,
+          "val_ipcw_roc_auc": 0.7563602616053073,
+          "val_ipcw_f1": 0.5449138412433255,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.29132211208343506,
+          "val_ipcw_roc_auc": 0.6905715452927866,
+          "val_ipcw_f1": 0.6201137492350831,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S12_Frozen_Classical/MODEL0003_EXP0003_rsf_frozen.pkl"
+      ]
+    },
+    "MODEL0004": {
+      "model_id": "MODEL0004",
+      "experiment_id": "EXP0004",
+      "arm": "primary",
+      "kind": "classical_xgboost_cox",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "MODEL0004_EXP0004_xgboost_cox_frozen.pkl": "5FA781E741F290CB33B8ADA62840A6867195F723D51CE9C585D0D5D0B529F1F1"
+      },
+      "val_ens_uno_c": 0.6614566301007762,
+      "val_ens_ibs": 0.17970574497564537,
+      "train_risk_tertiles": [
+        -0.30791606505711877,
+        0.24367219209671018
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.1759241819381714,
+          "val_ipcw_roc_auc": 0.7119951468784005,
+          "val_ipcw_f1": 0.4189748103059147,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.25724226236343384,
+          "val_ipcw_roc_auc": 0.7185411177302877,
+          "val_ipcw_f1": 0.5001774026951783,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.30022144317626953,
+          "val_ipcw_roc_auc": 0.6622052225598654,
+          "val_ipcw_f1": 0.568287241606972,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S12_Frozen_Classical/MODEL0004_EXP0004_xgboost_cox_frozen.pkl"
+      ]
+    },
+    "MODEL0005": {
+      "model_id": "MODEL0005",
+      "experiment_id": "EXP0006",
+      "arm": "primary",
+      "kind": "neural_cox_ph",
+      "checkpoint_ids": "CKPT0001;CKPT0002;CKPT0003;CKPT0004;CKPT0005",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed42_best.pt": "8D1E6FC43BDEDF530176F2A44CB70FED20BD5EFE7F26404FE2B2A1CE02706D04",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed101_best.pt": "E666B5F5FAE703B5132A8DBE2E945102FC7C32AF4686D6DC7C0E1180A31E6313",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed202_best.pt": "AAFE8F380DFF55A0125F756EFCAAAB1E8D93CF433968509FD0EC950F4128592A",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed303_best.pt": "83F5D8037EA0BC973E5C06EEA9D167387DBFC379D96B389A2784F3D4E0D74B62",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed404_best.pt": "5463C24358867D21BEB5643B7888AB37106DB65F2F2686647FEF344BEA21BAED"
+      },
+      "val_ens_uno_c": 0.6253994526635631,
+      "val_ens_ibs": 0.18442379251893737,
+      "train_risk_tertiles": [
+        -0.4940662384033203,
+        0.005623679297665747
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.19765031337738037,
+          "val_ipcw_roc_auc": 0.683758463679752,
+          "val_ipcw_f1": 0.41785401996246857,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.30238157510757446,
+          "val_ipcw_roc_auc": 0.6576153916056319,
+          "val_ipcw_f1": 0.4842211682073607,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.4331010580062866,
+          "val_ipcw_roc_auc": 0.6265396357389476,
+          "val_ipcw_f1": 0.5015422199284926,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed404_best.pt"
+      ]
+    },
+    "MODEL0006": {
+      "model_id": "MODEL0006",
+      "experiment_id": "EXP0006",
+      "arm": "logistic_hazard",
+      "kind": "neural_logistic_hazard",
+      "checkpoint_ids": "CKPT0006;CKPT0007;CKPT0008;CKPT0009;CKPT0010",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed42_best.pt": "3496F9CA7CDD0478917A407EEAC4D8238F5DDD81F4B242F814DAD3089A10E4DE",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed101_best.pt": "160E60841C69960F342D852B8F4038ADB1418F18458C41E6597F09C789691D8E",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed202_best.pt": "20DDEAE0C6348D87C06CAEF7FA564C47DDC4ECE99809A4D9C11FCFCADB10CEBC",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed303_best.pt": "0D1590099497986CF3FC7999E5DFFC66E2FF2125E35AEA26FB0B1630B6FE53FE",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed404_best.pt": "EC21E50D3286AFAD42167EFFDFF5783D5DDB3FEB345F022BFA69FDD3CDB6BC8D"
+      },
+      "val_ens_uno_c": 0.624335910963664,
+      "val_ens_ibs": 0.18245658710117907,
+      "train_risk_tertiles": [
+        -218.8757578531901,
+        -185.03048197428384
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.16802072525024414,
+          "val_ipcw_roc_auc": 0.6880733408433872,
+          "val_ipcw_f1": 0.412807174082274,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.24522405862808228,
+          "val_ipcw_roc_auc": 0.6628186034606827,
+          "val_ipcw_f1": 0.4838921781357198,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.39220452308654785,
+          "val_ipcw_roc_auc": 0.629199244501922,
+          "val_ipcw_f1": 0.4861487203618332,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed404_best.pt"
+      ]
+    },
+    "MODEL0007": {
+      "model_id": "MODEL0007",
+      "experiment_id": "EXP0007",
+      "arm": "primary",
+      "kind": "neural_cox_ph",
+      "checkpoint_ids": "CKPT0011;CKPT0012;CKPT0013;CKPT0014;CKPT0015",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed42_best.pt": "63F66C449B502F5FA2EFF9D0D9C3FF31E0E78B76116BF8815545E7EA83968B85",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed101_best.pt": "DEE32D1A583A3546AF7C59CC494BC0106E18566F048241ACDC400FD05585C3C5",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed202_best.pt": "690A7B5EBA4720D1338D49C8F9E360E3A69FF46407C0D85C1CD66257225D0981",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed303_best.pt": "88367D7F6BC7ADE7AAC64046FAE8526E6FF8FF48CA227CBF6D8B9A1483519FB7",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed404_best.pt": "3660D266A27200AA430732131E021103C1F53D63839AF9D8C7CB8359D865BA22"
+      },
+      "val_ens_uno_c": 0.6687203939290213,
+      "val_ens_ibs": 0.17732058476846943,
+      "train_risk_tertiles": [
+        -0.500582734743754,
+        0.13167442381381986
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.15313339233398438,
+          "val_ipcw_roc_auc": 0.7230841487016998,
+          "val_ipcw_f1": 0.420711581680223,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.22131597995758057,
+          "val_ipcw_roc_auc": 0.7435276833412885,
+          "val_ipcw_f1": 0.5401524969268583,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.32939136028289795,
+          "val_ipcw_roc_auc": 0.6875501772130066,
+          "val_ipcw_f1": 0.6204074783684339,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed404_best.pt"
+      ]
+    },
+    "MODEL0008": {
+      "model_id": "MODEL0008",
+      "experiment_id": "EXP0007",
+      "arm": "logistic_hazard",
+      "kind": "neural_logistic_hazard",
+      "checkpoint_ids": "CKPT0016;CKPT0017;CKPT0018;CKPT0019;CKPT0020",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed42_best.pt": "33B370D060A7415C24D9D50B057B700339DAC1C45CBBEDCB792D0A4F7B3226CC",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed101_best.pt": "C9867E8F10826730E2440A4B8DF093AD7B28BAE2BEB90E04BE3C578222258E2F",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed202_best.pt": "6F87B4E821002FA1DEC96A9B1CE1DF0F5D4CD7FDB38F9EAFBD6EBA71C17BF935",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed303_best.pt": "97FA07DA8FC0AD2166EFD061B6BEFD4E072E552333D301E97A6C770340AA550D",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed404_best.pt": "D7F7025B55A94FEF26F4407FD4956381EFBB3AE32A3893E5C80486B3A563414F"
+      },
+      "val_ens_uno_c": 0.6758119837813966,
+      "val_ens_ibs": 0.1770755965234366,
+      "train_risk_tertiles": [
+        -225.35409545898438,
+        -185.0322265625
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.104530930519104,
+          "val_ipcw_roc_auc": 0.7526444907379954,
+          "val_ipcw_f1": 0.4349444590016307,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.15874367952346802,
+          "val_ipcw_roc_auc": 0.7522654523847623,
+          "val_ipcw_f1": 0.5486448583594844,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.2661963701248169,
+          "val_ipcw_roc_auc": 0.6967597482283219,
+          "val_ipcw_f1": 0.61415907741165,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed404_best.pt"
+      ]
+    },
+    "MODEL0009": {
+      "model_id": "MODEL0009",
+      "experiment_id": "EXP0008",
+      "arm": "primary",
+      "kind": "neural_cox_ph",
+      "checkpoint_ids": "CKPT0021;CKPT0022;CKPT0023;CKPT0024;CKPT0025",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed42_best.pt": "4D195A401C252C2BB4B71D95CD9CCBF43A20BD2A056AEFDA6C0BEF384EF1B4C6",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed101_best.pt": "12D2B7ED94F5E025A06DF793362F79224488859D26674757CCF216CD9E1F450A",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed202_best.pt": "499D942B98496C8FDB1091417D20F5E52934C2038B8FD5E49E6B4F6849D7A016",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed303_best.pt": "4240391E7C047B0B5F41DCBB9FD99A054E532ABE72FB545F0B6409B7352A69BF",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed404_best.pt": "C1C77B3AB56E0F01AB93B65A879950EE5D6A0690D83D16D2DBD610F92548739B"
+      },
+      "val_ens_uno_c": 0.6878215193042194,
+      "val_ens_ibs": 0.17587911675438775,
+      "train_risk_tertiles": [
+        -0.677590012550354,
+        0.06359800820549323
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.11230611801147461,
+          "val_ipcw_roc_auc": 0.7464177980373385,
+          "val_ipcw_f1": 0.4143476064734103,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.16642701625823975,
+          "val_ipcw_roc_auc": 0.7509310335956229,
+          "val_ipcw_f1": 0.52116835732372,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.2936805486679077,
+          "val_ipcw_roc_auc": 0.699891776246469,
+          "val_ipcw_f1": 0.5826977612314873,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed404_best.pt"
+      ]
+    },
+    "MODEL0010": {
+      "model_id": "MODEL0010",
+      "experiment_id": "EXP0008",
+      "arm": "logistic_hazard",
+      "kind": "neural_logistic_hazard",
+      "checkpoint_ids": "CKPT0026;CKPT0027;CKPT0028;CKPT0029;CKPT0030",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed42_best.pt": "9917226416DD8262B4E7675E94C3572E2BD26639F2AEE9EB0CAF8266EDA71627",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed101_best.pt": "BA100CC4F92DFE9636BAE700156E7237B17204DD741D9F0CFCB3AF9AD8EA26F9",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed202_best.pt": "CE843841A085E0C5D0B0C729EDE7B2BC65DEA124B4BB34935DE8DBF0198F54D6",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed303_best.pt": "7361B3FB283A8B2A22F433A75FF4AE61CB1DB7F4054CA9AA1DF33113FAA51F8F",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed404_best.pt": "BD68502AD76FC2ADE3262E14DA95E8D3CE10A9B5B936E86C61466BF102DA4E11"
+      },
+      "val_ens_uno_c": 0.6842326859423761,
+      "val_ens_ibs": 0.17515717295758235,
+      "train_risk_tertiles": [
+        -232.65353393554688,
+        -187.23263041178387
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.08162039518356323,
+          "val_ipcw_roc_auc": 0.7617235222143688,
+          "val_ipcw_f1": 0.42465980460438585,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.21216481924057007,
+          "val_ipcw_roc_auc": 0.7490775841401404,
+          "val_ipcw_f1": 0.5245300483170301,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.3091963529586792,
+          "val_ipcw_roc_auc": 0.7008546956535066,
+          "val_ipcw_f1": 0.5653678443575849,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed404_best.pt"
+      ]
+    },
+    "MODEL0011": {
+      "model_id": "MODEL0011",
+      "experiment_id": "EXP0009",
+      "arm": "primary",
+      "kind": "neural_cox_ph",
+      "checkpoint_ids": "CKPT0031;CKPT0032;CKPT0033;CKPT0034;CKPT0035",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed42_best.pt": "10DF56A74C52BC473737F5CFB009D19B0893873D132BFFAEAAEB169D07A0E3BE",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed101_best.pt": "E4CF77F2BF73EE7AD2A29354437D94530CB3C175398A34C6EF8727FF76D1673C",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed202_best.pt": "320FFE65C26CF0B93561A65BC1743A221766881338BA9222E2965F3E4E72EBA0",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed303_best.pt": "D018C2CF667A6C6EFF24EAD27CCE368A16653080474368A710CE31D75CB0C16E",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed404_best.pt": "E1318F670DC03ED1A66B7F1563B5A65E15A55CA050555405F81CF718773A6927"
+      },
+      "val_ens_uno_c": 0.6840516219774392,
+      "val_ens_ibs": 0.17409105064098643,
+      "train_risk_tertiles": [
+        -0.6514522234598795,
+        0.15479347109794606
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.13760346174240112,
+          "val_ipcw_roc_auc": 0.7361190714219056,
+          "val_ipcw_f1": 0.41142194626070333,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.23948192596435547,
+          "val_ipcw_roc_auc": 0.7500964551466173,
+          "val_ipcw_f1": 0.5353117373967198,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.32111865282058716,
+          "val_ipcw_roc_auc": 0.7019099270630134,
+          "val_ipcw_f1": 0.6044078641416408,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed404_best.pt"
+      ]
+    },
+    "MODEL0012": {
+      "model_id": "MODEL0012",
+      "experiment_id": "EXP0009",
+      "arm": "logistic_hazard",
+      "kind": "neural_logistic_hazard",
+      "checkpoint_ids": "CKPT0036;CKPT0037;CKPT0038;CKPT0039;CKPT0040",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed42_best.pt": "A545D9FA402FC4A96C40091A78CD43F8CAF07B5D22D88085C5E320440A735D2D",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed101_best.pt": "2C579A0A315C82E92C3CBE14E662049DD51D6F6C626A78892277845C8B796078",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed202_best.pt": "681FF896B68061F5CD27A83D0559B96C21AB4698D7D4C98D928CDEDB721A3454",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed303_best.pt": "E87C59629A20C72A14C7FE8D57EFA3B7FCAD74D45908FA3A289CB5921A726C94",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed404_best.pt": "6AA6228412C8BD790D4D9B1A3999F0AFD0ED78690FE4DF93DD536D887D23C35C"
+      },
+      "val_ens_uno_c": 0.6882410214206743,
+      "val_ens_ibs": 0.17439891859235843,
+      "train_risk_tertiles": [
+        -225.577392578125,
+        -168.36087036132812
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.12980365753173828,
+          "val_ipcw_roc_auc": 0.7584913515767148,
+          "val_ipcw_f1": 0.43437659113402016,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.19175612926483154,
+          "val_ipcw_roc_auc": 0.7562191426731011,
+          "val_ipcw_f1": 0.5348146012658255,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.24876481294631958,
+          "val_ipcw_roc_auc": 0.7087041765252957,
+          "val_ipcw_f1": 0.6149130896756644,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed404_best.pt"
+      ]
+    },
+    "MODEL0013": {
+      "model_id": "MODEL0013",
+      "experiment_id": "EXP0010",
+      "arm": "primary",
+      "kind": "neural_cox_ph",
+      "checkpoint_ids": "CKPT0041;CKPT0042;CKPT0043;CKPT0044;CKPT0045",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed42_best.pt": "D4B98E70F083E502EE0CD97981D79B0FC8087A185388CC8496B99F2E1F12A016",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed101_best.pt": "A8489F3F9B346DB086D538C9C92A2C1757448FBFD6CF2125EB20F6EFF7271E4D",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed202_best.pt": "1F5D58843BFEBA78BC9A42D63D1BCE57E07BDB01F222DEDB3DF2516075ADCE4F",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed303_best.pt": "96F8DB09A8AF2B5D5C0B60FD995EF4B2DEB4EF300CEF3C96084D652F6E01183C",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed404_best.pt": "CD7DB2E06D0634E77B812313AD49678F42AB6720B53B4F3836A26A6F6BC6AF33"
+      },
+      "val_ens_uno_c": 0.6943075601555526,
+      "val_ens_ibs": 0.17290982280682224,
+      "train_risk_tertiles": [
+        -0.9416118661562601,
+        -0.10105698307355247
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.25896918773651123,
+          "val_ipcw_roc_auc": 0.7441114042352828,
+          "val_ipcw_f1": 0.4709514356330175,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.16782188415527344,
+          "val_ipcw_roc_auc": 0.7498889186272766,
+          "val_ipcw_f1": 0.5218768780408464,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.24168312549591064,
+          "val_ipcw_roc_auc": 0.7065567374120829,
+          "val_ipcw_f1": 0.6159662619100637,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed404_best.pt"
+      ]
+    },
+    "MODEL0014": {
+      "model_id": "MODEL0014",
+      "experiment_id": "EXP0011",
+      "arm": "primary",
+      "kind": "neural_logistic_hazard",
+      "checkpoint_ids": "CKPT0046;CKPT0047;CKPT0048;CKPT0049;CKPT0050",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed42_best.pt": "BA751A79306B26A754C9CF4B3AB63250F0F5FB16F8DBD68FF944DC8581D841DE",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed101_best.pt": "63D3E7ACD69CCA1E352B10A4F882DBA25FB965B5BC2C07A599015E455918F602",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed202_best.pt": "C0633DA0418DCB74E51F90D0B0D088EFC39BD9C475E6F5A9D0F608DF33DB718A",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed303_best.pt": "BBFD87836207AFDF7DEB973173245F3308CFF8EA0EA1B97A72956BA585D7CBC3",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed404_best.pt": "83D4EE6B0AF4135EAAAC7B320A00A869E230864E56367DC597D52B5DE789B292"
+      },
+      "val_ens_uno_c": 0.6871913651292724,
+      "val_ens_ibs": 0.17390088023132785,
+      "train_risk_tertiles": [
+        -227.16680399576822,
+        -178.58150736490887
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.10603886842727661,
+          "val_ipcw_roc_auc": 0.7465689875287063,
+          "val_ipcw_f1": 0.41367234932505625,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.25462186336517334,
+          "val_ipcw_roc_auc": 0.7420950155152909,
+          "val_ipcw_f1": 0.5186513006054886,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.4657009243965149,
+          "val_ipcw_roc_auc": 0.7021471334705819,
+          "val_ipcw_f1": 0.5414013455306175,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed404_best.pt"
+      ]
+    },
+    "MODEL0015": {
+      "model_id": "MODEL0015",
+      "experiment_id": "EXP0012",
+      "arm": "primary",
+      "kind": "neural_deephit_competing",
+      "checkpoint_ids": "CKPT0051;CKPT0052;CKPT0053;CKPT0054;CKPT0055",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed42_best.pt": "348E2B48E1884B275F148C4275DFC98D87ACF529341D257A10FE08DCD64917A7",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed101_best.pt": "22E66B8CB8DC95977BE66F97B2A26CFF23B2C32CF50991F44933AD7EBE415107",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed202_best.pt": "8B3FE94E2FC6D92DE13E01ABAA3D3E5DE47C2CE6D03318FEA9EC269A25E8ACCD",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed303_best.pt": "70FC6ABC1D7DA7E7DD0D324340F1FED39C2A2CF8FD628A12C70B60165EFD8BB8",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed404_best.pt": "FD82AC0A0555D1B8CF426EC72DC8C9AE1404E720A0A0599DC67F8E403FE5845A"
+      },
+      "val_ens_uno_c": 0.6765077130647931,
+      "val_ens_ibs": 0.1846521761214947,
+      "train_risk_tertiles": [
+        92.65899658203125,
+        107.41816965738933
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.19729363918304443,
+          "val_ipcw_roc_auc": 0.7455099405841623,
+          "val_ipcw_f1": 0.4542829883794164,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.27669525146484375,
+          "val_ipcw_roc_auc": 0.732588021112467,
+          "val_ipcw_f1": 0.50738948723626,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.31898945569992065,
+          "val_ipcw_roc_auc": 0.7019894648966881,
+          "val_ipcw_f1": 0.6094447232020364,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed404_best.pt"
+      ]
+    },
+    "MODEL0016": {
+      "model_id": "MODEL0016",
+      "experiment_id": "EXP0012",
+      "arm": "single_risk_k1",
+      "kind": "neural_deephit_single",
+      "checkpoint_ids": "CKPT0056;CKPT0057;CKPT0058;CKPT0059;CKPT0060",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed42_best.pt": "543C163E61B1F128F70ABC89965329B3DF87FE78DB6286A8EF3122C9D1F5F731",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed101_best.pt": "A6BCFE428573105D2C47F9C624B417AD3814FF27A156E6F8CBC5EE5A75867E76",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed202_best.pt": "39422998B0F3DC422081FD78CB53E3F2CBCB0AC0DF133F5BFDBDE6B5BF8DC13B",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed303_best.pt": "E72366DE70CC15A293B82FF54524E7E46950AE97316F535EA7285FBA99C7037F",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed404_best.pt": "6DA575637648154257918AE01AB0A31A1C12C245DCEDDE8B162B2C50AEFF1BB6"
+      },
+      "val_ens_uno_c": 0.6908917706198193,
+      "val_ens_ibs": 0.1747707249736837,
+      "train_risk_tertiles": [
+        82.02234649658203,
+        133.16106160481772
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.25354892015457153,
+          "val_ipcw_roc_auc": 0.7506118271400836,
+          "val_ipcw_f1": 0.44768982717327493,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.3485919237136841,
+          "val_ipcw_roc_auc": 0.7506561933756168,
+          "val_ipcw_f1": 0.530953027900526,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.33272045850753784,
+          "val_ipcw_roc_auc": 0.7060804407321452,
+          "val_ipcw_f1": 0.6192040818705072,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed404_best.pt"
+      ]
+    },
+    "MODEL0017": {
+      "model_id": "MODEL0017",
+      "experiment_id": "EXP0013",
+      "arm": "primary",
+      "kind": "neural_cox_ph",
+      "checkpoint_ids": "CKPT0061;CKPT0062;CKPT0063;CKPT0064;CKPT0065",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed42_best.pt": "77B28633148D2D58D2EA197FF27CBAE0471220D957A042E74A0F91675C9F3200",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed101_best.pt": "89831171C0F345D8D78DE80D1322F142AAD358690294BD48B090C7EF34E90367",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed202_best.pt": "9604191D72F21CDFB4CBE0BC66CB186B507BA1BA6271C38AD0A3C25C8E6D878A",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed303_best.pt": "82A4C78C42DD5F996909B9DB347E60A3B922478D146291AD26393DC701D0EA82",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed404_best.pt": "440703AB80549D6C3E24E5F039D4793397B7934996513370BD945E1E7132ECBC"
+      },
+      "val_ens_uno_c": 0.6743492833835042,
+      "val_ens_ibs": 0.17811442734436955,
+      "train_risk_tertiles": [
+        -0.7378588914871216,
+        -0.008423684164881802
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.18003499507904053,
+          "val_ipcw_roc_auc": 0.7428449178487474,
+          "val_ipcw_f1": 0.45095872131025916,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.2495778203010559,
+          "val_ipcw_roc_auc": 0.7317893365856573,
+          "val_ipcw_f1": 0.5328243328210036,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.3751490116119385,
+          "val_ipcw_roc_auc": 0.6778073816632513,
+          "val_ipcw_f1": 0.5869633287162923,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed404_best.pt"
+      ]
+    },
+    "MODEL0018": {
+      "model_id": "MODEL0018",
+      "experiment_id": "EXP0014",
+      "arm": "primary",
+      "kind": "neural_cox_ph",
+      "checkpoint_ids": "CKPT0066;CKPT0067;CKPT0068;CKPT0069;CKPT0070",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed42_best.pt": "EB147706A23DF157207736D007A07BE0DFD0006639B668F46299345AC33C44C6",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed101_best.pt": "3F690D05EA609001F78FB2ED66D5967821281D01AFB369C4F7664ABA8BCC19BC",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed202_best.pt": "3D8CB76DD942275927149A0D4A1ECFA612C52E41BFB0FDD746995B84FCF00C59",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed303_best.pt": "6792507AD3F900B43578AF122D4DB8A464767263082C245E85E1D0154E3CC4AD",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed404_best.pt": "80F0840EA7F34854ECEE5C15ECB431F4810C3D2D6C753CF821CABC924ADCED43"
+      },
+      "val_ens_uno_c": 0.6939502800051541,
+      "val_ens_ibs": 0.17303905433127045,
+      "train_risk_tertiles": [
+        -0.9430208404858907,
+        -0.08757952849070232
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.2611546516418457,
+          "val_ipcw_roc_auc": 0.7449870426955043,
+          "val_ipcw_f1": 0.4709514356330175,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.17417031526565552,
+          "val_ipcw_roc_auc": 0.749081471433888,
+          "val_ipcw_f1": 0.5250999384862431,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.2490214705467224,
+          "val_ipcw_roc_auc": 0.7065129783071615,
+          "val_ipcw_f1": 0.616608532351334,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed404_best.pt"
+      ]
+    },
+    "MODEL0019": {
+      "model_id": "MODEL0019",
+      "experiment_id": "EXP0014",
+      "arm": "gated_learnable_token",
+      "kind": "neural_cox_ph",
+      "checkpoint_ids": "CKPT0071;CKPT0072;CKPT0073;CKPT0074;CKPT0075",
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "artifact_sha256": {
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed42_best.pt": "6D4B918848637C19816163E99AB43D3AE336AD13E9F621C7B048C7EBEFFE77C5",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed101_best.pt": "BD0F17B20BFE4E64221624BB02B6C19CEC46C643789617FBB124A484D8DFA1EA",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed202_best.pt": "6B0DEB4DC9B883831D813A0383141D69F89727AAC919A8551AE002D0AB79D61B",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed303_best.pt": "C925DE01285F9BD64DE6DA02DFC46AFEB56D4CBD0339B13376CEADD759B173AE",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed404_best.pt": "30C554CD6C0F4056CF5D446D4DBFF6DF8B071FDD0B56B848395332D83189AE26"
+      },
+      "val_ens_uno_c": 0.6943075601555526,
+      "val_ens_ibs": 0.17290982457732282,
+      "train_risk_tertiles": [
+        -0.9423007170359293,
+        -0.10174577683210376
+      ],
+      "val_binary_thresholds": {
+        "36m": {
+          "youden_threshold": 0.25896918773651123,
+          "val_ipcw_roc_auc": 0.7441114042352828,
+          "val_ipcw_f1": 0.4709514356330175,
+          "n_val_included": 283,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "60m": {
+          "youden_threshold": 0.16782188415527344,
+          "val_ipcw_roc_auc": 0.7498889186272766,
+          "val_ipcw_f1": 0.5218768780408464,
+          "n_val_included": 270,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        },
+        "120m": {
+          "youden_threshold": 0.24168312549591064,
+          "val_ipcw_roc_auc": 0.7065567374120829,
+          "val_ipcw_f1": 0.6159662619100637,
+          "n_val_included": 228,
+          "train_tertile_counts": {
+            "low": 462,
+            "intermediate": 461,
+            "high": 462
+          }
+        }
+      },
+      "artifact_rel_paths": [
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed42_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed101_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed202_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed303_best.pt",
+        "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed404_best.pt"
+      ]
+    }
+  },
+  "frozen_ipcw_binary": {
+    "experiment_id": "EXP0005",
+    "artifact_rel_path": "08_Checkpoints/artifacts/S12_Frozen_Classical/EXP0005_ipcw_binary_frozen.pkl",
+    "artifact_sha256": "B1087994C6B98EFAAA63B89C6D49F652B696A6AB68ED6188804B5125A0AC77C8",
+    "thresholds": {
+      "lr": {
+        "36m": {
+          "youden_threshold": 0.1235143169760704,
+          "val_ipcw_roc_auc": 0.7912360513801999,
+          "val_ipcw_f1": 0.4361638553784525
+        },
+        "60m": {
+          "youden_threshold": 0.2791652977466583,
+          "val_ipcw_roc_auc": 0.7444140198039548,
+          "val_ipcw_f1": 0.5387124521726795
+        },
+        "120m": {
+          "youden_threshold": 0.3536248505115509,
+          "val_ipcw_roc_auc": 0.672201692146486,
+          "val_ipcw_f1": 0.5665633914765782
+        }
+      },
+      "rf": {
+        "36m": {
+          "youden_threshold": 0.20997194945812225,
+          "val_ipcw_roc_auc": 0.7667279391832921,
+          "val_ipcw_f1": 0.4675477844797518
+        },
+        "60m": {
+          "youden_threshold": 0.24647410213947296,
+          "val_ipcw_roc_auc": 0.7525119134151742,
+          "val_ipcw_f1": 0.5227040952282478
+        },
+        "120m": {
+          "youden_threshold": 0.32370683550834656,
+          "val_ipcw_roc_auc": 0.6942582231599403,
+          "val_ipcw_f1": 0.615080981331082
+        }
+      },
+      "svm": {
+        "36m": {
+          "youden_threshold": 0.13983359932899475,
+          "val_ipcw_roc_auc": 0.7399177145232108,
+          "val_ipcw_f1": 0.40709531536078564
+        },
+        "60m": {
+          "youden_threshold": 0.321176141500473,
+          "val_ipcw_roc_auc": 0.7257423427194679,
+          "val_ipcw_f1": 0.5186959751149558
+        },
+        "120m": {
+          "youden_threshold": 0.4452398121356964,
+          "val_ipcw_roc_auc": 0.6845021799158446,
+          "val_ipcw_f1": 0.5600522263773802
+        }
+      },
+      "xgb": {
+        "36m": {
+          "youden_threshold": 0.08712975680828094,
+          "val_ipcw_roc_auc": 0.7706129670921656,
+          "val_ipcw_f1": 0.4415670633255654
+        },
+        "60m": {
+          "youden_threshold": 0.22054257988929749,
+          "val_ipcw_roc_auc": 0.7502127166232581,
+          "val_ipcw_f1": 0.5371562350508631
+        },
+        "120m": {
+          "youden_threshold": 0.2816755771636963,
+          "val_ipcw_roc_auc": 0.6788319519987824,
+          "val_ipcw_f1": 0.6022043104142921
+        }
+      }
+    }
+  },
+  "verified_file_sha256": {
+    "05_Preprocessing/processed/REL0001/manifest.json": "69B57A95994EB9BE78DAC3F8032632A83CCAD2BAB0E3BC15167B86219F6D1524",
+    "05_Preprocessing/processed/REL0001/train_clinical.npz": "0A45B8087028F7B0DE426F7424393A38334351DEA79840029235C875873F8141",
+    "05_Preprocessing/processed/REL0001/train_omics.npz": "34FF5B59204F9D1DFBC7FDAC2AC341C1428538883AFBF51F48983C7FDF260C0F",
+    "05_Preprocessing/processed/REL0001/val_clinical.npz": "3EFAB09EF7ED9C92EDB92A38B4A393988FCB53E06B96EECA9AB65B7A51E207DB",
+    "05_Preprocessing/processed/REL0001/val_omics.npz": "9375EC5D3E237496961D272AF0BD099F34ABA59CD8A095144ECFBF6BA2D86027",
+    "05_Preprocessing/processed/REL0001/test_clinical.npz": "C4FBB5A236BA9C468F0340DD6F63BB08D8A7A7652EDE4781A55CEA741870644F",
+    "05_Preprocessing/processed/REL0001/test_omics.npz": "35D572A173304F4E434852D68BCE505AC3EE9EB7F8DB48B5685518DE9B0A7230",
+    "src/relapse_net/data/release_loader.py": "F37A1463104625C2326E913BB2B3E14C02771D7A036549056D980C68C8732C93",
+    "src/relapse_net/models/multimodal_survival.py": "E6E5F01B3AD0441393913BCE8A94D2157E03B037E8904BB253DC325995B3C1B1",
+    "src/relapse_net/models/classical_baselines.py": "38631ABD2A828FE5BBEFA74370F809EF65082EFF43E61EE8132B8B120A64B8A4",
+    "src/relapse_net/losses/survival_losses.py": "7D29A6E30B4D781D17911BF1F8A4A541655D51B48CD4BED897815E77E9B1FF93",
+    "src/relapse_net/eval/metrics.py": "BEF127704CDAE88141DE96BD21BD578A2E9AC37E3FBAF5FC478DB90FB5636CC9",
+    "src/relapse_net/eval/calibration.py": "68F27988C49920D25EDAA84FBA7FB8C6CB79411BECF8E82D69CF8B0F9A65D2F9",
+    "src/relapse_net/eval/stats_tests.py": "02014D6756005B94858473F3B62FCD5D24518F73B42993B977787A484FD20AC6",
+    "09_Evaluation/protocol.md": "764E3B4C4752D7D942C10AB159F7A2F10BF425F7F808E2DA736483C1100076A4",
+    "09_Evaluation/xai_protocol.md": "5FDEA8C2AC0291235E196378E9C9FA017D50B6C362FAF1D4C7ABF152603C6FD7",
+    "05_Preprocessing/configs/PP0001.yaml": "74C8716CDAD2BDC935C5C50F353C665280C8112154F6D87D88A28C3C2462EE61",
+    "08_Checkpoints/artifacts/S12_Frozen_Classical/MODEL0001_EXP0001_lifelines_cox_frozen.pkl": "89F9BBC35CC00B2ECD022B5A1F3377DD269ABD129B8DD73E1295DABE1B273499",
+    "08_Checkpoints/artifacts/S12_Frozen_Classical/MODEL0002_EXP0002_coxnet_frozen.pkl": "276DF1086C32B21FC99184C02785E99B2D93D3BF3C87A4E998D6D3A8A5660C3E",
+    "08_Checkpoints/artifacts/S12_Frozen_Classical/MODEL0003_EXP0003_rsf_frozen.pkl": "CF2CE92B8069ACF9CBBCF5B2EE8970676284D97AC28080A525E7783362FE4354",
+    "08_Checkpoints/artifacts/S12_Frozen_Classical/MODEL0004_EXP0004_xgboost_cox_frozen.pkl": "5FA781E741F290CB33B8ADA62840A6867195F723D51CE9C585D0D5D0B529F1F1",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed42_best.pt": "8D1E6FC43BDEDF530176F2A44CB70FED20BD5EFE7F26404FE2B2A1CE02706D04",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed101_best.pt": "E666B5F5FAE703B5132A8DBE2E945102FC7C32AF4686D6DC7C0E1180A31E6313",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed202_best.pt": "AAFE8F380DFF55A0125F756EFCAAAB1E8D93CF433968509FD0EC950F4128592A",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed303_best.pt": "83F5D8037EA0BC973E5C06EEA9D167387DBFC379D96B389A2784F3D4E0D74B62",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_primary_seed404_best.pt": "5463C24358867D21BEB5643B7888AB37106DB65F2F2686647FEF344BEA21BAED",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed42_best.pt": "3496F9CA7CDD0478917A407EEAC4D8238F5DDD81F4B242F814DAD3089A10E4DE",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed101_best.pt": "160E60841C69960F342D852B8F4038ADB1418F18458C41E6597F09C789691D8E",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed202_best.pt": "20DDEAE0C6348D87C06CAEF7FA564C47DDC4ECE99809A4D9C11FCFCADB10CEBC",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed303_best.pt": "0D1590099497986CF3FC7999E5DFFC66E2FF2125E35AEA26FB0B1630B6FE53FE",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0006/checkpoints/CKPT_EXP0006_logistic_hazard_seed404_best.pt": "EC21E50D3286AFAD42167EFFDFF5783D5DDB3FEB345F022BFA69FDD3CDB6BC8D",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed42_best.pt": "63F66C449B502F5FA2EFF9D0D9C3FF31E0E78B76116BF8815545E7EA83968B85",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed101_best.pt": "DEE32D1A583A3546AF7C59CC494BC0106E18566F048241ACDC400FD05585C3C5",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed202_best.pt": "690A7B5EBA4720D1338D49C8F9E360E3A69FF46407C0D85C1CD66257225D0981",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed303_best.pt": "88367D7F6BC7ADE7AAC64046FAE8526E6FF8FF48CA227CBF6D8B9A1483519FB7",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_primary_seed404_best.pt": "3660D266A27200AA430732131E021103C1F53D63839AF9D8C7CB8359D865BA22",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed42_best.pt": "33B370D060A7415C24D9D50B057B700339DAC1C45CBBEDCB792D0A4F7B3226CC",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed101_best.pt": "C9867E8F10826730E2440A4B8DF093AD7B28BAE2BEB90E04BE3C578222258E2F",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed202_best.pt": "6F87B4E821002FA1DEC96A9B1CE1DF0F5D4CD7FDB38F9EAFBD6EBA71C17BF935",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed303_best.pt": "97FA07DA8FC0AD2166EFD061B6BEFD4E072E552333D301E97A6C770340AA550D",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0007/checkpoints/CKPT_EXP0007_logistic_hazard_seed404_best.pt": "D7F7025B55A94FEF26F4407FD4956381EFBB3AE32A3893E5C80486B3A563414F",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed42_best.pt": "4D195A401C252C2BB4B71D95CD9CCBF43A20BD2A056AEFDA6C0BEF384EF1B4C6",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed101_best.pt": "12D2B7ED94F5E025A06DF793362F79224488859D26674757CCF216CD9E1F450A",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed202_best.pt": "499D942B98496C8FDB1091417D20F5E52934C2038B8FD5E49E6B4F6849D7A016",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed303_best.pt": "4240391E7C047B0B5F41DCBB9FD99A054E532ABE72FB545F0B6409B7352A69BF",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_primary_seed404_best.pt": "C1C77B3AB56E0F01AB93B65A879950EE5D6A0690D83D16D2DBD610F92548739B",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed42_best.pt": "9917226416DD8262B4E7675E94C3572E2BD26639F2AEE9EB0CAF8266EDA71627",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed101_best.pt": "BA100CC4F92DFE9636BAE700156E7237B17204DD741D9F0CFCB3AF9AD8EA26F9",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed202_best.pt": "CE843841A085E0C5D0B0C729EDE7B2BC65DEA124B4BB34935DE8DBF0198F54D6",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed303_best.pt": "7361B3FB283A8B2A22F433A75FF4AE61CB1DB7F4054CA9AA1DF33113FAA51F8F",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0008/checkpoints/CKPT_EXP0008_logistic_hazard_seed404_best.pt": "BD68502AD76FC2ADE3262E14DA95E8D3CE10A9B5B936E86C61466BF102DA4E11",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed42_best.pt": "10DF56A74C52BC473737F5CFB009D19B0893873D132BFFAEAAEB169D07A0E3BE",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed101_best.pt": "E4CF77F2BF73EE7AD2A29354437D94530CB3C175398A34C6EF8727FF76D1673C",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed202_best.pt": "320FFE65C26CF0B93561A65BC1743A221766881338BA9222E2965F3E4E72EBA0",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed303_best.pt": "D018C2CF667A6C6EFF24EAD27CCE368A16653080474368A710CE31D75CB0C16E",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_primary_seed404_best.pt": "E1318F670DC03ED1A66B7F1563B5A65E15A55CA050555405F81CF718773A6927",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed42_best.pt": "A545D9FA402FC4A96C40091A78CD43F8CAF07B5D22D88085C5E320440A735D2D",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed101_best.pt": "2C579A0A315C82E92C3CBE14E662049DD51D6F6C626A78892277845C8B796078",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed202_best.pt": "681FF896B68061F5CD27A83D0559B96C21AB4698D7D4C98D928CDEDB721A3454",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed303_best.pt": "E87C59629A20C72A14C7FE8D57EFA3B7FCAD74D45908FA3A289CB5921A726C94",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0009/checkpoints/CKPT_EXP0009_logistic_hazard_seed404_best.pt": "6AA6228412C8BD790D4D9B1A3999F0AFD0ED78690FE4DF93DD536D887D23C35C",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed42_best.pt": "D4B98E70F083E502EE0CD97981D79B0FC8087A185388CC8496B99F2E1F12A016",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed101_best.pt": "A8489F3F9B346DB086D538C9C92A2C1757448FBFD6CF2125EB20F6EFF7271E4D",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed202_best.pt": "1F5D58843BFEBA78BC9A42D63D1BCE57E07BDB01F222DEDB3DF2516075ADCE4F",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed303_best.pt": "96F8DB09A8AF2B5D5C0B60FD995EF4B2DEB4EF300CEF3C96084D652F6E01183C",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0010/checkpoints/CKPT_EXP0010_primary_seed404_best.pt": "CD7DB2E06D0634E77B812313AD49678F42AB6720B53B4F3836A26A6F6BC6AF33",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed42_best.pt": "BA751A79306B26A754C9CF4B3AB63250F0F5FB16F8DBD68FF944DC8581D841DE",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed101_best.pt": "63D3E7ACD69CCA1E352B10A4F882DBA25FB965B5BC2C07A599015E455918F602",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed202_best.pt": "C0633DA0418DCB74E51F90D0B0D088EFC39BD9C475E6F5A9D0F608DF33DB718A",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed303_best.pt": "BBFD87836207AFDF7DEB973173245F3308CFF8EA0EA1B97A72956BA585D7CBC3",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0011/checkpoints/CKPT_EXP0011_primary_seed404_best.pt": "83D4EE6B0AF4135EAAAC7B320A00A869E230864E56367DC597D52B5DE789B292",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed42_best.pt": "348E2B48E1884B275F148C4275DFC98D87ACF529341D257A10FE08DCD64917A7",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed101_best.pt": "22E66B8CB8DC95977BE66F97B2A26CFF23B2C32CF50991F44933AD7EBE415107",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed202_best.pt": "8B3FE94E2FC6D92DE13E01ABAA3D3E5DE47C2CE6D03318FEA9EC269A25E8ACCD",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed303_best.pt": "70FC6ABC1D7DA7E7DD0D324340F1FED39C2A2CF8FD628A12C70B60165EFD8BB8",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_primary_seed404_best.pt": "FD82AC0A0555D1B8CF426EC72DC8C9AE1404E720A0A0599DC67F8E403FE5845A",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed42_best.pt": "543C163E61B1F128F70ABC89965329B3DF87FE78DB6286A8EF3122C9D1F5F731",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed101_best.pt": "A6BCFE428573105D2C47F9C624B417AD3814FF27A156E6F8CBC5EE5A75867E76",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed202_best.pt": "39422998B0F3DC422081FD78CB53E3F2CBCB0AC0DF133F5BFDBDE6B5BF8DC13B",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed303_best.pt": "E72366DE70CC15A293B82FF54524E7E46950AE97316F535EA7285FBA99C7037F",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0012/checkpoints/CKPT_EXP0012_single_risk_k1_seed404_best.pt": "6DA575637648154257918AE01AB0A31A1C12C245DCEDDE8B162B2C50AEFF1BB6",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed42_best.pt": "77B28633148D2D58D2EA197FF27CBAE0471220D957A042E74A0F91675C9F3200",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed101_best.pt": "89831171C0F345D8D78DE80D1322F142AAD358690294BD48B090C7EF34E90367",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed202_best.pt": "9604191D72F21CDFB4CBE0BC66CB186B507BA1BA6271C38AD0A3C25C8E6D878A",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed303_best.pt": "82A4C78C42DD5F996909B9DB347E60A3B922478D146291AD26393DC701D0EA82",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0013/checkpoints/CKPT_EXP0013_primary_seed404_best.pt": "440703AB80549D6C3E24E5F039D4793397B7934996513370BD945E1E7132ECBC",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed42_best.pt": "EB147706A23DF157207736D007A07BE0DFD0006639B668F46299345AC33C44C6",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed101_best.pt": "3F690D05EA609001F78FB2ED66D5967821281D01AFB369C4F7664ABA8BCC19BC",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed202_best.pt": "3D8CB76DD942275927149A0D4A1ECFA612C52E41BFB0FDD746995B84FCF00C59",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed303_best.pt": "6792507AD3F900B43578AF122D4DB8A464767263082C245E85E1D0154E3CC4AD",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_primary_seed404_best.pt": "80F0840EA7F34854ECEE5C15ECB431F4810C3D2D6C753CF821CABC924ADCED43",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed42_best.pt": "6D4B918848637C19816163E99AB43D3AE336AD13E9F621C7B048C7EBEFFE77C5",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed101_best.pt": "BD0F17B20BFE4E64221624BB02B6C19CEC46C643789617FBB124A484D8DFA1EA",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed202_best.pt": "6B0DEB4DC9B883831D813A0383141D69F89727AAC919A8551AE002D0AB79D61B",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed303_best.pt": "C925DE01285F9BD64DE6DA02DFC46AFEB56D4CBD0339B13376CEADD759B173AE",
+    "08_Checkpoints/artifacts/S11_Kaggle/output/s11_runs/EXP0014/checkpoints/CKPT_EXP0014_gated_learnable_token_seed404_best.pt": "30C554CD6C0F4056CF5D446D4DBFF6DF8B071FDD0B56B848395332D83189AE26",
+    "08_Checkpoints/artifacts/S12_Frozen_Classical/EXP0005_ipcw_binary_frozen.pkl": "B1087994C6B98EFAAA63B89C6D49F652B696A6AB68ED6188804B5125A0AC77C8"
+  }
+}
