@@ -66,16 +66,18 @@ def _aggregate_seed_metrics(seed_results: Sequence[Mapping[str, Any]]) -> dict[s
     return agg
 
 
-def _resolve_parent_best_params(work_dir: Path, parent_exp_id: str | None) -> dict[str, Any] | None:
+def _resolve_parent_best_params(work_dir: Path, config_path: Path, parent_exp_id: str | None) -> dict[str, Any] | None:
     if not parent_exp_id:
         return None
-    p_sum = work_dir / parent_exp_id / f"{parent_exp_id}_summary.json"
-    if not p_sum.is_file():
-        return None
-    data = json.loads(p_sum.read_text(encoding="utf-8"))
-    arms = data.get("arms", {})
-    if "primary" in arms and "best_params" in arms["primary"]:
-        return dict(arms["primary"]["best_params"])
+    for cand in (
+        work_dir / parent_exp_id / f"{parent_exp_id}_summary.json",
+        config_path.parents[1] / parent_exp_id / f"{parent_exp_id}_val_summary.json",
+    ):
+        if cand.is_file():
+            data = json.loads(cand.read_text(encoding="utf-8"))
+            arms = data.get("arms", {})
+            if "primary" in arms and "best_params" in arms["primary"]:
+                return dict(arms["primary"]["best_params"])
     return None
 
 
@@ -113,7 +115,7 @@ def run_experiment_bundle(
 
     model_cfg = cfg["model"]
     loss_family = str(model_cfg["loss_family"])
-    parent_params = _resolve_parent_best_params(work_dir, model_cfg.get("parent_experiment"))
+    parent_params = _resolve_parent_best_params(work_dir, config_path, model_cfg.get("parent_experiment"))
 
     summary: dict[str, Any] = {
         "experiment_id": exp_id,

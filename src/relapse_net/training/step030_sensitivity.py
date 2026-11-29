@@ -40,7 +40,8 @@ from src.relapse_net.preprocessing.materialize_release import (
 from src.relapse_net.preprocessing.omics import FitIsolatedOmicsPreprocessor
 from src.relapse_net.preprocessing.tabular import FitIsolatedClinicalPreprocessor
 from src.relapse_net.training.audit_g10 import _recompute_neural_val_predictions
-from src.relapse_net.training.neural_runner import _build_neural_model
+from src.relapse_net.training.experiment_runner import _aggregate_seed_metrics
+from src.relapse_net.training.neural_runner import _build_neural_model, tune_and_run_neural_survival
 from src.relapse_net.training.smoke_recovery import load_and_verify_checkpoint
 from src.relapse_net.training.tabular_features import fit_tabular_transforms
 
@@ -510,3 +511,106 @@ def materialize_step030_trainval_releases(
                 "tier1_rsf_val_ibs": ibs_rsf,
             }
     return summary_map
+
+
+def run_step030_kaggle_matrix(
+    *,
+    repo_root: Path,
+    input_root: Path,
+    out_dir: Path,
+    device: str | torch.device | None = None,
+    overwrite: bool = False,
+) -> dict[str, Any]:
+    """Execute EXP0015 (PP0002 variants) and EXP0016 (REL0001_TxSens) on Kaggle GPU with EXP0010 hparams."""
+    if device is None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    work_runs = out_dir / "step030_runs"
+    work_runs.mkdir(parents=True, exist_ok=True)
+
+    # Hard block any accidental sealed Test file in Kaggle input directory
+    if any("test" in p.name.lower() for p in input_root.rglob("*.npz")):
+        raise PermissionError(f"Sealed Test archive detected inside {input_root}; aborting STEP-030.")
+
+    variant_to_exp = {
+        "PP0002_iter_quantile_4096": "EXP0015",
+        "PP0002_knn_std_2048": "EXP0015",
+        "PP0002_median_std_1024": "EXP0015",
+        "REL0001_TxSens": "EXP0016",
+    }
+
+    # Load expected manifest SHA-256 hashes & EXP0010 winning Val hyperparameters
+    exp10_sum = json.loads((repo_root / "07_Experiments" / "EXP0010" / "EXP0010_val_summary.json").read_text(encoding="utf-8"))
+    exp10_best = dict(exp10_sum["arms"]["primary"]["best_params"])
+    expected_hashes: dict[str, str] = {}
+    for eid, fname in (("EXP0015", "EXP0015_tier1_and_release_summary.json"), ("EXP0016", "EXP0016_tier1_and_release_summary.json")):
+        fpath = repo_root / "07_Experiments" / eid / fname
+        if fpath.is_file():
+            for vname, vobj in json.loads(fpath.read_text(encoding="utf-8")).items():
+                expected_hashes[vname] = str(vobj["manifest_sha256"]).upper()
+
+    found_dirs: dict[str, Path] = {}
+    for mp in input_root.rglob("manifest.json"):
+        vname = mp.parent.name
+        if vname in variant_to_exp:
+            found_dirs[vname] = mp.parent
+    missing = [k for k in variant_to_exp if k not in found_dirs]
+    if missing:
+        raise FileNotFoundError(f"Missing STEP-030 sensitivity datasets under {input_root}: {missing}")
+
+    import csv
+
+    variants_summary: dict[str, Any] = {}
+    leaderboard: list[dict[str, Any]] = []
+    for vname, exp_id in variant_to_exp.items():
+        vdir = work_runs / vname
+        vdir.mkdir(parents=True, exist_ok=True)
+        cache_p = vdir / f"{vname}_summary.json"
+        if cache_p.is_file() and not overwrite:
+            v_res = json.loads(cache_p.read_text(encoding="utf-8"))
+            variants_summary[vname] = v_res
+            leaderboard.append(v_res["leaderboard_row"])
+            continue
+
+        cfg = validate_experiment_config_file(repo_root / "07_Experiments" / exp_id / "config.yaml", strict_official=True)
+        data_map, manifest = load_rel0001_partitions(
+            found_dirs[vname], partitions=("train", "val"), expected_manifest_sha256=expected_hashes.get(vname)
+        )
+        tr, va = data_map["train"], data_map["val"]
+        ckm = fit_censoring_km(tr.t_rfs, tr.e_rfs)
+
+        _, seed_res, preds = tune_and_run_neural_survival(
+            cfg=cfg, tr=tr, va=va, manifest=manifest, censoring_km=ckm,
+            work_dir=vdir, device=device, override_params=exp10_best, sub_label=vname,
+        )
+        np.savez_compressed(vdir / f"{vname}_val_preds.npz", **preds)
+        agg = _aggregate_seed_metrics(seed_res)
+        row = {
+            "experiment_id": exp_id,
+            "variant": vname,
+            "n_clin_cat": int(manifest["schema"].get("n_clin_cat", 7)),
+            "mrna_dim": int(tr.mrna.shape[1]),
+            "n_seeds": int(agg["n_seeds"]),
+            "uno_c_mean": float(agg["uno_ipcw_c_mean"]),
+            "uno_c_std": float(agg["uno_ipcw_c_std"]),
+            "harrell_c_mean": float(agg["harrell_c_mean"]),
+            "ibs_mean": float(agg["ibs_mean"]),
+            "oe60_mean": float(agg.get("oe_ratio_60m_mean", float("nan"))),
+            "dcal_p_mean": float(agg.get("d_cal_p_value_mean", float("nan"))),
+            "gate_mean": float(agg.get("gate_mean_mean", float("nan"))),
+            "grad_clin_mol_mean": float(agg.get("grad_ratio_clin_vs_mol_mean", float("nan"))),
+        }
+        v_res = {"variant": vname, "experiment_id": exp_id, "best_params": exp10_best, "aggregate": agg, "seed_runs": seed_res, "leaderboard_row": row}
+        cache_p.write_text(json.dumps(v_res, indent=2) + "\n", encoding="utf-8")
+        variants_summary[vname] = v_res
+        leaderboard.append(row)
+
+    csv_path = out_dir / "step030_kaggle_leaderboard.csv"
+    with csv_path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(leaderboard[0].keys()))
+        w.writeheader()
+        w.writerows(leaderboard)
+    out_payload = {"device": str(device), "zero_test_access": True, "variants": variants_summary, "leaderboard": leaderboard}
+    (out_dir / "step030_kaggle_results.json").write_text(json.dumps(out_payload, indent=2) + "\n", encoding="utf-8")
+    return out_payload
+
